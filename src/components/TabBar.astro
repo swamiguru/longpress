@@ -1,7 +1,8 @@
 ---
 // TabBar.astro: phone navigation (768px and down). Three pillars and search,
-// on clear glass. The brand mark in the header goes home. Shrinks on scroll
-// down. Search opens the header search; without JS it links to /search.
+// on clear glass. The brand mark in the header goes home. Slides away on
+// scroll down and returns on scroll up, at the top and at the end of the page.
+// Search opens the header search; without JS it links to /search.
 interface Props {
   section?: 'daily' | 'ki' | 'fp';
   currentPath: string;
@@ -45,9 +46,15 @@ const TABS = [
       root.classList.toggle('lp-scrolled', y > 8);
       // Over the dark footer the light fade above the header would show as a smudge.
       root.classList.toggle('lp-atfoot', !!foot && foot.getBoundingClientRect().top < 14);
-      if (Math.abs(y - last) > 6) {
-        root.classList.toggle('lp-min', y > last && y > 90);
-        last = y;
+      // Clamp to the page, so the iOS bounce at the bottom is not read as a scroll up.
+      var max = Math.max(0, root.scrollHeight - window.innerHeight);
+      var at = Math.min(y, max);
+      if (at < 90 || at > max - 120) {
+        root.classList.remove('lp-away');
+        last = at;
+      } else if (Math.abs(at - last) > 8) {
+        root.classList.toggle('lp-away', at > last);
+        last = at;
       }
       // The highlight on the glass sweeps back and forth with the scroll.
       if (!still.matches) {
@@ -85,7 +92,10 @@ const TABS = [
       display: flex; gap: 8px; align-items: flex-end; position: fixed; z-index: 40;
       left: calc(12px + env(safe-area-inset-left)); right: calc(12px + env(safe-area-inset-right));
       bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 460px; margin-inline: auto;
+      transition: transform .28s ease;
     }
+    /* Away while reading downwards. A keyboard user tabbing into it brings it back. */
+    html.lp-away .tabbar:not(:has(:focus-visible)) { transform: translateY(calc(100% + 120px)); pointer-events: none; }
     .tabbar__glass { position: relative; isolation: isolate; border-radius: 999px; box-shadow: var(--q-shade); color: var(--q-ink); }
     .tabbar__glass::before {
       content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--q-card);
@@ -96,7 +106,7 @@ const TABS = [
       background: linear-gradient(105deg, transparent 30%, var(--q-sheen) 46%, transparent 62%) no-repeat;
       background-size: 260% 100%; background-position: var(--q-x, 0%) 0;
     }
-    .tabbar__tabs { display: flex; flex: 1; min-width: 0; height: 62px; padding: 5px; transition: height .2s; }
+    .tabbar__tabs { display: flex; flex: 1; min-width: 0; height: 62px; padding: 5px; }
     .tabbar__tab {
       flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
       border-radius: 999px; font: 700 .8125rem/1.1 Figtree, sans-serif; color: var(--q-ink); text-decoration: none; white-space: nowrap;
@@ -106,10 +116,7 @@ const TABS = [
     .tabbar__tab--ki { --dot: #19C3AE; }
     .tabbar__tab--fp { --dot: #F5C04A; }
     .tabbar__tab.is-active { background: var(--q-pill); }
-    .tabbar__search { width: 62px; height: 62px; flex: none; display: grid; place-items: center; transition: width .2s, height .2s; }
-    html.lp-min .tabbar__tabs { height: 52px; }
-    html.lp-min .tabbar__search { width: 52px; height: 52px; }
-    html.lp-min .tabbar__tab:not(.is-active) i { display: none; }
+    .tabbar__search { width: 62px; height: 62px; flex: none; display: grid; place-items: center; }
 
     /* Out of the way while the drawer or the search is open. */
     body.mobile-menu-open .tabbar,
@@ -120,7 +127,6 @@ const TABS = [
     .tabbar { left: 8px; right: 8px; gap: 6px; }
     .tabbar__tab span { max-width: 3.6rem; white-space: normal; text-align: center; }
     .tabbar__search { width: 54px; }
-    html.lp-min .tabbar__search { width: 52px; }
   }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     /* The header, the tabs and the small search circle are the only blur layers. */
@@ -139,6 +145,6 @@ const TABS = [
     .tabbar__glass::before { background: var(--q-card); -webkit-backdrop-filter: none; backdrop-filter: none; }
     .tabbar__glass::after { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .tabbar__tabs, .tabbar__search { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .tabbar { transition: none; } }
   @media print { .tabbar { display: none; } }
 </style>

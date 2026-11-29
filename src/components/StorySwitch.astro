@@ -54,10 +54,11 @@ const { slots } = Astro.props;
       display: flex; gap: 2px; padding: 4px; position: fixed; z-index: 39; left: 50%; transform: translateX(-50%);
       bottom: calc(80px + env(safe-area-inset-bottom)); border-radius: 999px; background: var(--q-card);
       border: 1px solid var(--q-line); box-shadow: var(--q-shade);
-      visibility: hidden; opacity: 0; transition: opacity .2s, bottom .2s, visibility .2s;
+      visibility: hidden; opacity: 0; transition: opacity .2s, bottom .28s ease, visibility .2s;
     }
     .story-switch.is-on { visibility: visible; opacity: 1; }
-    html.lp-min .story-switch { bottom: calc(70px + env(safe-area-inset-bottom)); }
+    /* Drops into the tab bar's place while that is away. */
+    html.lp-away .story-switch { bottom: calc(10px + env(safe-area-inset-bottom)); }
     .story-switch a {
       width: 44px; height: 40px; display: grid; place-items: center; border-radius: 999px;
       font: 600 .9375rem/1 "IBM Plex Mono", monospace; color: var(--q-ink); text-decoration: none;
