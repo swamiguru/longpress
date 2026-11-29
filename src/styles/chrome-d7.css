@@ -16,7 +16,7 @@ html:not([data-lp-legacy]) {
   --lp-fp-band: #FAEBC6;
   --lp-fp-card: #FDF6E3;
   --lp-tint-daily: #F6FAD9;
-  --lp-tint-ki: #E8F8F5;
+  --lp-tint-ki: #D7F3EC;
   --lp-ground: #FFFFFF;      /* page ground */
   --lp-surf: #FFFFFF;        /* buttons, cards, inputs */
   --lp-block: #131218;       /* ink blocks: verdict, chips, tip boxes */
