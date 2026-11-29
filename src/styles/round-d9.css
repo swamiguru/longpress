@@ -42,7 +42,7 @@
 /* ---------- images and figures ---------- */
 :is(
   .brief__figure, .story__media, .hp-tile__fig, .hp-fpl__img, .hp-kf__img,
-  .fp-img, .fp-img img, .art-head__media img, .article-hero .responsive-image-box,
+  .fp-img img, .art-head__media img, .article-hero .responsive-image-box,
   .responsive-figure img, .story__body img, .fp-card__img, .related-card__media,
   .entry-card__media, .entry-card img
 ) { border-radius: var(--lp-r-media) !important; overflow: hidden; }
