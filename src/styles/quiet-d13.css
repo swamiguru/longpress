@@ -430,8 +430,8 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) :is(.dx2-rhead, .hp-arch-slim__
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .pg--daily .df-next__arrow { color: var(--q-olive); }
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) a.fp-fn { font-size: .8125rem !important; }
 
-/* D7 pages: chrome-d7 painted the header ink. Give its controls the light tokens back.
-   The drawer keeps its own ink tokens. */
+/* D7 pages: chrome-d7 painted the header ink. Give its controls the theme tokens back.
+   The footer and drawer follow the theme too (end of this file). */
 html:not([data-lp-legacy]) body.lp-quiet:not(#q):has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) {
   .masthead {
     --ink: var(--q-ink); --ink-soft: var(--q-soft); --muted: var(--q-mut);
@@ -528,3 +528,69 @@ html.lp-atfoot body.lp-quiet:not(#q) .masthead::after { opacity: 0; }
   html body.lp-quiet:not(#q) .masthead__inner::after,
   html body.lp-quiet:not(#q) .issue-jump-bar * { transition: none !important; }
 }
+
+/* ============================================================
+   FOOTER AND MENU FOLLOW THE THEME (29 Nov 2026)
+   Light in light mode, dark in dark mode. Replaces the "ink in both
+   themes" footer and drawer from D7. Pillar colour stays as bars and
+   dots; text and icons use the deep (light) or bright (dark) variant.
+   ============================================================ */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
+  .footer {
+    --dark-ground: var(--q-fill); --dark-surface: var(--q-card); --dark-ink: var(--q-ink);
+    --dark-soft: var(--q-soft); --dark-muted: var(--q-mut); --dark-rule: var(--q-line);
+    --dark-utility: var(--q-ink); --accent: var(--q-olive); --accent-light: var(--q-olive);
+    background: var(--q-fill); color: var(--q-soft); border-top: 1px solid var(--q-line);
+    .footer__col-title { color: var(--q-mut); }
+    .brand-logo__title, .brand-logo__title .word-press { color: var(--q-ink); }
+    a.wa-btn--footer { background: var(--q-ink); border-color: var(--q-ink); color: var(--q-ground); }
+    a.wa-btn--footer:hover { background: #CDE063; border-color: #CDE063; color: #131218; }
+  }
+  .footer__pref--dark { display: none; }
+
+  .mobile-menu-drawer {
+    --ink: var(--q-ink); --ink-soft: var(--q-soft); --muted: var(--q-mut); --muted-light: var(--q-mut);
+    --ground: var(--q-ground); --ground-subtle: var(--q-fill);
+    --surface: var(--q-card); --surface-card: var(--q-fill); --surface-hover: var(--q-pill);
+    --rule: var(--q-line); --rule-soft: var(--q-line); --rule-strong: var(--q-ink);
+    --accent: var(--q-olive); --accent-deep: var(--q-olive); --accent-light: var(--q-olive); --on-accent: var(--q-ground);
+    --accent-subtle: var(--q-pill); --accent-border: var(--q-idx-line);
+    background: var(--q-ground); color: var(--q-ink); box-shadow: var(--q-shade); border-left: 1px solid var(--q-line);
+    .mobile-drawer-header { background: var(--q-ground); border-bottom: 1px solid var(--q-line); }
+    .mobile-drawer-brand__title, .mobile-drawer-brand__title .word-press { color: var(--q-ink); }
+    .mobile-drawer-brand__edition { color: var(--q-mut); }
+    .mobile-drawer-close { border: 1px solid var(--q-line); border-radius: 50%; background: var(--q-fill); color: var(--q-ink); }
+    .mobile-drawer-close:hover { background: var(--q-pill); border-color: var(--q-ink); color: var(--q-ink); }
+    .mobile-drawer-telemetry { background: var(--q-fill); }
+    .drawer-live-dot { background: var(--q-olive); }
+    .drawer-group__label { color: var(--q-mut); }
+    .drawer-card { --card-text: var(--q-mut); background: var(--q-fill); }
+    .drawer-card:hover, .drawer-card:focus-visible, .drawer-card.is-active { background: var(--q-pill); }
+    .drawer-card#drawer-nav-daily { --card-text: var(--q-olive); }
+    .drawer-card#drawer-nav-known-issue { --card-text: var(--q-teal); }
+    .drawer-card#drawer-nav-fine-print { --card-text: var(--q-yel); }
+    .drawer-card__title, .drawer-card.is-active .drawer-card__title { color: var(--q-ink); }
+    .drawer-card__icon, .drawer-card.is-active .drawer-card__icon { color: var(--card-text); }
+    .drawer-card .drawer-card__badge { padding: 0; border: 0; background: transparent; color: var(--card-text); }
+    .drawer-card__desc, .drawer-card__arrow { color: var(--q-mut); }
+    .drawer-utility-item:hover, .drawer-utility-item.is-active { background: var(--q-fill); border-color: var(--q-line); color: var(--q-ink); }
+    .drawer-utility-item__icon { border-color: var(--q-line); background: var(--q-fill); color: var(--q-ink); }
+    .drawer-utility-item.is-active .drawer-utility-item__title { color: var(--q-olive); }
+    .drawer-theme-card { background: var(--q-fill); }
+    .drawer-theme-card__icon { color: var(--q-olive); }
+    .drawer-theme-card__title { color: var(--q-ink); }
+    .drawer-theme-card__status { color: var(--q-mut); }
+    .drawer-theme-toggle-btn:hover { background: var(--q-ink); color: var(--q-ground); }
+    .drawer-desk-link:hover, .drawer-desk-link:focus-visible { background: var(--q-fill); }
+    .mobile-drawer-footer { background: var(--q-ground); border-top: 1px solid var(--q-line); }
+  }
+}
+html[data-theme="dark"] body.lp-quiet:not(#q) {
+  .footer__pref--light { display: none; }
+  .footer__pref--dark { display: block; }
+}
+/* 13px floor: these menu labels were 11 to 12px. */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .mobile-menu-drawer :is(.mobile-drawer-brand__edition, .mobile-drawer-telemetry, .mobile-drawer-telemetry span, .drawer-group__label, .drawer-card__badge, .drawer-theme-card__status, .drawer-theme-toggle-btn, .drawer-theme-toggle-btn span) { font-size: .8125rem !important; }
+/* Keep each half of the menu's date strip on one line; wrap between them if narrow. */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .mobile-menu-drawer .mobile-drawer-telemetry { flex-wrap: wrap; gap: 2px 12px; letter-spacing: 0; }
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .mobile-menu-drawer .mobile-drawer-telemetry > span { white-space: nowrap; }

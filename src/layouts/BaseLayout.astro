@@ -422,7 +422,9 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
             </p>
             <WhatsAppCta variant="footer" location="footer_button" />
             <div class="footer__preferred" aria-label="Add Long Press as a preferred source on Google">
-              <div google-add-preferred-source-btn data-theme="dark" data-lang="en"></div>
+              <!-- Google reads data-theme once, so render one per theme and show the matching one. -->
+              <div class="footer__pref--light"><div google-add-preferred-source-btn data-theme="light" data-lang="en"></div></div>
+              <div class="footer__pref--dark"><div google-add-preferred-source-btn data-theme="dark" data-lang="en"></div></div>
             </div>
           </div>
 
