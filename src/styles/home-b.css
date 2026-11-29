@@ -59,15 +59,28 @@
   html:not([data-lp-legacy]) .hp .dx .dx__list{grid-area:list;margin-top:6px}
   html:not([data-lp-legacy]) .hp .dx .dx__row.dx__row--lead{display:none !important}
 
-  /* Full-width, squarish lead image; headline overlaid at its foot (both
-     the eyebrow and the title are DOM children of .dx__lead-fig, so they
-     can be positioned against it directly — no fragile margin math). The
-     teaser (.dx__lead-tx > .dx__lead-take) stays a separate element right
-     after the image, in normal flow, ink-on-white. */
-  .hp .dx .dx__lead-fig{width:100% !important;height:auto !important;border-radius:16px;aspect-ratio:16/10;position:relative}
-  .hp .dx .dx__lead-fig::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(19,18,24,0) 45%,rgba(19,18,24,.85) 100%)}
-  .hp .dx .dx__lead-eyebrow{position:absolute;left:24px;right:24px;bottom:62px;z-index:1;margin-bottom:0}
-  .hp .dx .dx__lead-title{position:absolute;left:24px;right:24px;bottom:20px;z-index:1;font-size:26px;color:#fff}
+  /* Intro: let the sub line use the full column width instead of wrapping
+     narrow with blank space beside it — fewer, longer lines, less height. */
+  html:not([data-lp-legacy]) .hp .dx .dx__sub{max-width:760px !important}
+
+  /* Full-width, squarish lead image; the image fills the box (position:
+     absolute, z-index 0), the scrim sits above it (z-index 1), and the
+     eyebrow + title stay in NORMAL FLOW as flex children of the now-flex
+     .dx__lead-fig, stacked bottom-up with a real gap between them — so
+     they can never overlap regardless of how many lines the title wraps
+     to (no fragile fixed `bottom` offsets). The teaser
+     (.dx__lead-tx > .dx__lead-take) stays a separate element right after
+     the image, in normal flow, ink-on-white. */
+  .hp .dx .dx__lead-fig{
+    width:100% !important;height:auto !important;border-radius:16px;aspect-ratio:16/10;
+    position:relative;overflow:hidden;
+    display:flex !important;flex-direction:column !important;justify-content:flex-end !important;
+    gap:8px !important;padding:0 24px 20px !important;
+  }
+  .hp .dx .dx__lead-fig img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+  .hp .dx .dx__lead-fig::after{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(180deg,rgba(19,18,24,0) 45%,rgba(19,18,24,.85) 100%)}
+  .hp .dx .dx__lead-eyebrow{position:relative;z-index:2;margin:0 !important}
+  .hp .dx .dx__lead-title{position:relative;z-index:2;margin:0;font-size:26px;color:#fff}
   .hp .dx .dx__lead-num,
   .hp .dx .dx__lead .dx__tag{color:#fff !important}
   .hp .dx .dx__lead-tx{margin-top:18px}
