@@ -150,6 +150,14 @@ const ANALYSIS = [
               </a>
             ))}
           </nav>
+          <div class="issue-jump-bar__swipe">
+            <span class="issue-jump-bar__dots" aria-hidden="true">
+              {items.map((_, i) => <i class:list={['issue-jump-bar__dot', { 'is-on': i === 0 }]} />)}
+            </span>
+            <button type="button" class="issue-jump-bar__next" aria-label="Show the next story">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
         </div>
       )}
     </header>
@@ -383,6 +391,39 @@ const ANALYSIS = [
   </div>
 
   {items.length > 1 && <StorySwitch slots={items.map((item) => item.slot)} />}
+
+  <script is:inline>
+    // "In this issue" on phones: position dots, a next button and the edge fade.
+    (function () {
+      var bar = document.querySelector('.issue-jump-bar');
+      if (!bar) return;
+      var nav = bar.querySelector('.issue-jump-bar__nav');
+      var next = bar.querySelector('.issue-jump-bar__next');
+      var dots = bar.querySelectorAll('.issue-jump-bar__dot');
+      var pills = nav.querySelectorAll('.issue-jump-pill');
+      if (!next || pills.length < 2) return;
+      var ticking = false;
+      function step() { return pills[1].offsetLeft - pills[0].offsetLeft; }
+      function sync() {
+        ticking = false;
+        var end = nav.scrollLeft >= nav.scrollWidth - nav.clientWidth - 4;
+        var i = end ? pills.length - 1 : Math.round(nav.scrollLeft / (step() || 1));
+        dots.forEach(function (d, n) { d.classList.toggle('is-on', n === i); });
+        bar.classList.toggle('is-end', end);
+        next.setAttribute('aria-label', end ? 'Back to the first story' : 'Show the next story');
+      }
+      function queue() { if (!ticking) { ticking = true; window.requestAnimationFrame(sync); } }
+      next.addEventListener('click', function () {
+        var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var end = bar.classList.contains('is-end');
+        nav.scrollTo({ left: end ? 0 : nav.scrollLeft + step(), behavior: smooth ? 'smooth' : 'auto' });
+      });
+      nav.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      bar.classList.add('is-live');
+      sync();
+    })();
+  </script>
 
   <script is:inline>
     function scrollCurrentHashIntoView() {

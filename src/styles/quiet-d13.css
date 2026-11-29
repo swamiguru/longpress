@@ -23,6 +23,9 @@
   --q-a1: rgba(205, 224, 99, .55); --q-a2: rgba(25, 195, 174, .30); --q-a3: rgba(245, 192, 74, .32);
   --q-olive: #566700; --q-teal: #0A6F62; --q-yel: #7A5200;
   --q-head-h: 58px;
+  --q-glass-live: rgba(255, 255, 255, .54); --q-sheen: rgba(255, 255, 255, .6); --q-lens: rgba(255, 255, 255, .45);
+  --q-idx-a: rgba(205, 224, 99, .36); --q-idx-b: rgba(205, 224, 99, .10); --q-idx-c: rgba(25, 195, 174, .16);
+  --q-idx-line: rgba(86, 103, 0, .24); --q-idx-card: rgba(255, 255, 255, .82);
 }
 html[data-theme="dark"] {
   --q-ground: #111015; --q-card: #1A1920; --q-fill: #1C1B22;
@@ -31,6 +34,9 @@ html[data-theme="dark"] {
   --q-shade: 0 12px 36px rgba(0, 0, 0, .45); --q-pill: rgba(246, 243, 234, .11);
   --q-a1: rgba(205, 224, 99, .17); --q-a2: rgba(25, 195, 174, .15); --q-a3: rgba(245, 192, 74, .11);
   --q-olive: #CDE063; --q-teal: #3FD6C3; --q-yel: #F5C04A;
+  --q-glass-live: rgba(30, 29, 38, .52); --q-sheen: rgba(255, 255, 255, .08); --q-lens: rgba(255, 255, 255, .06);
+  --q-idx-a: rgba(205, 224, 99, .17); --q-idx-b: rgba(205, 224, 99, .05); --q-idx-c: rgba(25, 195, 174, .11);
+  --q-idx-line: rgba(205, 224, 99, .26); --q-idx-card: rgba(246, 243, 234, .07);
 }
 @media (max-width: 768px) { :root { --q-head-h: 54px; } }
 
@@ -117,12 +123,12 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
     margin: calc(10px + env(safe-area-inset-top)) auto 0; padding: 0; background: transparent; border: 0; box-shadow: none;
   }
   .masthead::before { content: none; }
-  /* soft edge so text does not show through the gap above the capsule */
+  /* covers only the gap above the capsule, so content still flows under the glass */
   .masthead::after {
     content: ""; display: block; position: absolute; z-index: -1; pointer-events: none;
-    left: calc(50% - 50vw); width: 100vw; height: 46px; bottom: auto;
+    left: calc(50% - 50vw); width: 100vw; height: 14px; bottom: auto;
     top: calc(-10px - env(safe-area-inset-top)); right: auto;
-    background: linear-gradient(var(--lp-ground, var(--ground)) 22%, transparent);
+    background: linear-gradient(var(--lp-ground, var(--ground)) 65%, transparent);
     opacity: 0; transition: opacity .2s;
   }
   .masthead__main { padding: 0; }
@@ -298,10 +304,36 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
 
   /* ---------- Daily Five brief ---------- */
   .pg--daily {
-    .issue-jump-bar { background: var(--q-card); border: 1px solid var(--q-line); border-radius: 20px; }
-    .issue-jump-pill { background: transparent; border: 0; border-top: 1px solid var(--q-line); border-radius: 0; box-shadow: none; }
+    /* "In this issue": a soft tinted panel holding whole cards, so each one reads as a thing to tap or swipe */
+    .issue-jump-bar {
+      background: linear-gradient(155deg, var(--q-idx-a), var(--q-idx-b) 55%, var(--q-idx-c)), var(--q-card);
+      border: 1px solid var(--q-idx-line); border-radius: 22px;
+    }
+    .issue-jump-pill, .issue-jump-pill:last-child {
+      background: var(--q-idx-card); border: 1px solid var(--q-idx-line); border-radius: 14px !important;
+      box-shadow: 0 6px 16px rgba(19, 18, 24, .07);
+    }
+    .issue-jump-pill:hover, .issue-jump-pill:focus-visible { background: var(--q-card); border-color: var(--q-olive); }
     .issue-jump-pill__num { background: transparent; color: var(--q-olive); border-radius: 0; font-size: .9375rem; }
-    .issue-jump-pill__go { border-color: var(--q-line); }
+    .issue-jump-pill__go { border-color: var(--q-idx-line); }
+    .issue-jump-bar__swipe { display: none; }
+    @media (max-width: 899px) {
+      .issue-jump-bar.is-live .issue-jump-bar__swipe { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 12px 0 0; }
+      .issue-jump-bar__dots { display: flex; gap: 6px; }
+      .issue-jump-bar__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--q-olive); opacity: .3; transition: width .2s, opacity .2s; }
+      .issue-jump-bar__dot.is-on { width: 24px; opacity: 1; }
+      .issue-jump-bar__next {
+        width: 44px; height: 44px; flex: none; display: grid; place-items: center; padding: 0; cursor: pointer;
+        border: 1px solid var(--q-idx-line); border-radius: 50%; background: var(--q-card); color: var(--q-ink);
+        box-shadow: 0 6px 16px rgba(19, 18, 24, .10);
+      }
+      .issue-jump-bar__next svg { transition: transform .2s; }
+      .issue-jump-bar.is-end .issue-jump-bar__next svg { transform: rotate(180deg); }
+      /* the next card fades out at the edge until the row runs out */
+      .issue-jump-bar.is-live .issue-jump-bar__nav { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), rgba(0,0,0,.25)); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), rgba(0,0,0,.25)); }
+      .issue-jump-bar.is-live.is-end .issue-jump-bar__nav { -webkit-mask-image: none; mask-image: none; }
+      .issue-jump-bar__nav { padding-bottom: 14px; }
+    }
     .df-row { grid-template-columns: minmax(0, 1fr); }
     .df-row::before, .df-node { display: none; }
     .df-card { background: transparent; border: 0; border-top: 1px solid var(--q-line); border-radius: 0 !important; box-shadow: none; padding-top: 8px; }
@@ -421,23 +453,47 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q):has(:is(.hp, .pg--daily, .pg--k
   html body.lp-quiet:not(#q) .masthead__inner::before,
   html body.lp-quiet:not(#q) .back-to-top::before {
     background: var(--q-glass);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(200%);
+    backdrop-filter: blur(14px) saturate(200%);
+    transition: background-color .35s;
+  }
+  /* Content is passing under the bar: thin the fill so it shows through. */
+  html.lp-scrolled body.lp-quiet:not(#q) .masthead__inner::before,
+  html body.lp-quiet:not(#q) .back-to-top::before { background: var(--q-glass-live); }
+  /* Dark: pull bright images down so cream labels keep their contrast. */
+  html[data-theme="dark"] body.lp-quiet:not(#q) .masthead__inner::before,
+  html[data-theme="dark"] body.lp-quiet:not(#q) .back-to-top::before {
+    -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(.52);
+    backdrop-filter: blur(14px) saturate(190%) brightness(.52);
   }
 }
+/* the lens: lit edges, and a highlight that travels as the page moves */
+html body.lp-quiet:not(#q) .masthead__inner::before {
+  box-shadow: inset 0 1px 1px var(--q-rim), inset 0 -1px 1px var(--q-rim), inset 0 0 16px var(--q-lens), inset 0 0 0 .5px var(--q-edge);
+}
+html body.lp-quiet:not(#q) .masthead__inner::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, var(--q-sheen) 46%, transparent 62%) no-repeat;
+  background-size: 260% 100%; background-position: var(--q-x, 0%) 0; opacity: 0; transition: opacity .35s;
+}
+html.lp-scrolled body.lp-quiet:not(#q) .masthead__inner::after { opacity: 1; }
 /* An open drawer or search is already covering the page: drop the header blur. */
 html body.lp-quiet:not(#q).mobile-menu-open .masthead__inner::before,
 html body.lp-quiet:not(#q):has(.header-search-wrap.is-open) .masthead__inner::before {
   background: var(--q-card); -webkit-backdrop-filter: none; backdrop-filter: none;
 }
+html body.lp-quiet:not(#q).mobile-menu-open .masthead__inner::after,
+html body.lp-quiet:not(#q):has(.header-search-wrap.is-open) .masthead__inner::after { display: none; }
 /* Not supported by iOS Safari; covers Chrome, Edge and Firefox. */
 @media (prefers-reduced-transparency: reduce) {
   html body.lp-quiet:not(#q) .masthead__inner::before,
   html body.lp-quiet:not(#q) .back-to-top::before {
     background: var(--q-card); -webkit-backdrop-filter: none; backdrop-filter: none;
   }
+  html body.lp-quiet:not(#q) .masthead__inner::after { display: none; }
 }
 html.lp-scrolled body.lp-quiet:not(#q) .masthead::after { opacity: 1; }
+html.lp-atfoot body.lp-quiet:not(#q) .masthead::after { opacity: 0; }
 
 @media (max-width: 768px) {
   html body.lp-quiet:not(#q) {
@@ -467,5 +523,8 @@ html.lp-scrolled body.lp-quiet:not(#q) .masthead::after { opacity: 1; }
   html body.lp-quiet:not(#q)::before, html body.lp-quiet:not(#q)::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html body.lp-quiet:not(#q) .masthead::after { transition: none; }
+  html body.lp-quiet:not(#q) .masthead::after,
+  html body.lp-quiet:not(#q) .masthead__inner::before,
+  html body.lp-quiet:not(#q) .masthead__inner::after,
+  html body.lp-quiet:not(#q) .issue-jump-bar * { transition: none !important; }
 }
