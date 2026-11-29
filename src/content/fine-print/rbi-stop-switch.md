@@ -19,10 +19,10 @@ keyFigures:
     label: last day to send RBI your comments on the draft
 heroImage: "/images/fine-print/rbi-stop-switch-hero.webp"
 heroImageAlt: "A brass lever swung across a wooden channel holds back a queue of blank brass discs, and the channel beyond it is empty"
-heroImageCaption: "Illustration: Long Press, AI-assisted"
+heroImageCaption: "Illustration: Long Press"
 bodyImage: "/images/fine-print/rbi-stop-switch-body.webp"
 bodyImageAlt: "An older hand and a second hand each hold one half of a torn blank tag, with the torn edges almost meeting"
-bodyImageCaption: "Illustration: Long Press, AI-assisted"
+bodyImageCaption: "Illustration: Long Press"
 bodyImageAfter: "rules"
 applies:
   - who: You have an account with a regular public or private sector bank

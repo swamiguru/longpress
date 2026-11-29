@@ -7,7 +7,7 @@ published: 2026-11-29
 category: "known-issue"
 image: "/images/known-issue/recharge-expiry-incoming-calls-otp.png"
 imageAlt: "A brass mail slot in a chipped teal door, taped over, with blank envelopes jammed against it and fallen below"
-imageCaption: "Illustration: Long Press, AI-assisted"
+imageCaption: "Illustration: Long Press"
 topics: ["telecom", "india-telecom", "jio", "airtel", "vi", "banking", "otp", "india"]
 openSince: 2018
 reportedOn: 2018-11-23
@@ -67,7 +67,7 @@ Jio's terms also let it deactivate a number that hasn't been recharged for 180 d
 
 ![A hand with a screwdriver takes a blank brass plate off a teal door, uncovering a darker patch of paint and old screw holes](/images/known-issue/recharge-expiry-incoming-calls-otp-body.webp)
 
-<figcaption>Illustration: Long Press, AI-assisted</figcaption>
+<figcaption>Illustration: Long Press</figcaption>
 </figure>
 
 ## What the regulator protects
