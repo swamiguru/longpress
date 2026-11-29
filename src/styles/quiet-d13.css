@@ -76,6 +76,38 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
   &:has(.pg--ki)::before { background: radial-gradient(60% 75% at 50% -8%, var(--q-a2), transparent 72%); }
   &:has(.fp)::before { background: radial-gradient(60% 75% at 50% -8%, var(--q-a3), transparent 72%); }
   &:has(.hp)::before, &:has(.hp)::after { top: calc(-1 * (var(--q-head-h) + 20px)); height: 700px; }
+  /* The label sits on the wash, so it needs the darker olive to reach 4.5:1 */
+  .hp .dx__new { color: var(--q-olive); }
+  .hp .dx__new i { background: var(--q-olive); }
+  /* Phones: iOS paints the status bar flat in the ground colour, so the wash
+     starts from nothing at the top of the page and peaks below the header. */
+  @media (max-width: 768px) {
+    &:has(:is(.hp, .pg--daily, .pg--ki, .fp))::before {
+      opacity: .75; /* the peak now sits behind text, so ease it back */
+      -webkit-mask-image: linear-gradient(transparent, rgba(0,0,0,.3) 50px, rgba(0,0,0,.75) 100px, #000 160px, #000 45%, transparent);
+      mask-image: linear-gradient(transparent, rgba(0,0,0,.3) 50px, rgba(0,0,0,.75) 100px, #000 160px, #000 45%, transparent);
+    }
+    &:has(:is(.hp, .pg--daily, .pg--ki, .fp))::after {
+      -webkit-mask-image: radial-gradient(70% 40% at 50% 40%, #000, transparent);
+      mask-image: radial-gradient(70% 40% at 50% 40%, #000, transparent);
+    }
+    &:has(.pg--daily)::before { background: radial-gradient(110% 40% at 50% 22%, var(--q-a1), transparent 72%); }
+    &:has(.pg--ki)::before { background: radial-gradient(110% 40% at 50% 22%, var(--q-a2), transparent 72%); }
+    &:has(.fp)::before { background: radial-gradient(110% 40% at 50% 22%, var(--q-a3), transparent 72%); }
+    /* The homepage layer starts above the page, so its numbers sit lower. */
+    &:has(.hp)::before {
+      background:
+        radial-gradient(70% 36% at 8% 26%, var(--q-a1), transparent 72%),
+        radial-gradient(66% 32% at 62% 20%, var(--q-a2), transparent 72%),
+        radial-gradient(58% 30% at 98% 30%, var(--q-a3), transparent 72%);
+      -webkit-mask-image: linear-gradient(transparent calc(var(--q-head-h) + 20px), rgba(0,0,0,.3) calc(var(--q-head-h) + 70px), rgba(0,0,0,.75) calc(var(--q-head-h) + 120px), #000 calc(var(--q-head-h) + 180px), #000 50%, transparent);
+      mask-image: linear-gradient(transparent calc(var(--q-head-h) + 20px), rgba(0,0,0,.3) calc(var(--q-head-h) + 70px), rgba(0,0,0,.75) calc(var(--q-head-h) + 120px), #000 calc(var(--q-head-h) + 180px), #000 50%, transparent);
+    }
+    &:has(.hp)::after {
+      -webkit-mask-image: radial-gradient(70% 40% at 50% 50%, #000, transparent);
+      mask-image: radial-gradient(70% 40% at 50% 50%, #000, transparent);
+    }
+  }
 
 /* ============================================================
    2. Header: a floating glass capsule
