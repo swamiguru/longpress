@@ -108,7 +108,7 @@ const featuredImg = featured ? kiImage(featured, '(max-width: 719px) 100vw, 600p
 const yearsOpen = featured?.data.openSince ? new Date().getFullYear() - featured.data.openSince : null;
 
 /** Rail previews: lead + one more of each pillar, square thumbnails. */
-const RAIL_THUMB_SIZES = '(max-width: 719px) 68px, 76px';
+const RAIL_THUMB_SIZES = '(max-width: 719px) 104px, 136px';
 const featuredRailImg = featured ? kiImage(featured, RAIL_THUMB_SIZES) : null;
 const earlierRail = earlier[0] ?? null;
 const earlierRailImg = earlierRail ? kiImage(earlierRail, RAIL_THUMB_SIZES) : null;

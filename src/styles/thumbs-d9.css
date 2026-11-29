@@ -22,6 +22,8 @@ html:not([data-lp-legacy]):not([data-lp-legacy]):not([data-lp-legacy]) {
   /* homepage rows: rank + text + thumbnail */
   .hp .dx .dx__a { grid-template-columns: 28px minmax(0, 1fr) var(--lp-thumb); }
   .hp .dx .dx__fig { width: var(--lp-thumb); height: var(--lp-thumb); }
+  /* the Known Issue and Fine Print rail beside them */
+  .hp .dx .dx2-rc__fig { width: var(--lp-thumb); height: var(--lp-thumb); }
   .hp-kr { grid-template-columns: 44px minmax(0, 1fr) var(--lp-thumb); }
   .hp-fpo__a { grid-template-columns: 48px minmax(0, 1fr) var(--lp-thumb); }
   .hp-kt, .hp-fpt { width: var(--lp-thumb); height: var(--lp-thumb); aspect-ratio: auto; }

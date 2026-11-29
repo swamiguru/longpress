@@ -257,13 +257,19 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
     .dx .dx2-rc__t { font-size: .9375rem; }
     .dx .dx2-rc__m { font-size: .8125rem; font-weight: 400; }
     .dx .dx2-rsec + .dx2-rsec { margin-top: 28px; }
-    /* Narrow rail (tablet): the subtitle and meta run the full rail width, under the picture. */
-    @media (min-width: 720px) and (max-width: 1023px) {
-      .dx .dx2-rc { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 13px; align-items: center; }
+    /* Rail pictures are the Daily Five size (--lp-thumb, thumbs-d9.css). From 720px, and on very
+       narrow phones, there is no room for the subtitle beside them, so it runs full width underneath. */
+    @media (max-width: 359px), (min-width: 720px) {
+      .dx .dx2-rc { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 13px; align-items: center; }
       .dx .dx2-rc__tx { display: contents; }
       .dx .dx2-rc__t { margin: 0; }
       .dx .dx2-rc__d { grid-column: 1 / -1; margin-top: 10px; }
       .dx .dx2-rc__m { grid-column: 1 / -1; }
+    }
+    /* Tablet: the rail is too narrow for a title beside the picture, so everything stacks. */
+    @media (min-width: 720px) and (max-width: 899px) {
+      .dx .dx2-rc { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+      .dx .dx2-rc__t { margin-top: 12px; }
     }
     .hp-arch-slim { border: 0; border-block: 1px solid var(--q-line); border-radius: 0; background: transparent; padding: 22px 0; }
 
