@@ -18,7 +18,9 @@ const DAILY_SIZES = [
   { suffix: '1024w', width: 1024, height: 1024 },
 ];
 
-async function processDir(dir, sizeConfigs) {
+// Daily art is grainy photo collage: 72 keeps the grain at about half the
+// weight of 85. Only new or changed sources are regenerated.
+async function processDir(dir, sizeConfigs, quality = 85) {
   if (!fs.existsSync(dir)) return;
   const files = fs.readdirSync(dir);
 
@@ -26,7 +28,7 @@ async function processDir(dir, sizeConfigs) {
     // Recurse: the daily importer files cards under public/images/daily/<date>/
     // so one folder does not end up holding thousands of loose files.
     if (fs.statSync(path.join(dir, file)).isDirectory()) {
-      await processDir(path.join(dir, file), sizeConfigs);
+      await processDir(path.join(dir, file), sizeConfigs, quality);
       continue;
     }
     // Skip generated variants
@@ -63,7 +65,7 @@ async function processDir(dir, sizeConfigs) {
 
           await pipeline
             .resize(config.width, config.height, { fit: 'cover' })
-            .webp({ quality: 85, effort: 4 })
+            .webp({ quality, effort: 4 })
             .toFile(outputPath);
 
           console.log(`  ✓ Generated ${path.relative(process.cwd(), outputPath)} (${config.width}x${config.height})`);
@@ -123,7 +125,7 @@ async function processFit() {
 async function main() {
   console.log('Optimizing responsive images...');
   await processDir('public/images/stories', STORY_SIZES);
-  await processDir('public/images/daily', DAILY_SIZES);
+  await processDir('public/images/daily', DAILY_SIZES, 72);
   // Known Issue illustrations are square, same as Daily Five card art.
   await processDir('public/images/known-issue', DAILY_SIZES);
   // Fallback illustrations (scripts/make-fallbacks.mjs) are square too.

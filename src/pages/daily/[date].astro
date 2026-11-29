@@ -107,6 +107,9 @@ const ANALYSIS = [
   ['catch', 'The catch'],
   ['forYou', 'What it means for you'],
 ] as const;
+
+// The photo-based art starts with this issue, so it is labelled from here on.
+const ART_CREDIT_FROM = '2026-11-30';
 ---
 <BaseLayout title={d.title} seoTitle={d.seoTitle} description={d.description} schema="NewsArticle" published={d.date} image={leadImage} imageAlt={leadAlt} wide section="daily">
   <div class="pg pg--daily pg--article">
@@ -191,22 +194,27 @@ const ANALYSIS = [
                   <span class="df-strip__n"><b>{num}</b> / {String(items.length).padStart(2, '0')}</span>
                 </div>
                 <div class="df-story">
-                  <div class="df-story__media">
-                    <img
-                      src={img.src}
-                      srcset={img.srcset}
-                      sizes={img.sizes}
-                      width={img.width}
-                      height={img.height}
-                      alt={item.imageAlt || `Illustration for the story: ${heading}`}
-                      loading={i < 1 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                    <div class="df-story__chips">
-                      <span class={`df-chip${isOpinion ? ' df-chip--opinion' : ''}`}>{label(item.kind)}</span>
-                      {item.region === 'india' && <span class="df-chip df-chip--india">India</span>}
-                      {isFirstParty && <span class="df-chip df-chip--source">From source</span>}
+                  <div class="df-story__fig">
+                    <div class="df-story__media">
+                      <img
+                        src={img.src}
+                        srcset={img.srcset}
+                        sizes={img.sizes}
+                        width={img.width}
+                        height={img.height}
+                        alt={item.imageAlt || `Illustration for the story: ${heading}`}
+                        loading={i < 1 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                      <div class="df-story__chips">
+                        <span class={`df-chip${isOpinion ? ' df-chip--opinion' : ''}`}>{label(item.kind)}</span>
+                        {item.region === 'india' && <span class="df-chip df-chip--india">India</span>}
+                        {isFirstParty && <span class="df-chip df-chip--source">From source</span>}
+                      </div>
                     </div>
+                    {item.image && dateStr >= ART_CREDIT_FROM && (
+                      <p class="df-story__credit">Illustration: Long Press, AI-assisted</p>
+                    )}
                   </div>
                   <div class="df-story__text">
                     <h2 class="df-story__title">{heading}</h2>

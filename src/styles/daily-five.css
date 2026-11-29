@@ -59,6 +59,8 @@ html[data-theme="dark"] .df-card { box-shadow: var(--shadow-hard-sm); border-col
 .df-story { display: grid; gap: 0; }
 .df-story__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--ground); border-bottom: 2px solid var(--ink); }
 .df-story__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.df-story__credit { margin: 8px 16px 0; font: 500 .8125rem/1.4 var(--mono); color: var(--lp-muted); }
+@media (min-width: 760px) { .df-story__credit { margin-inline: 0; } }
 .df-story__chips { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
 .df-story__text { padding: 20px 18px 22px; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .df-story__title { font: 900 clamp(24px, 3.4vw, 34px)/1.1 var(--display); letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
@@ -76,7 +78,8 @@ html[data-theme="dark"] .df-story__body a, html[data-theme="dark"] .df-part .df-
     grid-template-areas: "media title" "media body" "answer answer";
     grid-template-rows: auto 1fr auto;
   }
-  .df-story__media { grid-area: media; aspect-ratio: 1 / 1; min-height: 0; border-bottom: 0; border-right: 2px solid var(--ink); background: #34323F; }
+  .df-story__fig { grid-area: media; align-self: start; }
+  .df-story__media { aspect-ratio: 1 / 1; min-height: 0; border-bottom: 0; border-right: 2px solid var(--ink); background: #34323F; }
   .df-story__text { display: contents; }
   .df-story__title { grid-area: title; padding: 24px 28px 0; align-self: start; }
   .df-story__body { grid-area: body; padding: 12px 28px 26px; align-content: start; }
