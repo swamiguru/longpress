@@ -293,13 +293,55 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
     .hp-fpl__chip--outline { border-color: var(--q-line); }
     .hp-fpt { border: 0; border-radius: 14px; background: var(--q-fill); }
 
-    .ec .ec__label { color: var(--q-mut); }
-    .ec .ec__btn, .ec .ec__btn:hover { background: var(--q-pill); color: var(--q-ink); border: 0; }
-    .ec .ec__card { min-height: 0; padding: 16px 0 0; background: transparent; border: 0; border-top: 2px solid #19C3AE; border-radius: 0; }
-    .ec--fp .ec__card { border-top-color: #F5C04A; }
-    .ec .ec__meta { color: var(--q-mut); font-size: .8125rem; }
+    /* Carousels: a tinted panel holding whole cards. The cut-off card fades out
+       at the right edge and a bar shows how far along the row you are. */
+    .ec {
+      --ec-a: rgba(25, 195, 174, .22); --ec-b: rgba(25, 195, 174, .05); --ec-c: rgba(205, 224, 99, .16);
+      --ec-line: rgba(10, 111, 98, .22); --ec-mark: #19C3AE; --ec-on: var(--q-teal);
+      padding: 14px 0 16px; overflow: hidden; border: 1px solid var(--ec-line); border-radius: 22px;
+      background: linear-gradient(155deg, var(--ec-a), var(--ec-b) 55%, var(--ec-c)), var(--q-card);
+    }
+    .ec--fp {
+      --ec-a: rgba(245, 192, 74, .26); --ec-b: rgba(245, 192, 74, .06); --ec-c: rgba(205, 224, 99, .15);
+      --ec-line: rgba(122, 82, 0, .22); --ec-mark: #F5C04A; --ec-on: var(--q-yel);
+    }
+    .ec [hidden] { display: none; }
+    .ec .ec__head { margin: 0 0 8px; padding: 0 14px 0 16px; min-height: 44px; }
+    .ec .ec__label { color: var(--q-soft); }
+    .ec .ec__btn, .ec .ec__btn:hover {
+      width: 44px; height: 44px; background: var(--q-card); color: var(--q-ink); border: 1px solid var(--ec-line);
+      box-shadow: 0 6px 16px rgba(19, 18, 24, .10);
+    }
+    .ec .ec__btn:hover { border-color: var(--q-ink); }
+    .ec .ec__btn[aria-disabled="true"] { background: transparent; border-color: var(--ec-line); box-shadow: none; opacity: .4; cursor: default; }
+    .ec .ec__track { gap: 12px; padding: 4px 16px 14px; scroll-padding-inline: 16px; }
+    .ec.is-live .ec__track { scrollbar-width: none; }
+    .ec.is-live .ec__track::-webkit-scrollbar { display: none; }
+    .ec.is-live:not(.at-end) .ec__track:not(:has(:focus-visible)) {
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 96px), transparent);
+      mask-image: linear-gradient(90deg, #000 calc(100% - 96px), transparent);
+    }
+    .ec .ec__item { flex-basis: min(300px, 78%); }
+    .ec .ec__card {
+      min-height: 0; padding: 14px 16px 16px; background: var(--q-idx-card); border: 1px solid var(--ec-line);
+      border-top: 3px solid var(--ec-mark); border-radius: 16px; box-shadow: 0 6px 16px rgba(19, 18, 24, .07);
+      transition: background-color .15s, border-color .15s;
+    }
+    .ec .ec__card:hover { background: var(--q-card); }
+    .ec .ec__meta { color: var(--q-mut); font-size: .8125rem; letter-spacing: 0; text-wrap: balance; }
     .ec .ec__title, .ec .ec__go { color: var(--q-ink); }
     .ec .ec__card:focus-visible, .ec .ec__btn:focus-visible { outline-color: var(--q-ink); }
+    /* Wide screens: three cards and part of a fourth, so the cut is obvious. */
+    @media (min-width: 901px) { .ec .ec__item { flex-basis: calc((100% - 20px) / 3.35); } }
+    .ec__bar { height: 4px; width: 132px; margin: 0 16px; overflow: hidden; border-radius: 999px; background: var(--q-pill); }
+    .ec__thumb { display: block; height: 100%; border-radius: inherit; background: var(--ec-on); }
+    @media (max-width: 768px) {
+      .ec.is-live:not(.at-end) .ec__track:not(:has(:focus-visible)) {
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+      }
+      .ec__bar { margin-inline: auto; }
+    }
   }
 
   /* ---------- Daily Five brief ---------- */
@@ -594,3 +636,12 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .mobile-menu-drawer :is(.mobile
 /* Keep each half of the menu's date strip on one line; wrap between them if narrow. */
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .mobile-menu-drawer .mobile-drawer-telemetry { flex-wrap: wrap; gap: 2px 12px; letter-spacing: 0; }
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .mobile-menu-drawer .mobile-drawer-telemetry > span { white-space: nowrap; }
+/* Carousel panels, dark. */
+html[data-theme="dark"]:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .ec {
+  --ec-a: rgba(25, 195, 174, .17); --ec-b: rgba(25, 195, 174, .04); --ec-c: rgba(205, 224, 99, .10);
+  --ec-line: rgba(63, 214, 195, .24);
+}
+html[data-theme="dark"]:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .ec--fp {
+  --ec-a: rgba(245, 192, 74, .16); --ec-b: rgba(245, 192, 74, .04); --ec-c: rgba(205, 224, 99, .09);
+  --ec-line: rgba(245, 192, 74, .24);
+}

@@ -4,12 +4,11 @@
  * the lead block and the short list on the homepage.
  *
  * Every card is a real <a> in the server HTML, so Googlebot sees the links
- * without running any script. It scrolls and snaps with plain CSS, and the
- * arrow buttons are added by a few lines of script on top of that.
+ * without running any script. It scrolls and snaps with plain CSS. A few lines
+ * of script add the arrows, the position bar and the edge fade on top of that.
  *
- * Colours: the Known Issue band is ink in both themes, so that tone uses fixed
- * dark values. The Fine Print band swaps per theme, so that tone uses role
- * tokens only.
+ * Colours: the styles below are the D7 base. The panel look that readers see
+ * is set in quiet-d13.css.
  */
 interface Item {
   href: string;
@@ -45,6 +44,7 @@ const { id, label, tone, items } = Astro.props;
         </li>
       ))}
     </ul>
+    <div class="ec__bar" data-bar aria-hidden="true" hidden><span class="ec__thumb" data-thumb></span></div>
   </div>
 )}
 
@@ -52,17 +52,43 @@ const { id, label, tone, items } = Astro.props;
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-track]');
     const controls = root.querySelector<HTMLElement>('[data-controls]');
-    if (!track || !controls) return;
-    controls.hidden = false;
-    controls.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) => {
+    const bar = root.querySelector<HTMLElement>('[data-bar]');
+    const thumb = root.querySelector<HTMLElement>('[data-thumb]');
+    if (!track || !controls || !bar || !thumb) return;
+    const buttons = Array.from(controls.querySelectorAll<HTMLButtonElement>('[data-dir]'));
+
+    // The fade, arrows and position bar only show while there is somewhere to scroll.
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const live = max > 4;
+      root.classList.toggle('is-live', live);
+      controls.hidden = !live;
+      bar.hidden = !live;
+      if (!live) return;
+      const x = Math.min(Math.max(track.scrollLeft, 0), max);
+      const atEnd = x > max - 4;
+      root.classList.toggle('at-end', atEnd);
+      // aria-disabled, not disabled, so keyboard focus is not lost at either end.
+      buttons.forEach((b) => {
+        const stop = Number(b.dataset.dir) < 0 ? x < 4 : atEnd;
+        b.setAttribute('aria-disabled', String(stop));
+      });
+      const share = track.clientWidth / track.scrollWidth;
+      thumb.style.width = `${share * 100}%`;
+      thumb.style.marginLeft = `${(1 - share) * (x / max) * 100}%`;
+    };
+
+    buttons.forEach((b) => {
       b.addEventListener('click', () => {
-        const dir = Number(b.dataset.dir);
-        const card = track.querySelector<HTMLElement>('.ec__item');
-        const step = (card ? card.offsetWidth : 280) + 16;
+        const items = track.querySelectorAll<HTMLElement>('.ec__item');
+        const step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth;
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        track.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' });
+        track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: reduce ? 'auto' : 'smooth' });
       });
     });
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
   });
 </script>
 
