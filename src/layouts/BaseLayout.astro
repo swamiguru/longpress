@@ -5,6 +5,7 @@ import '../styles/k-theme.css';
 import '../styles/round-d9.css';
 import '../styles/thumbs-d9.css';
 import '../styles/type-d10.css';
+import '../styles/quiet-d13.css';
 import Logo from '../components/Logo.astro';
 import ReadingProgressBar from '../components/ReadingProgressBar.astro';
 import BackToTop from '../components/BackToTop.astro';
@@ -12,6 +13,7 @@ import HeaderSearch from '../components/HeaderSearch.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import WhatsAppCta from '../components/WhatsAppCta.astro';
+import TabBar from '../components/TabBar.astro';
 import { canonicalUrl, cleanPath, headlineOf } from '../lib/seo/url.mjs';
 import { resolveOgImage } from '../lib/seo/ogImage.mjs';
 
@@ -54,6 +56,11 @@ export interface Props {
    * to you?" / "What to do" blocks). Omit for pages with nothing Q&A-shaped.
    */
   faqItems?: { question: string; answer: string }[];
+  /**
+   * Pillar to mark in the header and tab bar when the path does not say it,
+   * such as a Known Issue story at a root slug.
+   */
+  section?: 'daily' | 'ki' | 'fp';
 }
 /**
  * <title> only. Never cut the headline ourselves: a title ending in "…" reads as
@@ -66,7 +73,7 @@ function fitTitle(t: string, bare: boolean): string {
   if (bare || /\|\s*Long Press\s*$/i.test(t)) return t;
   return t.length + SUFFIX.length <= 60 ? t + SUFFIX : t;
 }
-const { title, description, schema = 'CollectionPage', published, updated, bare = false, wide = false, showProgress, showBackToTop, image, noindex = false, seoTitle, imageAlt, canonicalTo, faqItems } = Astro.props;
+const { title, description, schema = 'CollectionPage', published, updated, bare = false, wide = false, showProgress, showBackToTop, image, noindex = false, seoTitle, imageAlt, canonicalTo, faqItems, section } = Astro.props;
 const shouldShowProgress = showProgress ?? (schema === 'NewsArticle');
 const shouldShowBackToTop = showBackToTop ?? (schema === 'NewsArticle');
 const selfUrl = canonicalUrl(Astro.url.pathname, Astro.site);
@@ -191,15 +198,16 @@ const todayHeaderDate = new Intl.DateTimeFormat('en-IN', {
 }).format(new Date());
 
 const currentPath = cleanPath(Astro.url.pathname);
-const isDailyActive = currentPath === '/daily' || currentPath.startsWith('/daily/');
-const isKnownIssueActive = currentPath === '/known-issue' || currentPath.startsWith('/known-issue/');
+const isDailyActive = section === 'daily' || currentPath === '/daily' || currentPath.startsWith('/daily/');
+const isKnownIssueActive = section === 'ki' || currentPath === '/known-issue' || currentPath.startsWith('/known-issue/');
 const isAboutActive = currentPath === '/about' || currentPath.startsWith('/about/');
-const isFinePrintActive = currentPath === '/fine-print' || currentPath.startsWith('/fine-print/');
+const isFinePrintActive = section === 'fp' || currentPath === '/fine-print' || currentPath.startsWith('/fine-print/');
+const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFinePrintActive ? 'fp' : undefined;
 ---
 <html lang="en-IN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
     <!-- Consent Mode v2 defaults. These MUST run before the GTM snippet below.
          EEA, UK and Switzerland start with every Google storage type denied
@@ -295,7 +303,7 @@ const isFinePrintActive = currentPath === '/fine-print' || currentPath.startsWit
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedImage} />
     <meta name="twitter:image:alt" content={shareAlt} />
-    <meta name="theme-color" content="#131218" />
+    <meta name="theme-color" content="#FCFCFA" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <!-- Anti-FOUC theme detection. Deliberately inline and dependency-free:
@@ -309,11 +317,11 @@ const isFinePrintActive = currentPath === '/fine-print' || currentPath.startsWit
           if (saved === 'dark' || (!saved && prefersDark)) {
             document.documentElement.setAttribute('data-theme', 'dark');
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#131218');
+            if (meta) meta.setAttribute('content', '#111015');
           } else {
             document.documentElement.removeAttribute('data-theme');
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#131218');
+            if (meta) meta.setAttribute('content', '#FCFCFA');
           }
         } catch (e) {}
       })();
@@ -324,7 +332,7 @@ const isFinePrintActive = currentPath === '/fine-print' || currentPath.startsWit
     <slot name="head" />
   </head>
 
-  <body>
+  <body class="lp-quiet">
     {shouldShowProgress && <ReadingProgressBar />}
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W343HCZ5"
@@ -710,5 +718,6 @@ const isFinePrintActive = currentPath === '/fine-print' || currentPath.startsWit
       })();
     </script>
     {shouldShowBackToTop && <BackToTop />}
+    <TabBar section={activeSection} currentPath={currentPath} />
   </body>
 </html>

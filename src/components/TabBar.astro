@@ -1,0 +1,125 @@
+---
+// TabBar.astro: phone navigation (768px and down). Three pillars and search,
+// on clear glass. The brand mark in the header goes home. Shrinks on scroll
+// down. Search opens the header search; without JS it links to /search.
+interface Props {
+  section?: 'daily' | 'ki' | 'fp';
+  currentPath: string;
+}
+const { section, currentPath } = Astro.props;
+const TABS = [
+  { key: 'daily', href: '/daily', label: 'Daily Five' },
+  { key: 'ki', href: '/known-issue', label: 'Known Issue' },
+  { key: 'fp', href: '/fine-print', label: 'Fine Print' },
+] as const;
+---
+<div class="tabbar">
+  <nav class="tabbar__tabs tabbar__glass" aria-label="Sections">
+    {TABS.map((t) => (
+      <a
+        href={t.href}
+        class:list={['tabbar__tab', `tabbar__tab--${t.key}`, { 'is-active': section === t.key }]}
+        aria-current={currentPath === t.href ? 'page' : undefined}
+      >
+        <i aria-hidden="true"></i><span>{t.label}</span>
+      </a>
+    ))}
+  </nav>
+  <a href="/search" class="tabbar__search tabbar__glass" id="tabbar-search" aria-label="Search">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+    </svg>
+  </a>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var last = window.scrollY || 0;
+    var ticking = false;
+    function update() {
+      var y = Math.max(0, window.scrollY || 0);
+      root.classList.toggle('lp-scrolled', y > 8);
+      if (Math.abs(y - last) > 6) {
+        root.classList.toggle('lp-min', y > last && y > 90);
+        last = y;
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+
+    var search = document.getElementById('tabbar-search');
+    if (search) {
+      search.addEventListener('click', function (e) {
+        var trigger = document.getElementById('header-search-trigger');
+        if (!trigger) return;
+        e.preventDefault();
+        e.stopPropagation();
+        trigger.click();
+        // Focus inside the tap so phones open the keyboard.
+        var input = document.querySelector('#header-search-wrap input');
+        if (input) input.focus({ preventScroll: true });
+      });
+    }
+  })();
+</script>
+
+<style is:global>
+  .tabbar { display: none; }
+  @media (max-width: 768px) {
+    .tabbar {
+      display: flex; gap: 8px; align-items: flex-end; position: fixed; z-index: 40;
+      left: calc(12px + env(safe-area-inset-left)); right: calc(12px + env(safe-area-inset-right));
+      bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 460px; margin-inline: auto;
+    }
+    .tabbar__glass { position: relative; isolation: isolate; border-radius: 999px; box-shadow: var(--q-shade); color: var(--q-ink); }
+    .tabbar__glass::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--q-card);
+      box-shadow: inset 0 1px 0 var(--q-rim), inset 0 -1px 1px var(--q-rim), inset 0 0 0 .5px var(--q-edge);
+    }
+    .tabbar__tabs { display: flex; flex: 1; min-width: 0; height: 62px; padding: 5px; transition: height .2s; }
+    .tabbar__tab {
+      flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      border-radius: 999px; font: 700 .8125rem/1.1 Figtree, sans-serif; color: var(--q-ink); text-decoration: none; white-space: nowrap;
+    }
+    .tabbar__tab i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+    .tabbar__tab--daily { --dot: #CDE063; }
+    .tabbar__tab--ki { --dot: #19C3AE; }
+    .tabbar__tab--fp { --dot: #F5C04A; }
+    .tabbar__tab.is-active { background: var(--q-pill); }
+    .tabbar__search { width: 62px; height: 62px; flex: none; display: grid; place-items: center; transition: width .2s, height .2s; }
+    html.lp-min .tabbar__tabs { height: 52px; }
+    html.lp-min .tabbar__search { width: 52px; height: 52px; }
+    html.lp-min .tabbar__tab:not(.is-active) i { display: none; }
+
+    /* Out of the way while the drawer or the search is open. */
+    body.mobile-menu-open .tabbar,
+    body:has(.header-search-wrap.is-open) .tabbar { display: none; }
+  }
+  /* One blur layer for the whole bar; the header is the other. The round search
+     button is near-solid so phones never run a third. */
+  .tabbar__search::before { opacity: .96; }
+  /* Small phones: two-line labels, so they never run into each other. */
+  @media (max-width: 374px) {
+    .tabbar { left: 8px; right: 8px; gap: 6px; }
+    .tabbar__tab span { max-width: 3.6rem; white-space: normal; text-align: center; }
+    .tabbar__search { width: 54px; }
+    html.lp-min .tabbar__search { width: 52px; }
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .tabbar__tabs::before {
+      background: var(--q-glass);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      backdrop-filter: blur(18px) saturate(180%);
+    }
+  }
+  /* Not supported by iOS Safari; covers other browsers. */
+  @media (prefers-reduced-transparency: reduce) {
+    .tabbar__glass::before { background: var(--q-card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tabbar__tabs, .tabbar__search { transition: none; } }
+  @media print { .tabbar { display: none; } }
+</style>

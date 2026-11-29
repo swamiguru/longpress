@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import StorySwitch from '../../components/StorySwitch.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
 import AdSlot from '../../components/AdSlot.astro';
@@ -107,7 +108,7 @@ const ANALYSIS = [
   ['forYou', 'What it means for you'],
 ] as const;
 ---
-<BaseLayout title={d.title} seoTitle={d.seoTitle} description={d.description} schema="NewsArticle" published={d.date} image={leadImage} imageAlt={leadAlt} wide>
+<BaseLayout title={d.title} seoTitle={d.seoTitle} description={d.description} schema="NewsArticle" published={d.date} image={leadImage} imageAlt={leadAlt} wide section="daily">
   <div class="pg pg--daily pg--article">
   <article>
     <PageCrumb label="The Daily Five" href="/daily" />
@@ -380,6 +381,8 @@ const ANALYSIS = [
     </nav>
   </article>
   </div>
+
+  {items.length > 1 && <StorySwitch slots={items.map((item) => item.slot)} />}
 
   <script is:inline>
     function scrollCurrentHashIntoView() {

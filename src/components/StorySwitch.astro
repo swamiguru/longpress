@@ -1,0 +1,71 @@
+---
+// StorySwitch.astro: 01 to 05 jump control for a brief, phones only. It sits
+// above the tab bar while the stories are on screen. Solid, not glass, so the
+// page never has more than two blur layers.
+interface Props { slots: number[] }
+const { slots } = Astro.props;
+---
+<nav class="story-switch" id="story-switch" aria-label="Jump to a story">
+  {slots.map((n) => <a href={`#story-${n}`} data-story={n}>{String(n).padStart(2, '0')}</a>)}
+</nav>
+
+<script is:inline>
+  (function () {
+    var bar = document.getElementById('story-switch');
+    if (!bar) return;
+    var links = [].slice.call(bar.querySelectorAll('a'));
+    var rows = links.map(function (a) { return document.getElementById('story-' + a.getAttribute('data-story')); });
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (!rows[0] || !rows[rows.length - 1]) return;
+      var h = window.innerHeight;
+      var inside = rows[0].getBoundingClientRect().top < h * 0.4 &&
+        rows[rows.length - 1].getBoundingClientRect().bottom > h * 0.6;
+      bar.classList.toggle('is-on', inside);
+      var current = 0;
+      rows.forEach(function (r, i) { if (r && r.getBoundingClientRect().top < h * 0.45) current = i; });
+      links.forEach(function (a, i) {
+        if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+    // Jump without adding history entries, so Back still leaves the brief.
+    bar.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      var row = document.getElementById('story-' + a.getAttribute('data-story'));
+      if (!row) return;
+      e.preventDefault();
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  })();
+</script>
+
+<style is:global>
+  .story-switch { display: none; }
+  @media (max-width: 768px) {
+    .story-switch {
+      display: flex; gap: 2px; padding: 4px; position: fixed; z-index: 39; left: 50%; transform: translateX(-50%);
+      bottom: calc(80px + env(safe-area-inset-bottom)); border-radius: 999px; background: var(--q-card);
+      border: 1px solid var(--q-line); box-shadow: var(--q-shade);
+      visibility: hidden; opacity: 0; transition: opacity .2s, bottom .2s, visibility .2s;
+    }
+    .story-switch.is-on { visibility: visible; opacity: 1; }
+    html.lp-min .story-switch { bottom: calc(70px + env(safe-area-inset-bottom)); }
+    .story-switch a {
+      width: 44px; height: 40px; display: grid; place-items: center; border-radius: 999px;
+      font: 600 .9375rem/1 "IBM Plex Mono", monospace; color: var(--q-ink); text-decoration: none;
+    }
+    .story-switch a[aria-current="true"] { background: #CDE063; color: #131218; }
+    body.mobile-menu-open .story-switch,
+    body:has(.header-search-wrap.is-open) .story-switch { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .story-switch { transition: none; } }
+  @media print { .story-switch { display: none; } }
+</style>

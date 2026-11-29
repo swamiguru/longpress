@@ -83,6 +83,7 @@ const leadCaption = d.image ? d.imageCaption : d.heroImageCaption;
   imageAlt={d.heroImage ? d.heroImageAlt : d.imageAlt}
   seoTitle={d.seoTitle}
   wide
+  section={d.category === 'known-issue' ? 'ki' : undefined}
 >
   <div class={`pg ${d.category === 'known-issue' ? 'pg--ki' : 'pg--daily'} pg--article`}>
   <article>

@@ -2,8 +2,8 @@ export type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'longpress-theme';
 const META_COLOR: Record<Theme, string> = {
-  light: '#131218',
-  dark: '#131218',
+  light: '#FCFCFA',
+  dark: '#111015',
 };
 
 export function getTheme(): Theme {
