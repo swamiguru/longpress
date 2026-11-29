@@ -6,7 +6,8 @@ description: "Jio, Airtel and Vi can cut incoming calls and texts after your pac
 published: 2026-11-29
 category: "known-issue"
 image: "/images/known-issue/recharge-expiry-incoming-calls-otp.png"
-imageAlt: "An envelope marked with a key waits outside a shut mailbox, with a large SIM card standing behind it"
+imageAlt: "A brass mail slot in a chipped teal door, taped over, with blank envelopes jammed against it and fallen below"
+imageCaption: "Illustration: Long Press, AI-assisted"
 topics: ["telecom", "india-telecom", "jio", "airtel", "vi", "banking", "otp", "india"]
 openSince: 2018
 reportedOn: 2018-11-23
@@ -62,7 +63,12 @@ Only Jio's wording promises a minimum. Airtel's 15 days is the most you get.
 
 Jio's terms also let it deactivate a number that hasn't been recharged for 180 days after the last pack expired, even if the SIM was used in between.
 
-![Three hourglasses, each smaller than the last and the smallest empty, stand beside a SIM card and an envelope waiting under a mail slot](/images/known-issue/recharge-expiry-incoming-calls-otp-body.webp)
+<figure>
+
+![A hand with a screwdriver takes a blank brass plate off a teal door, uncovering a darker patch of paint and old screw holes](/images/known-issue/recharge-expiry-incoming-calls-otp-body.webp)
+
+<figcaption>Illustration: Long Press, AI-assisted</figcaption>
+</figure>
 
 ## What the regulator protects
 

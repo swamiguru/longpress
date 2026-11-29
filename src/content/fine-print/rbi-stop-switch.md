@@ -18,9 +18,11 @@ keyFigures:
   - big: 14 Dec
     label: last day to send RBI your comments on the draft
 heroImage: "/images/fine-print/rbi-stop-switch-hero.webp"
-heroImageAlt: "A yellow lever on a pipe pulled across to shut it, with a row of coins held back behind a gate inside the pipe"
+heroImageAlt: "A brass lever swung across a wooden channel holds back a queue of blank brass discs, and the channel beyond it is empty"
+heroImageCaption: "Illustration: Long Press, AI-assisted"
 bodyImage: "/images/fine-print/rbi-stop-switch-body.webp"
-bodyImageAlt: "A padlock with two keyholes, a grey key in one and a yellow key going into the other"
+bodyImageAlt: "An older hand and a second hand each hold one half of a torn blank tag, with the torn edges almost meeting"
+bodyImageCaption: "Illustration: Long Press, AI-assisted"
 bodyImageAfter: "rules"
 applies:
   - who: You have an account with a regular public or private sector bank
