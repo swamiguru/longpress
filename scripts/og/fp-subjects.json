@@ -50,5 +50,9 @@
   "cash-money-transfer-limits": {
     "hero": "a small cloth money pouch tied shut with string, sliding along a long rope bridge towards a little house, the pouch filled yellow",
     "body": "a narrow funnel with a stack of coins above it, only a few coins passing through the thin spout at the bottom, the coins passing through filled yellow"
+  },
+  "rbi-stop-switch": {
+    "hero": "a large old-fashioned lever switch mounted on a water pipe, pulled down to the off position, with a row of coins stopped behind it inside a clear section of pipe, the lever filled yellow",
+    "body": "a sturdy padlock with two keyholes side by side and two keys on separate rings, one key already in its hole and the second key held just apart, the second key filled yellow"
   }
 }
