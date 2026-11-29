@@ -83,8 +83,15 @@
   .hp .dx .dx__lead-title{position:relative;z-index:2;margin:0;font-size:26px;color:#fff}
   .hp .dx .dx__lead-num,
   .hp .dx .dx__lead .dx__tag{color:#fff !important}
-  .hp .dx .dx__lead-tx{margin-top:18px}
-  .hp .dx .dx__lead-take{margin:0;-webkit-line-clamp:2;line-clamp:2}
+  /* Teaser: align its left edge with the overlaid title above it (same
+     24px inset) instead of sitting flush with the card edge, and bridge
+     the two with the site's own accent-bar motif (same device as the
+     .dx__bar under the intro's standfirst) so it reads as one designed
+     unit continuing down from the image, not an unstyled paragraph
+     appended below it. */
+  .hp .dx .dx__lead-tx{margin:0;padding-left:24px}
+  .hp .dx .dx__lead-tx::before{content:'';display:block;width:40px;height:3px;background:var(--dx-lime,var(--lp-lime));margin:20px 0 14px}
+  .hp .dx .dx__lead-take{margin:0;max-width:62ch;font-size:16.5px;line-height:1.6;-webkit-line-clamp:2;line-clamp:2}
 
   /* Rail: compact the WhatsApp card so it reads as a sidebar module. */
   html:not([data-lp-legacy]) .hp .dx .dx2-wa-strip{display:none !important}
