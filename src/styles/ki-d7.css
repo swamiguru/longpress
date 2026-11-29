@@ -82,6 +82,20 @@ html:not([data-lp-legacy]) .pg--ki {
   .prose a:hover { background: var(--pc-tint); }
   .prose blockquote { border-left: 4px solid var(--pc); background: transparent; }
 
+  /* tables in the story body (29 Nov). Markdown tables had no styling at all. */
+  .prose table { width: 100%; margin: 28px 0 32px; border-collapse: separate; border-spacing: 0; background: var(--lp-tint-n); border-radius: var(--lp-r-media, 16px); overflow: hidden; font-size: 1.1875rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .prose th, .prose td { padding: 14px 16px; text-align: left; vertical-align: top; }
+  .prose td { font-size: 1.0625rem; }
+  .prose thead th { background: var(--pc-tint); color: var(--pc-text); font: 700 .8125rem/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; vertical-align: bottom; }
+  .prose tbody tr + tr td { border-top: 1px solid var(--lp-rule); }
+  .prose tbody td:first-child { font-weight: 700; }
+  .prose td small { display: block; margin-top: 6px; font-size: .9375rem; line-height: 1.5; color: var(--lp-muted); }
+  @media (max-width: 480px) {
+    .prose td { font-size: 1rem; }
+    .prose th, .prose td { padding: 12px 10px; }
+    .prose thead th { letter-spacing: .02em; }
+  }
+
   /* ---------- the take ---------- */
   .take { background: transparent; color: var(--lp-ink); border: 0; border-top: 4px solid var(--pc); padding: 20px 0 0; margin-top: var(--s7); overflow: visible; }
   .take::before { display: none; }
