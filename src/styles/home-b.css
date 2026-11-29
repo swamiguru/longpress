@@ -1,0 +1,111 @@
+/* Option B homepage additions — evergreen teaser, slim archive.
+   Built from role tokens so light and dark swap. Loaded after home-d7.css. */
+
+/* Known Issue / Fine Print rail previews + WhatsApp live in .dx2-rail now
+   (see the "Daily Five + rail" block below) — the old one-line evergreen
+   teaser strip they replaced has been removed. */
+
+/* Slim Daily Five archive strip */
+.hp .hp-arch-slim{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 0;padding:14px 16px;border:1px solid var(--lp-line);border-radius:12px;background:var(--lp-surf);text-decoration:none;color:var(--lp-ink)}
+.hp .hp-arch-slim__k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--lp-muted)}
+.hp .hp-arch-slim__t{font-family:var(--sans);font-weight:600;font-size:14.5px}
+.hp .hp-arch-slim__go{margin-left:auto;font-family:var(--sans);font-weight:700;font-size:13.5px;color:var(--lp-ink)}
+.hp .hp-arch-slim:hover{border-color:var(--lp-ink)}
+
+/* Daily Five: a bigger lead story beside the intro, stories 2-5 stacked full-width below,
+   so the four fill the space the five used to leave under the WhatsApp card. */
+.hp .dx .dx__lead{text-decoration:none;color:var(--lp-ink)}
+.hp .dx .dx__lead-fig{overflow:hidden;background:color-mix(in srgb, var(--lp-ink) 8%, transparent)}
+.hp .dx .dx__lead-fig img{width:100%;height:100%;object-fit:cover;display:block}
+.hp .dx .dx__lead-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.hp .dx .dx__lead-num{font:600 22px/1 var(--mono);color:var(--dx-olive,#657B00)}
+.hp .dx .dx__lead .dx__tag{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lp-muted)}
+.hp .dx .dx__lead-title{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.015em}
+.hp .dx .dx__lead-take{margin:8px 0 0;font:400 16px/1.5 "Source Serif 4",Georgia,serif;color:var(--lp-ink-soft,var(--lp-muted));display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hp .dx .dx__lead:hover .dx__lead-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--lp-lime)}
+
+/* Daily Five + rail: lead story (desktop: full-bleed image, title overlaid),
+   rows 2-5 below it, and a right-hand rail of Known Issue + Fine Print
+   previews with a WhatsApp card at the foot — so the rail fills the same
+   height as the story column instead of leaving blank space beside it. */
+.hp .dx .dx2-wa-strip{margin:16px 0 22px}
+.hp .dx .dx2-wa-card{margin-top:20px}
+.hp .dx .dx2-rsec + .dx2-rsec{margin-top:4px}
+.hp .dx .dx2-rhead{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
+.hp .dx .dx2-rhead i{width:9px;height:9px;border-radius:50%;flex:none}
+.hp .dx .dx2-rhead--ki{color:var(--lp-teal)}
+.hp .dx .dx2-rhead--ki i{background:var(--lp-teal)}
+.hp .dx .dx2-rhead--fp{color:var(--lp-fp)}
+.hp .dx .dx2-rhead--fp i{background:var(--lp-fp)}
+.hp .dx .dx2-rc{display:flex;gap:13px;border-radius:13px;padding:13px;margin-bottom:11px;text-decoration:none;color:var(--lp-ink);border:1px solid var(--lp-line)}
+.hp .dx .dx2-rc--ki{background:color-mix(in srgb, var(--lp-teal) 10%, var(--lp-surf))}
+.hp .dx .dx2-rc--fp{background:color-mix(in srgb, var(--lp-fp) 12%, var(--lp-surf))}
+.hp .dx .dx2-rc:hover{border-color:var(--lp-ink)}
+.hp .dx .dx2-rc__fig{width:72px;height:72px;flex:none;border-radius:10px;overflow:hidden;background:color-mix(in srgb, var(--lp-ink) 8%, transparent)}
+.hp .dx .dx2-rc__fig img{width:100%;height:100%;object-fit:cover;display:block}
+.hp .dx .dx2-rc__t{margin:0 0 4px;font-family:var(--sans);font-weight:700;font-size:14.5px;line-height:1.3}
+.hp .dx .dx2-rc__d{margin:0 0 6px;font:400 12.5px/1.4 "Source Serif 4",Georgia,serif;color:var(--lp-ink-soft,var(--lp-muted));display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hp .dx .dx2-rc__m{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--lp-muted)}
+
+@media(min-width:720px){
+  html:not([data-lp-legacy]) .hp .dx .dx2-grid{display:grid !important;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) !important;column-gap:48px !important;align-items:start !important}
+  html:not([data-lp-legacy]) .hp .dx .dx__in{
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-areas:"intro" "lead" "list" !important;
+    gap:10px !important;align-items:start !important;
+  }
+  html:not([data-lp-legacy]) .hp .dx .dx__intro{grid-area:intro}
+  html:not([data-lp-legacy]) .hp .dx .dx__lead{grid-area:lead;display:flex !important;flex-direction:column !important}
+  html:not([data-lp-legacy]) .hp .dx .dx__list{grid-area:list;margin-top:6px}
+  html:not([data-lp-legacy]) .hp .dx .dx__row.dx__row--lead{display:none !important}
+
+  /* Intro: let the sub line use the full column width instead of wrapping
+     narrow with blank space beside it — fewer, longer lines, less height. */
+  html:not([data-lp-legacy]) .hp .dx .dx__sub{max-width:760px !important}
+
+  /* Full-width, squarish lead image; the image fills the box (position:
+     absolute, z-index 0), the scrim sits above it (z-index 1), and the
+     eyebrow + title stay in NORMAL FLOW as flex children of the now-flex
+     .dx__lead-fig, stacked bottom-up with a real gap between them — so
+     they can never overlap regardless of how many lines the title wraps
+     to (no fragile fixed `bottom` offsets). The teaser
+     (.dx__lead-tx > .dx__lead-take) stays a separate element right after
+     the image, in normal flow, ink-on-white. */
+  .hp .dx .dx__lead-fig{
+    width:100% !important;height:auto !important;border-radius:16px;aspect-ratio:16/10;
+    position:relative;overflow:hidden;
+    display:flex !important;flex-direction:column !important;justify-content:flex-end !important;
+    gap:8px !important;padding:0 24px 20px !important;
+  }
+  .hp .dx .dx__lead-fig img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+  .hp .dx .dx__lead-fig::after{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(180deg,rgba(19,18,24,0) 45%,rgba(19,18,24,.85) 100%)}
+  .hp .dx .dx__lead-eyebrow{position:relative;z-index:2;margin:0 !important}
+  .hp .dx .dx__lead-title{position:relative;z-index:2;margin:0;font-size:26px;color:#fff}
+  .hp .dx .dx__lead-num,
+  .hp .dx .dx__lead .dx__tag{color:#fff !important}
+  /* Teaser: align its left edge with the overlaid title above it (same
+     24px inset) instead of sitting flush with the card edge, and bridge
+     the two with the site's own accent-bar motif (same device as the
+     .dx__bar under the intro's standfirst) so it reads as one designed
+     unit continuing down from the image, not an unstyled paragraph
+     appended below it. */
+  .hp .dx .dx__lead-tx{margin:0;padding-left:24px}
+  .hp .dx .dx__lead-tx::before{content:'';display:block;width:40px;height:3px;background:var(--dx-lime,var(--lp-lime));margin:20px 0 14px}
+  .hp .dx .dx__lead-take{margin:0;max-width:62ch;font-size:16.5px;line-height:1.6;-webkit-line-clamp:2;line-clamp:2}
+
+  /* Rail: compact the WhatsApp card so it reads as a sidebar module. */
+  html:not([data-lp-legacy]) .hp .dx .dx2-wa-strip{display:none !important}
+  html:not([data-lp-legacy]) .hp .dx .dx2-wa-card .wa-card{padding:20px !important;display:flex !important;flex-direction:column !important;align-items:flex-start !important}
+  html:not([data-lp-legacy]) .hp .dx .dx2-wa-card .wa-card__icon{width:32px !important;height:32px !important;margin-bottom:12px !important}
+  html:not([data-lp-legacy]) .hp .dx .dx2-wa-card .wa-card__heading{font-size:16px !important;margin:0 0 6px !important}
+  html:not([data-lp-legacy]) .hp .dx .dx2-wa-card .wa-card__text{font-size:13px !important;margin:0 0 14px !important}
+  html:not([data-lp-legacy]) .hp .dx .dx2-wa-card .wa-btn{font-size:12px !important;padding:9px 14px !important}
+}
+
+@media(max-width:719px){
+  html:not([data-lp-legacy]) .hp .dx .dx__lead{display:none !important}
+  html:not([data-lp-legacy]) .hp .dx .dx2-wa-card{display:none !important}
+  html:not([data-lp-legacy]) .hp .dx .dx__go{order:7}
+  .hp .dx .dx2-rc{align-items:center}
+  .hp .dx .dx2-rc__fig{width:60px;height:60px}
+}

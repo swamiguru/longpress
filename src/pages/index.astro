@@ -17,9 +17,9 @@ const archive = briefs.slice(1, 5);
 const allStories = (await getCollection('stories', ({ data }) => !data.draft))
   .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 const featured = allStories[0];
-const earlier = allStories.slice(1, 6);
-// Carousel: the next 10 after the lead and the five-item list.
-const kiCarousel = allStories.slice(6, 16).map((s) => ({
+const earlier = allStories.slice(1, 4);
+// Carousel: the next 5 after the lead and the three-item list.
+const kiCarousel = allStories.slice(4, 9).map((s) => ({
   href: `/${s.data.slug}`,
   title: s.data.title,
   meta: `${new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(s.data.published)}`,
@@ -31,8 +31,8 @@ const finePrint = (await getCollection('finePrint', ({ data }) => !data.draft))
 const fpLead = finePrint[0];
 const fpRsRow = fpLead?.data.costs?.rows.find((r) => r.highlight) ?? fpLead?.data.costs?.rows[0];
 const fpRs = fpRsRow && fpRsRow.amount.length <= 14 ? { amount: fpPlain(fpRsRow.amount), item: fpPlain(fpRsRow.item) } : null;
-const fpMore = finePrint.slice(1, 5);
-const fpCarousel = finePrint.slice(5, 15).map((f) => ({
+const fpMore = finePrint.slice(1, 4);
+const fpCarousel = finePrint.slice(4, 9).map((f) => ({
   href: `/fine-print/${f.data.slug}`,
   title: f.data.title,
   meta: `${f.data.category} \u00b7 Checked ${new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(f.data.lastChecked)}`,
@@ -85,7 +85,7 @@ const tiles = today
   ? today.data.items.slice(0, 5).map((item, i) => {
       const generated = Boolean(item.image);
       const src = item.image ?? fallbackFor(item.kind, today.data.date);
-      const sizes = i === 0 ? '(max-width: 719px) 84px' : '(max-width: 719px) 84px';
+      const sizes = i === 0 ? '(max-width: 719px) 84px, 760px' : '(max-width: 719px) 84px';
       return { item, generated, img: getResponsiveImage(src, { aspectRatio: '1/1', customSizes: sizes }) };
     })
   : [];
@@ -106,12 +106,21 @@ const reportedISO = reportedOn ? reportedOn.toISOString().slice(0, 10) : '';
 const daysOpen = reportedOn ? Math.floor((Date.now() - reportedOn.getTime()) / 86_400_000) : null;
 const featuredImg = featured ? kiImage(featured, '(max-width: 719px) 100vw, 600px') : null;
 const yearsOpen = featured?.data.openSince ? new Date().getFullYear() - featured.data.openSince : null;
+
+/** Rail previews: lead + one more of each pillar, square thumbnails. */
+const RAIL_THUMB_SIZES = '(max-width: 719px) 68px, 76px';
+const featuredRailImg = featured ? kiImage(featured, RAIL_THUMB_SIZES) : null;
+const earlierRail = earlier[0] ?? null;
+const earlierRailImg = earlierRail ? kiImage(earlierRail, RAIL_THUMB_SIZES) : null;
+const fpRailSecond = fpMore[0] ?? null;
+const fpRailSecondImg = fpRailSecond ? fpImage(fpRailSecond, '1/1', RAIL_THUMB_SIZES) : null;
 import '../styles/home-daily.css';
 import '../styles/landing-heads.css';
 import '../styles/chrome-d7.css';
 import '../styles/home-d7.css';
 import '../styles/df-d8.css';
 import '../styles/fade-d11.css';
+import '../styles/home-b.css';
 ---
 <BaseLayout
   title="Long Press: five tech stories every morning"
@@ -132,6 +141,7 @@ import '../styles/fade-d11.css';
   <!-- 1. Today's Five -->
   {today && (
     <section class="dx" aria-labelledby="todays-five-heading" id="section-todays-five">
+      <div class="dx2-grid">
       <div class="dx__in">
         <header class="dx__intro">
           <span class="dx__new"><i aria-hidden="true"></i>New today <span aria-hidden="true">&middot;</span> <time datetime={today.data.date.toISOString().slice(0, 10)}>{wdFmt.format(today.data.date)} {dayFmt.format(today.data.date)} {monFmt.format(today.data.date)}</time></span>
@@ -139,12 +149,36 @@ import '../styles/fade-d11.css';
           <p class="dx__sub">Five tech stories every morning, each one told the same way: the problem, what changed, the catch, and what it means for you.</p>
           <span class="dx__bar" aria-hidden="true"></span>
           <a href={path(today)} class="dx__go" id="link-read-full-issue">Read the full issue &rarr;</a>
-          <div class="dx__wa"><WhatsAppCta variant="card" location="home_daily_five_card" /></div>
         </header>
 
+        {tiles[0] && (
+          <a class="dx__lead" href={`${path(today)}#story-${tiles[0].item.slot}`} id="daily-lead">
+            <span class="dx__lead-fig">
+              <img
+                src={tiles[0].img.src}
+                srcset={tiles[0].img.srcset}
+                sizes="(max-width: 719px) 84px, 760px"
+                width={tiles[0].img.width}
+                height={tiles[0].img.height}
+                alt=""
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="dx__lead-eyebrow">
+                <span class="dx__lead-num" aria-hidden="true">01</span>
+                <span class:list={['dx__tag', { 'dx__tag--op': OPINION_TAG.includes(tiles[0].item.kind) }]}>{label(tiles[0].item.kind)}</span>
+              </span>
+              <h3 class="dx__lead-title">{tiles[0].item.heading}</h3>
+            </span>
+            <span class="dx__lead-tx">
+              <p class="dx__lead-take">{excerpt(tiles[0].item.teaser || tiles[0].item.forYou || tiles[0].item.body, 240)}</p>
+            </span>
+          </a>
+        )}
         <ol class="dx__list" id="daily-list">
           {tiles.map(({ item, img }, i) => (
-            <li class="dx__row" id={`daily-list-slot-${item.slot}`}>
+            <li class:list={['dx__row', { 'dx__row--lead': i === 0 }]} id={`daily-list-slot-${item.slot}`}>
               <a class="dx__a" href={`${path(today)}#story-${item.slot}`}>
                 <span class="dx__num" aria-hidden="true">{String(item.slot).padStart(2, '0')}</span>
                 <span class="dx__tx">
@@ -161,7 +195,6 @@ import '../styles/fade-d11.css';
                     height={img.height}
                     alt=""
                     loading={i === 0 ? 'eager' : 'lazy'}
-                    fetchpriority={i === 0 ? 'high' : 'auto'}
                     decoding="async"
                   />
                 </span>
@@ -169,44 +202,75 @@ import '../styles/fade-d11.css';
             </li>
           ))}
         </ol>
+        </div>
+        <aside class="dx2-rail" aria-label="Known Issue and Fine Print previews">
+          <div class="dx2-wa-strip">{today && <WhatsAppCta variant="strip" location="home_after_five" />}</div>
+
+          {(featured || earlierRail) && (
+            <div class="dx2-rsec">
+              <p class="dx2-rhead dx2-rhead--ki"><i aria-hidden="true"></i>Known Issue</p>
+              {featured && featuredRailImg && (
+                <a class="dx2-rc dx2-rc--ki" href={`/${featured.data.slug}`} id="rail-known-issue-lead">
+                  <span class="dx2-rc__fig">
+                    <img src={featuredRailImg.src} srcset={featuredRailImg.srcset} sizes={featuredRailImg.sizes} width={featuredRailImg.width} height={featuredRailImg.height} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="dx2-rc__tx">
+                    <h3 class="dx2-rc__t">{featured.data.title}</h3>
+                    <p class="dx2-rc__d">{featured.data.description}</p>
+                    <span class="dx2-rc__m">{daysOpen && daysOpen > 0 ? `${daysOpen.toLocaleString('en-US')} days open` : yearsOpen && yearsOpen > 0 ? `${yearsOpen} years open` : getArticleReadingTime(featured).text}</span>
+                  </span>
+                </a>
+              )}
+              {earlierRail && earlierRailImg && (
+                <a class="dx2-rc dx2-rc--ki" href={`/${earlierRail.data.slug}`} id="rail-known-issue-second">
+                  <span class="dx2-rc__fig">
+                    <img src={earlierRailImg.src} srcset={earlierRailImg.srcset} sizes={earlierRailImg.sizes} width={earlierRailImg.width} height={earlierRailImg.height} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="dx2-rc__tx">
+                    <h3 class="dx2-rc__t">{earlierRail.data.title}</h3>
+                    <p class="dx2-rc__d">{earlierRail.data.description}</p>
+                    <span class="dx2-rc__m">{med.format(earlierRail.data.published)}</span>
+                  </span>
+                </a>
+              )}
+            </div>
+          )}
+
+          {(fpLead || fpRailSecond) && (
+            <div class="dx2-rsec">
+              <p class="dx2-rhead dx2-rhead--fp"><i aria-hidden="true"></i>Fine Print</p>
+              {fpLead && fpLeadImg && (
+                <a class="dx2-rc dx2-rc--fp" href={`/fine-print/${fpLead.data.slug}`} id="rail-fine-print-lead">
+                  <span class="dx2-rc__fig">
+                    <img src={fpLeadImg.src} srcset={fpLeadImg.srcset} sizes={fpLeadImg.sizes} width={fpLeadImg.width} height={fpLeadImg.height} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="dx2-rc__tx">
+                    <h3 class="dx2-rc__t">{fpLead.data.title}</h3>
+                    <p class="dx2-rc__d">{fpPlain(fpLead.data.oneLine)}</p>
+                    <span class="dx2-rc__m">{fpLead.data.category} &middot; Checked {med.format(fpLead.data.lastChecked)}</span>
+                  </span>
+                </a>
+              )}
+              {fpRailSecond && fpRailSecondImg && (
+                <a class="dx2-rc dx2-rc--fp" href={`/fine-print/${fpRailSecond.data.slug}`} id="rail-fine-print-second">
+                  <span class="dx2-rc__fig">
+                    <img src={fpRailSecondImg.src} srcset={fpRailSecondImg.srcset} sizes={fpRailSecondImg.sizes} width={fpRailSecondImg.width} height={fpRailSecondImg.height} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="dx2-rc__tx">
+                    <h3 class="dx2-rc__t">{fpRailSecond.data.title}</h3>
+                    <p class="dx2-rc__d">{fpPlain(fpRailSecond.data.oneLine)}</p>
+                    <span class="dx2-rc__m">{fpRailSecond.data.category} &middot; Checked {med.format(fpRailSecond.data.lastChecked)}</span>
+                  </span>
+                </a>
+              )}
+            </div>
+          )}
+
+          <div class="dx2-wa-card"><WhatsAppCta variant="card" location="home_rail_card" /></div>
+        </aside>
       </div>
     </section>
   )}
-
-  {today && <WhatsAppCta variant="strip" location="home_after_five" />}
-
-  <!-- 2. The Daily Five Archive -->
-  {archive.length > 0 && (
-    <section class="hp-archive" aria-labelledby="heading-daily-archive" id="section-daily-archive">
-      <div class="hp-shead">
-        <h2 id="heading-daily-archive">The Daily Five Archive</h2>
-        <a href="/daily" class="hp-btn" id="link-all-daily-archive">All {briefs.length} issues &rarr;</a>
-      </div>
-      <ul class="hp-arch" id="daily-archive-grid">
-        {archive.map((b) => {
-          const briefSlug = b.id.replace(/\.md$/, '');
-          return (
-            <li id={`brief-${briefSlug}`}>
-              <a class="hp-ai" href={path(b)} id={`brief-link-${briefSlug}`}>
-                <time class="hp-ai__date" datetime={b.data.date.toISOString()}>
-                  <b>{dayFmt.format(b.data.date)}</b>
-                  <span>{monFmt.format(b.data.date)} &middot; {wdFmt.format(b.data.date)}</span>
-                </time>
-                <h3 class="hp-ai__t" id={`brief-title-${briefSlug}`}>{b.data.title}</h3>
-                <span class="hp-ai__meta">
-                  <span class="hp-pips" aria-hidden="true">{b.data.items.map(() => <i></i>)}</span>
-                  {b.data.items.length} stories &middot; {getArticleReadingTime(b).text}
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  )}
-
-  <!-- Ad Slot -->
-  <AdSlot placement="hub" />
 
   <!-- 3. Known Issue -->
   {featured && featuredImg && (
@@ -306,6 +370,9 @@ import '../styles/fade-d11.css';
     </section>
   )}
 
+  <!-- Ad Slot -->
+  <AdSlot placement="hub" />
+
   <!-- 4. Fine Print -->
   {fpLead && (
     <section class="hp-fp" aria-labelledby="heading-fine-print" id="section-fine-print">
@@ -399,6 +466,13 @@ import '../styles/fade-d11.css';
       </div>
     </section>
   )}
+
+  <!-- Slim Daily Five archive -->
+  <a class="hp-arch-slim" href="/daily" id="link-all-daily-archive">
+    <span class="hp-arch-slim__k">Archive</span>
+    <span class="hp-arch-slim__t">The Daily Five, every morning since 12 July</span>
+    <span class="hp-arch-slim__go">All {briefs.length} issues &rarr;</span>
+  </a>
 </div>
 <script is:inline>
   (function () {
