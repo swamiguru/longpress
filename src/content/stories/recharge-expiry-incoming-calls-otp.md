@@ -12,7 +12,7 @@ openSince: 2018
 reportedOn: 2018-11-23
 workaround: "Keep the number your bank uses on a SIM you recharge. Note the date its pack ends, or buy a long pack."
 trigger: >-
-  Not today's news. In late 2018 Airtel and Vodafone Idea moved to minimum recharges to keep incoming calls open. An MP raised the cutoff in Parliament in March 2026. A Jio text in November 2026 was a reminder that it still works this way.
+  In late 2018 Airtel and Vodafone Idea moved to minimum recharges to keep incoming calls open. An MP raised the cutoff in Parliament in March 2026. A Jio text in November 2026 was a reminder that it still works this way.
 whoBenefits: >-
   The operators. When the change came in 2018, Vodafone Idea said it was meant to raise revenue, and Airtel listed plans from ₹35 for 28 days. A number that has to be recharged to receive anything earns money from people who make no calls on it. The government treats the question as one of pricing, which is left to the companies.
 operatorsRead: >-
@@ -52,11 +52,9 @@ The text mentioned calls. The terms I looked at for Jio, Airtel and Vi let incom
 
 Each company words this differently, and each document covers particular plans.
 
-| Operator | After your pack ends | Terms checked |
-| --- | --- | --- |
-| Jio | Incoming calls and SMS for at least 15 days. Jio can stop them at any time after that. | [Several vouchers](https://myjiostatic.cdn.jio.com/jio/plan/Mobility-Prepaid-Plan-Vouchers.pdf), including ₹319, ₹355 and the onboarding plan |
-| Airtel | Benefits can be cut back during a grace period of up to 15 days. Then all services are suspended. | [Start-up plan and ₹128 voucher](https://www.airtel.in/terms-conditions/prepaidplanvouchers) |
-| Vi | No right to a grace period. It lists 1 day in most circles, and 7 in Assam, Bihar, Himachal Pradesh, Jammu and Kashmir, the North East and Odisha. | [₹224, ₹232 and SUK 05](https://www.myvi.in/content/dam/vodafoneideadigital/StaticPages/consumerimages/TRAI/prepaid/TRAI_Mandate_Form.pdf) |
+- **Jio** promises incoming calls and SMS for at least 15 days. It can stop them at any time after that. This is in the terms for [several vouchers](https://myjiostatic.cdn.jio.com/jio/plan/Mobility-Prepaid-Plan-Vouchers.pdf), including ₹319, ₹355 and the onboarding plan.
+- **Airtel**, if you don't recharge and your balance can't cover a pack, can cut back benefits during a grace period of up to 15 days. All services are then suspended. This is in the terms for its [start-up plan and ₹128 voucher](https://www.airtel.in/terms-conditions/prepaidplanvouchers).
+- **Vi** gives no right to a grace period. It lists 1 day in most circles, and 7 in Assam, Bihar, Himachal Pradesh, Jammu and Kashmir, the North East and Odisha. This is in the terms for [₹224, ₹232 and SUK 05](https://www.myvi.in/content/dam/vodafoneideadigital/StaticPages/consumerimages/TRAI/prepaid/TRAI_Mandate_Form.pdf).
 
 Only Jio's wording promises a minimum. Airtel's 15 days is the most you get.
 
@@ -78,11 +76,9 @@ A number you lose can go to someone else. A 2017 telecom department letter bars 
 
 All three now sell the [calls-and-SMS-only packs TRAI required](/fine-print/trai-voice-sms-only-plans). These are the listed prices. ([MobiGyaan](https://www.mobigyaan.com/airtel-vs-jio-vs-vi-voice-only-plans))
 
-| Operator | 28 days | 84 days | Longest pack |
-| --- | --- | --- | --- |
-| Jio | ₹177 | ₹448 | ₹1,748 for 336 days |
-| Airtel | ₹185 | ₹469 | ₹1,849 for 365 days |
-| Vi | ₹185 | ₹470 | ₹1,849 for 365 days |
+- **Jio:** ₹177 for 28 days, ₹448 for 84 days, ₹1,748 for 336 days.
+- **Airtel:** ₹185 for 28 days, ₹469 for 84 days, ₹1,849 for 365 days.
+- **Vi:** ₹185 for 28 days, ₹470 for 84 days, ₹1,849 for 365 days.
 
 Prices can vary by circle, and your app may show other recharges that extend validity.
 
