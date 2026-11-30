@@ -33,6 +33,21 @@ if ! git -C "$SRC" pull --ff-only --autostash; then
   echo "   ! pull failed - continuing with the content already on disk" >&2
 fi
 
+# Bring Long Press up to date before building. A push to main from any other
+# clone would otherwise get the push at the end rejected. --rebase so a commit
+# left behind by an earlier failed push doesn't block this too.
+echo "-> pulling $LP"
+if ! git -C "$LP" pull --rebase --autostash; then
+  git -C "$LP" rebase --abort 2>/dev/null || true
+  echo "   ! pull failed - the push at the end may be rejected" >&2
+fi
+# A stash that conflicts on the way back still exits 0. Stop here, or
+# `git add -A` below would publish the conflict markers.
+if [ -n "$(git -C "$LP" ls-files --unmerged)" ]; then
+  echo "   ! merge conflict in $LP - fix it by hand, nothing published" >&2
+  exit 1
+fi
+
 echo "-> importing into Long Press"
 cd "$LP"
 node scripts/import-roundup.mjs "$SRC"
