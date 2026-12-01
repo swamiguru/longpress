@@ -54,5 +54,9 @@
   "rbi-stop-switch": {
     "hero": "a large old-fashioned lever switch mounted on a water pipe, pulled down to the off position, with a row of coins stopped behind it inside a clear section of pipe, the lever filled yellow",
     "body": "a sturdy padlock with two keyholes side by side and two keys on separate rings, one key already in its hole and the second key held just apart, the second key filled yellow"
+  },
+  "trai-1601-calls": {
+    "hero": "a row of plain identical doors along a wall with one door fitted with a sturdy brass lock and a small round peephole, that door filled yellow",
+    "body": "a wide kitchen funnel that lets a few small parcels drop through its spout while a large basket of goods rests stuck on its rim, the funnel filled yellow"
   }
 }
