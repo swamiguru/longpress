@@ -1,0 +1,89 @@
+---
+// DispatchShelf.astro: "Also on Long Press". On phones (under 720px) it sits
+// between Daily Five stories 01 and 02, so Known Issue and Fine Print are seen
+// early. Both sets are in the HTML and share one
+// grid cell, so switching never changes the height. Styles: home-shelf.css.
+import type { Pick } from '../lib/homePicks';
+
+interface Props {
+  knownIssuePicks: Pick[];
+  finePrintPicks: Pick[];
+}
+const { knownIssuePicks, finePrintPicks } = Astro.props;
+const hasMore = knownIssuePicks.length > 1 || finePrintPicks.length > 1;
+const moreCount = Number(knownIssuePicks.length > 1) + Number(finePrintPicks.length > 1);
+
+const pair = (n: number) =>
+  [
+    { tone: 'ki', name: 'Known Issue', pick: knownIssuePicks[n] ?? knownIssuePicks[0] },
+    { tone: 'fp', name: 'Fine Print', pick: finePrintPicks[n] ?? finePrintPicks[0] },
+  ].filter((c) => c.pick);
+const panels = [
+  { key: 'lead', cards: pair(0) },
+  ...(hasMore ? [{ key: 'more', cards: pair(1) }] : []),
+];
+---
+{panels[0].cards.length > 0 && (
+  <section class="shelf" aria-label="Also on Long Press" data-shelf>
+    <div class="shelf__head">
+      <p class="shelf__label">Also on Long Press</p>
+      {hasMore && (
+        <div class="shelf__tabs" role="tablist" aria-label="Which stories to show" hidden>
+          <button type="button" class="shelf__tab" role="tab" id="shelf-tab-lead" aria-controls="shelf-panel-lead" aria-selected="true" data-shelf-tab="lead">Lead</button>
+          <button type="button" class="shelf__tab" role="tab" id="shelf-tab-more" aria-controls="shelf-panel-more" aria-selected="false" tabindex="-1" data-shelf-tab="more">More ({moreCount})</button>
+        </div>
+      )}
+    </div>
+    <div class="shelf__stack">
+      {panels.map((panel, n) => (
+        <div
+          class:list={['shelf__panel', { 'is-off': n > 0 }]}
+          id={`shelf-panel-${panel.key}`}
+          role={hasMore ? 'tabpanel' : undefined}
+          aria-labelledby={hasMore ? `shelf-tab-${panel.key}` : undefined}
+          data-shelf-panel={panel.key}
+        >
+          {panel.cards.map(({ tone, name, pick }) => (
+            <a class={`shelf__card shelf__card--${tone}`} href={pick.href} id={`shelf-${tone}-${panel.key}`}>
+              <span class="shelf__top">
+                <span class="shelf__pillar">{name}</span>
+                <img class="shelf__img" src={pick.thumb.src} srcset={pick.thumb.srcset} sizes="28px" width="28" height="28" alt="" loading={n === 0 ? 'eager' : 'lazy'} decoding="async" />
+              </span>
+              <h3 class="shelf__title">{pick.title}</h3>
+              <span class="shelf__meta">{pick.shortMeta}</span>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-shelf]').forEach(function (shelf) {
+      var tabs = Array.prototype.slice.call(shelf.querySelectorAll('[data-shelf-tab]'));
+      if (!tabs.length) return;
+      tabs[0].parentElement.hidden = false;
+      function show(tab) {
+        tabs.forEach(function (t) {
+          t.setAttribute('aria-selected', String(t === tab));
+          t.tabIndex = t === tab ? 0 : -1;
+        });
+        shelf.querySelectorAll('[data-shelf-panel]').forEach(function (p) {
+          p.classList.toggle('is-off', p.getAttribute('data-shelf-panel') !== tab.getAttribute('data-shelf-tab'));
+        });
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { show(tab); });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          show(next);
+          next.focus();
+        });
+      });
+    });
+  })();
+</script>
