@@ -89,15 +89,14 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
   }
 }
 
-/* ---------- story 01: "What it means for you", whole and labelled ---------- */
+/* ---------- story 01: a short standfirst, three lines at most ---------- */
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
-  .dx__fy { display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1; padding: 12px 14px 14px; border-top: 2px solid var(--lp-lime); border-radius: 12px; background: color-mix(in srgb, var(--lp-lime) 16%, var(--q-card)); }
-  .dx__fy-k { font: 600 .8125rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--dx-olive) 88%, var(--lp-ink)); }
-  .dx__fy-t { font: 400 .9375rem/1.55 var(--serif, 'Source Serif 4', Georgia, serif); color: var(--lp-ink); text-wrap: pretty; }
+  .dx__fy { display: block; grid-column: 1 / -1; padding: 10px 12px; border-top: 2px solid var(--lp-lime); border-radius: 12px; background: color-mix(in srgb, var(--lp-lime) 16%, var(--q-card)); }
+  .dx__fy-t { font: 400 .875rem/1.5 var(--serif, 'Source Serif 4', Georgia, serif); color: var(--lp-ink); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   @media (min-width: 720px) {
     .dx__lead:has(.dx__fy) .dx__lead-fig { border-radius: 24px 24px 0 0; }
-    .dx__fy--lead { gap: 8px; padding: 18px 24px 22px; border-top-width: 3px; border-radius: 0 0 24px 24px; }
-    .dx__fy--lead .dx__fy-t { font-size: 1.0625rem; line-height: 1.6; max-width: 62ch; }
+    .dx__fy--lead { padding: 14px 24px 16px; border-top-width: 3px; border-radius: 0 0 24px 24px; }
+    .dx__fy--lead .dx__fy-t { font-size: .9375rem; max-width: 68ch; }
   }
 }
 html[data-theme="dark"]:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx .dx__fy { background: color-mix(in srgb, var(--lp-lime) 9%, var(--q-card)); }
