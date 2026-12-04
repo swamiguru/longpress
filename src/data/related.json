@@ -3902,6 +3902,41 @@
     "n": 1,
     "score": 0.79
    }
+  ],
+  "daily:2026-12-04#1": [
+   {
+    "type": "daily",
+    "date": "2026-11-06",
+    "n": 1,
+    "score": 0.74
+   }
+  ],
+  "daily:2026-12-04#2": [
+   {
+    "type": "daily",
+    "date": "2026-10-17",
+    "n": 1,
+    "score": 0.67
+   }
+  ],
+  "daily:2026-12-04#4": [
+   {
+    "type": "story",
+    "slug": "memory-shortage-phone-laptop-prices-india",
+    "score": 0.79
+   },
+   {
+    "type": "daily",
+    "date": "2026-10-08",
+    "n": 2,
+    "score": 0.75
+   },
+   {
+    "type": "daily",
+    "date": "2026-08-02",
+    "n": 2,
+    "score": 0.73
+   }
   ]
  }
 }
