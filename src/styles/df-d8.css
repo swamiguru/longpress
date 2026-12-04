@@ -31,7 +31,6 @@ html:not([data-lp-legacy]) .hp .dx {
   .dx__new { display: inline-flex; align-items: center; gap: 8px; font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dx-olive); }
   .dx__new i { width: 8px; height: 8px; border-radius: 50%; background: var(--dx-olive); animation: d8-live 1.9s ease-out infinite; --dc-acc: var(--dx-olive); }
   h2 { margin: 0; font-family: var(--lp-display, 'Fraunces', Georgia, serif); font-variation-settings: var(--lp-fr-calm); font-weight: 600; font-size: clamp(34px, 4.6vw, 48px); line-height: 1; letter-spacing: -.02em; color: var(--lp-ink); }
-  .dx__sub { margin: 0; font: 400 16px/1.55 var(--serif, 'Source Serif 4', Georgia, serif); color: var(--lp-ink-soft); max-width: 36ch; }
   .dx__bar { width: 64px; height: 4px; background: var(--dx-lime); }
   .dx__go { margin-top: 4px; display: inline-block; background: var(--lp-block); color: #F6F3EA; padding: 13px 16px; border-radius: 8px; font: 800 12px/1 var(--ui, 'Figtree', sans-serif); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
   .dx__go:hover { background: color-mix(in srgb, var(--lp-block) 85%, var(--dx-lime)); }
@@ -56,9 +55,8 @@ html:not([data-theme="dark"]):not([data-lp-legacy]) .hp .dx { --dx-olive: #657B0
   html:not([data-lp-legacy]) .hp .dx {
     .dx__in { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
     .dx__intro { display: contents; }
-    .dx__new { order: 1; } h2 { order: 2; } .dx__sub { order: 3; } .dx__bar { order: 4; }
+    .dx__new { order: 1; } h2 { order: 2; } .dx__bar { order: 4; }
     .dx__list { order: 5; align-self: stretch; margin-top: 4px; }
-    .dx__sub { max-width: none; text-wrap: pretty; }
     .dx__go { order: 6; align-self: stretch; text-align: center; padding: 16px; }
     .dx__wa { display: none; }
   }

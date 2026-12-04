@@ -59,9 +59,6 @@
   html:not([data-lp-legacy]) .hp .dx .dx__list{grid-area:list;margin-top:6px}
   html:not([data-lp-legacy]) .hp .dx .dx__row.dx__row--lead{display:none !important}
 
-  /* Intro: let the sub line use the full column width instead of wrapping
-     narrow with blank space beside it — fewer, longer lines, less height. */
-  html:not([data-lp-legacy]) .hp .dx .dx__sub{max-width:760px !important}
 
   /* Full-width, squarish lead image; the image fills the box (position:
      absolute, z-index 0), the scrim sits above it (z-index 1), and the

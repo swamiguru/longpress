@@ -77,11 +77,6 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
   }
 }
 
-/* ---------- phones: a smaller standfirst under Today's Five ---------- */
-@media (max-width: 719.98px) {
-  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx .dx__sub { font-size: .875rem; line-height: 1.45; }
-}
-
 /* ---------- less air between Today's Five and Known Issue ---------- */
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
   .dx { padding-bottom: 0; }
