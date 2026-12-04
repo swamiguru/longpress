@@ -46,7 +46,6 @@ const fpLeadImg = fpLead ? fpImage(fpLead, '16/9', '(max-width: 719px) 100vw, 60
 const fpLatestCheck = finePrint.reduce<Date | null>((m, f) => (!m || f.data.lastChecked > m ? f.data.lastChecked : m), null);
 
 const med = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' });
-const dayMon = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const dayFmt = new Intl.DateTimeFormat('en-IN', { day: '2-digit', timeZone: 'UTC' });
 const monFmt = new Intl.DateTimeFormat('en-IN', { month: 'short', timeZone: 'UTC' });
 const wdFmt = new Intl.DateTimeFormat('en-IN', { weekday: 'short', timeZone: 'UTC' });
@@ -121,18 +120,8 @@ const earlierRailImg = earlierRail ? kiImage(earlierRail, RAIL_THUMB_SIZES) : nu
 const fpRailSecond = fpMore[0] ?? null;
 const fpRailSecondImg = fpRailSecond ? fpImage(fpRailSecond, '1/1', RAIL_THUMB_SIZES) : null;
 /** Phone shelf: the same two stories per pillar that the rail shows. */
-const knownIssuePicks: Pick[] = allStories.slice(0, 2).map((s) => {
-  const opened = s.data.reportedOn ? Math.floor((Date.now() - s.data.reportedOn.getTime()) / 86_400_000) : 0;
-  const years = s.data.openSince ? new Date().getFullYear() - s.data.openSince : 0;
-  const shortMeta = opened > 0 ? `${opened.toLocaleString('en-US')} days open` : years > 0 ? `${years} years open` : med.format(s.data.published);
-  return { href: `/${s.data.slug}`, title: s.data.title, shortMeta, thumb: kiImage(s, '28px') };
-});
-const finePrintPicks: Pick[] = finePrint.slice(0, 2).map((f) => ({
-  href: `/fine-print/${f.data.slug}`,
-  title: f.data.title,
-  shortMeta: `Checked ${dayMon.format(f.data.lastChecked)}`,
-  thumb: fpImage(f, '1/1', '28px'),
-}));
+const knownIssuePicks: Pick[] = allStories.slice(0, 2).map((s) => ({ href: `/${s.data.slug}`, title: s.data.title }));
+const finePrintPicks: Pick[] = finePrint.slice(0, 2).map((f) => ({ href: `/fine-print/${f.data.slug}`, title: f.data.title }));
 import '../styles/home-daily.css';
 import '../styles/landing-heads.css';
 import '../styles/chrome-d7.css';

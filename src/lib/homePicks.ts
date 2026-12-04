@@ -2,7 +2,4 @@
 export interface Pick {
   href: string;
   title: string;
-  /** Short line that fits a half-width card on a phone. */
-  shortMeta: string;
-  thumb: { src: string; srcset?: string };
 }

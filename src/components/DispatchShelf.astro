@@ -45,12 +45,8 @@ const panels = [
         >
           {panel.cards.map(({ tone, name, pick }) => (
             <a class={`shelf__card shelf__card--${tone}`} href={pick.href} id={`shelf-${tone}-${panel.key}`}>
-              <span class="shelf__top">
-                <span class="shelf__pillar">{name}</span>
-                <img class="shelf__img" src={pick.thumb.src} srcset={pick.thumb.srcset} sizes="28px" width="28" height="28" alt="" loading={n === 0 ? 'eager' : 'lazy'} decoding="async" />
-              </span>
+              <span class="shelf__pillar">{name}</span>
               <h3 class="shelf__title">{pick.title}</h3>
-              <span class="shelf__meta">{pick.shortMeta}</span>
             </a>
           ))}
         </div>
