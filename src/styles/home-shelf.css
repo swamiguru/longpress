@@ -107,18 +107,19 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
   }
 }
 
-/* desktop: "Read the full issue" sits on the date's line, at the right edge */
+/* desktop: "Read the full issue" is a text link on the date's line, at the right edge,
+   so it does not outweigh the heading. Phones keep the button below the list. */
 @media (min-width: 720px) {
   html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
-    .dx__intro { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; justify-self: stretch; gap: 8px 14px; margin-bottom: 20px; /* story 01's picture starts level with the rail's first one */ }
-    /* negative block margin: the button must not push the heading off the rail label's line */
-    .dx__go { margin: -10px 0 -10px auto; white-space: nowrap; }
-  }
-}
-/* the narrowest two-column width needs a tighter button to stay on the line */
-@media (min-width: 720px) and (max-width: 767.98px) {
-  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
-    .dx__intro { column-gap: 8px; }
-    .dx__go { padding-inline: 12px; letter-spacing: .03em; }
+    .dx__intro { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; justify-self: stretch; gap: 8px 14px; margin-bottom: 20px; /* story 01's picture starts level with the rail's first one */ }
+    .dx__go {
+      /* padding plus negative margin: a taller target without moving the line */
+      margin: -10px 0 -10px auto; padding: 10px 0; white-space: nowrap;
+      background: none; border-radius: 0 !important; box-shadow: none; color: var(--lp-ink);
+      font-size: .875rem !important; font-weight: 700; line-height: 1.25; letter-spacing: 0; text-transform: none;
+      text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+    }
+    .dx__go:hover { background: none; color: var(--lp-ink); text-decoration-color: var(--lp-lime); text-decoration-thickness: 3px; }
+    .dx__go:focus-visible { outline: 2px solid var(--lp-ink); outline-offset: 2px; }
   }
 }
