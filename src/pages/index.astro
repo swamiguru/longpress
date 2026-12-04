@@ -164,8 +164,10 @@ import '../styles/home-shelf.css';
       <div class="dx2-grid">
       <div class="dx__in">
         <header class="dx__intro">
-          <span class="dx__new"><i aria-hidden="true"></i>New today <span aria-hidden="true">&middot;</span> <time datetime={today.data.date.toISOString().slice(0, 10)}>{wdFmt.format(today.data.date)} {dayFmt.format(today.data.date)} {monFmt.format(today.data.date)}</time></span>
-          <h2 id="todays-five-heading">Today&rsquo;s Five</h2>
+          <div class="dx__head">
+            <h2 id="todays-five-heading">Today&rsquo;s Five</h2>
+            <time class="dx__date" datetime={today.data.date.toISOString().slice(0, 10)}>{wdFmt.format(today.data.date)} {dayFmt.format(today.data.date)} {monFmt.format(today.data.date)}</time>
+          </div>
           <span class="dx__bar" aria-hidden="true"></span>
           <a href={path(today)} class="dx__go" id="link-read-full-issue">Read the full issue &rarr;</a>
         </header>

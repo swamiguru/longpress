@@ -100,3 +100,10 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
   }
 }
 html[data-theme="dark"]:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx .dx__fy { background: color-mix(in srgb, var(--lp-lime) 9%, var(--q-card)); }
+
+/* "Today's Five" and the date share one line, down to 320 wide */
+@media (max-width: 359.98px) {
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx .dx__head { column-gap: 10px; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx .dx__head h2 { font-size: 1.75rem; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx .dx__date { font-size: .8125rem; letter-spacing: .02em; }
+}

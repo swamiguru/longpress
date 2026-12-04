@@ -83,8 +83,7 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
   &:has(.fp)::before { background: radial-gradient(60% 75% at 50% -8%, var(--q-a3), transparent 72%); }
   &:has(.hp)::before, &:has(.hp)::after { top: calc(-1 * (var(--q-head-h) + 20px)); height: 700px; }
   /* The label sits on the wash, so it needs the darker olive to reach 4.5:1 */
-  .hp .dx__new { color: var(--q-olive); }
-  .hp .dx__new i { background: var(--q-olive); }
+  .hp .dx__date { color: var(--q-olive); }
   /* Phones: iOS paints the status bar flat in the ground colour, so the wash
      starts from nothing at the top of the page and peaks below the header. */
   @media (max-width: 768px) {
