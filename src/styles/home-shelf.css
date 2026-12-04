@@ -106,3 +106,19 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
     .dx__head h2, .dx__date { font-size: 1rem; }
   }
 }
+
+/* desktop: "Read the full issue" sits on the date's line, at the right edge */
+@media (min-width: 720px) {
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
+    .dx__intro { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; justify-self: stretch; gap: 8px 14px; margin-bottom: 20px; /* story 01's picture starts level with the rail's first one */ }
+    /* negative block margin: the button must not push the heading off the rail label's line */
+    .dx__go { margin: -10px 0 -10px auto; white-space: nowrap; }
+  }
+}
+/* the narrowest two-column width needs a tighter button to stay on the line */
+@media (min-width: 720px) and (max-width: 767.98px) {
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
+    .dx__intro { column-gap: 8px; }
+    .dx__go { padding-inline: 12px; letter-spacing: .03em; }
+  }
+}
