@@ -84,6 +84,8 @@ Memory isn't the only reason either. People in the industry linked the Galaxy S2
 
 Storage may get some relief first. The benchmark price that device makers pay for one type of flash storage [fell 8% in November](https://www.vlsi.kr/en/daily-silicon-2026-12-02-en/), the first fall in 23 months. RAM is another story. The research firm TrendForce [doesn't expect it to get cheaper before late 2027](https://itdaily.com/blogs/datacenter/dram-prices-trendforce-forecast-2027/). Counterpoint, another research firm, [thinks it will be 2028](https://dailypioneer.com/news/mobile-phone-price-up-16-in-india-in-first-half-of-2026).
 
+Even Apple is trying to lock in supply. In November, Korea's Maeil Business Newspaper reported that Apple was [close to a deal to buy RAM from Samsung](https://macrumors.com/2026/11/17/apple-rare-long-term-memory-deal-samsung) for four to five years, starting in the first half of 2027. Nothing had been signed at that point. The deal would reportedly guarantee Apple a minimum supply, with prices decided later based on the market. So it gets Apple the chips. It doesn't get Apple a fixed price.
+
 ## What the next ones might cost
 
 These are our own guesses. None of these companies has announced a price.
