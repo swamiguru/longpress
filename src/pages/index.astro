@@ -201,7 +201,7 @@ import '../styles/home-shelf.css';
                 <span class="dx__tx">
                   <span class:list={['dx__tag', { 'dx__tag--op': OPINION_TAG.includes(item.kind) }]}>{label(item.kind)}</span>
                   <h3 class="dx__title">{item.heading}</h3>
-                  {!(i === 0 && item.forYou) && <p class="dx__take">{excerpt(item.teaser || item.forYou || item.body, 200)}</p>}
+                  <p class="dx__take">{excerpt(item.teaser || item.forYou || item.body, 200)}</p>
                 </span>
                 <span class="dx__fig">
                   <img
@@ -215,14 +215,9 @@ import '../styles/home-shelf.css';
                     decoding="async"
                   />
                 </span>
-                {i === 0 && item.forYou && (
-                  <span class="dx__fy">
-                    <span class="dx__fy-t">{plain(item.forYou)}</span>
-                  </span>
-                )}
               </a>
             </li>
-            {i === 0 && (
+            {i === 1 && (
               <li class="dx__shelf" role="presentation">
                 <DispatchShelf knownIssuePicks={knownIssuePicks} finePrintPicks={finePrintPicks} />
               </li>
