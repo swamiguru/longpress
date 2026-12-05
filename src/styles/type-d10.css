@@ -14,8 +14,6 @@ html:not([data-lp-legacy]) body {
   .pg--daily .df-story__body p { font-size: 1.1563rem; }
   .hp .dx .dx__take, .dx .dx__take { font-size: 1rem; }
   .hp .dx .dx__tag, .dx .dx__tag { font-size: .8125rem; }
-  .pg--daily .tap__line { font-size: 1rem; }
-  .pg--daily .tap__region { font-size: .8125rem; font-weight: 600; }
   .pg--daily .df-strip { font-size: .8125rem; letter-spacing: .1em; }
   .pg--daily .df-chip { font-size: .8125rem; letter-spacing: .08em; }
   .pg--daily .issue-jump-bar__label { font-size: .8125rem; letter-spacing: .1em; }

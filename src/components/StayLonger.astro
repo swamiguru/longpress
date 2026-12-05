@@ -1,0 +1,206 @@
+---
+// StayLonger.astro: "Stay a beat longer", after the Daily Five on every brief.
+// Picks the two newest Known Issue and Fine Print pieces at build time.
+// Known Issue lead: press and hold for the verdict. Fine Print lead: "Does this
+// apply to you?". Styles: stay-longer.css.
+import { getCollection } from 'astro:content';
+import { getResponsiveImage } from '../lib/images';
+import { fpPlain, FP_STATUS } from '../lib/text/finePrint';
+import '../styles/stay-longer.css';
+
+const newest = (a: any, b: any) =>
+  b.data.published.getTime() - a.data.published.getTime() || a.data.slug.localeCompare(b.data.slug);
+const ki = (await getCollection('stories', ({ data }) => !data.draft && data.category === 'known-issue')).sort(newest).slice(0, 2);
+const fp = (await getCollection('finePrint', ({ data }) => !data.draft)).sort(newest).slice(0, 2);
+
+const thumb = (src?: string, ratio: '1/1' | '16/9' = '1/1') =>
+  src ? getResponsiveImage(src, { aspectRatio: ratio, customSizes: '104px' }) : null;
+const firstSentence = (s: string) => s.split(/(?<=[.?!])\s+(?=[A-Z0-9])/)[0];
+
+// Up to three situations: the first "Check", the first "Act now" or "You pay",
+// and the last "No change", topped up in order if a piece lacks one of those.
+function situations(rows: { who: string; status: string; text: string }[]) {
+  const chosen = new Set(
+    [
+      rows.find((r) => r.status === 'check'),
+      rows.find((r) => r.status === 'act' || r.status === 'you-pay'),
+      [...rows].reverse().find((r) => r.status === 'no-change'),
+    ].filter(Boolean),
+  );
+  for (const r of rows) if (chosen.size < 3) chosen.add(r);
+  return rows.filter((r) => chosen.has(r));
+}
+
+const leadKi = ki[0];
+const leadFp = fp[0];
+const seconds = [
+  ki[1] && { pillar: 'known-issue', name: 'Known Issue', slug: ki[1].data.slug, href: `/${ki[1].data.slug}`, title: ki[1].data.title, line: firstSentence(ki[1].data.description), img: thumb(ki[1].data.image ?? ki[1].data.heroImage), alt: ki[1].data.imageAlt ?? ki[1].data.heroImageAlt ?? '' },
+  fp[1] && { pillar: 'fine-print', name: 'Fine Print', slug: fp[1].data.slug, href: `/fine-print/${fp[1].data.slug}`, title: fp[1].data.title, line: firstSentence(fp[1].data.description), img: thumb(fp[1].data.heroImage, '16/9'), alt: fp[1].data.heroImageAlt ?? '' },
+].filter(Boolean);
+const kiImg = leadKi && thumb(leadKi.data.image ?? leadKi.data.heroImage);
+const fpImg = leadFp && thumb(leadFp.data.heroImage, '16/9');
+---
+{(leadKi || leadFp) && (
+  <section class="sl" aria-labelledby="sl-title" data-sl>
+    <div class="sl__head">
+      <h2 class="sl__title" id="sl-title">Stay a beat longer</h2>
+      <p class="sl__sub">The newest from Known Issue and Fine Print.</p>
+    </div>
+    <div class="sl__grid">
+      {leadKi && (
+        <article class="sl__item sl__item--ki" data-sl-item data-pillar="known-issue" data-slug={leadKi.data.slug} data-position="lead">
+          <div class="sl__row">
+            {kiImg && <img class="sl__img" src={kiImg.src} srcset={kiImg.srcset} sizes={kiImg.sizes} alt={leadKi.data.imageAlt ?? leadKi.data.heroImageAlt ?? ''} width="104" height="104" loading="lazy" decoding="async" />}
+            <div class="sl__body">
+              <p class="sl__pillar">Known Issue</p>
+              <h3 class="sl__h"><a href={`/${leadKi.data.slug}`}>{leadKi.data.title}</a></h3>
+              {leadKi.data.verdict && leadKi.data.verdictNote && (
+                <button type="button" class="sl__pill sl__pill--hold" data-sl-hold>
+                  <span><i class="sl__dot" aria-hidden="true"></i><em data-sl-holdlabel>Hold for our call</em></span>
+                </button>
+              )}
+            </div>
+          </div>
+          {leadKi.data.verdict && leadKi.data.verdictNote && (
+            <div aria-live="polite">
+              <div class="sl__call" data-sl-call tabindex="-1">
+                <span class="sl__tag">The call</span>
+                <strong>{leadKi.data.verdict}</strong>
+                <p>{leadKi.data.verdictNote}</p>
+                <a class="sl__more" href={`/${leadKi.data.slug}`}>Read why &rarr;</a>
+              </div>
+            </div>
+          )}
+        </article>
+      )}
+      {leadFp && (
+        <article class="sl__item sl__item--fp" data-sl-item data-pillar="fine-print" data-slug={leadFp.data.slug} data-position="lead">
+          <div class="sl__row">
+            {fpImg && <img class="sl__img" src={fpImg.src} srcset={fpImg.srcset} sizes={fpImg.sizes} alt={leadFp.data.heroImageAlt ?? ''} width="104" height="104" loading="lazy" decoding="async" />}
+            <div class="sl__body">
+              <p class="sl__pillar">Fine Print</p>
+              <h3 class="sl__h"><a href={`/fine-print/${leadFp.data.slug}`}>{leadFp.data.title}</a></h3>
+              <button type="button" class="sl__pill sl__pill--apply" aria-expanded="false" aria-controls="sl-panel" data-sl-toggle>Does this apply to you?</button>
+            </div>
+          </div>
+          <div class="sl__panel" id="sl-panel" hidden>
+            <div class="sl__opts" role="group" aria-label="Your situation">
+              {situations(leadFp.data.applies).map((r) => (
+                <button type="button" aria-pressed="false" data-status={r.status} data-label={FP_STATUS[r.status].label} data-text={fpPlain(r.text)}>{fpPlain(r.who)}</button>
+              ))}
+            </div>
+            <div aria-live="polite">
+              <div class="sl__ans" data-sl-answer hidden><span class="sl__status" data-sl-status></span><p data-sl-text></p></div>
+            </div>
+            <a class="sl__more" href={`/fine-print/${leadFp.data.slug}`}>See what to do &rarr;</a>
+          </div>
+        </article>
+      )}
+      {seconds.map((s) => (
+        <article class={`sl__item sl__item--${s.pillar === 'known-issue' ? 'ki' : 'fp'}`} data-sl-item data-pillar={s.pillar} data-slug={s.slug} data-position="second">
+          <a class="sl__row sl__row--link" href={s.href}>
+            {s.img && <img class="sl__img" src={s.img.src} srcset={s.img.srcset} sizes={s.img.sizes} alt={s.alt} width="104" height="104" loading="lazy" decoding="async" />}
+            <span class="sl__body">
+              <span class="sl__pillar">{s.name}</span>
+              <span class="sl__h" role="heading" aria-level="3">{s.title}</span>
+              <span class="sl__line">{s.line}</span>
+            </span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-sl]');
+    if (!root) return;
+    root.classList.add('sl--js');
+    function push(event, el, extra) {
+      var item = el.closest('[data-sl-item]');
+      var data = { event: event, page_path: location.pathname };
+      if (item) {
+        data.pillar = item.getAttribute('data-pillar');
+        data.promo_slug = item.getAttribute('data-slug');
+        data.promo_position = item.getAttribute('data-position');
+      }
+      for (var k in extra) data[k] = extra[k];
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(data);
+    }
+
+    var hold = root.querySelector('[data-sl-hold]');
+    var call = root.querySelector('[data-sl-call]');
+    if (hold && call) {
+      call.hidden = true;
+      var label = hold.querySelector('[data-sl-holdlabel]');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timer = null, hint = null, done = false;
+      var reveal = function (focus) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        hold.hidden = true;
+        call.hidden = false;
+        if (focus) call.focus({ preventScroll: true });
+        push('cross_promo_interact', call, { kind: 'hold' });
+      };
+      var cancel = function () {
+        if (done || !hold.classList.contains('is-holding')) return;
+        clearTimeout(timer);
+        hold.classList.remove('is-holding');
+        hint = setTimeout(function () { label.textContent = 'Hold for our call'; }, 1400);
+      };
+      hold.addEventListener('pointerdown', function (e) {
+        if (done || reduce || e.button !== 0) return;
+        clearTimeout(hint);
+        hold.classList.add('is-holding');
+        label.textContent = 'Keep holding';
+        timer = setTimeout(function () { reveal(false); }, 700);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { hold.addEventListener(n, cancel); });
+      hold.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      // Keyboard and screen readers (detail 0) open at once, as does reduced motion.
+      hold.addEventListener('click', function (e) { if (e.detail === 0 || reduce) reveal(e.detail === 0); });
+    }
+
+    var toggle = root.querySelector('[data-sl-toggle]');
+    var panel = root.querySelector('#sl-panel');
+    if (toggle && panel) {
+      toggle.addEventListener('click', function () {
+        panel.hidden = !panel.hidden;
+        toggle.setAttribute('aria-expanded', String(!panel.hidden));
+        if (!panel.hidden) push('cross_promo_interact', toggle, { kind: 'open' });
+      });
+      var opts = Array.prototype.slice.call(panel.querySelectorAll('[data-status]'));
+      var answer = panel.querySelector('[data-sl-answer]');
+      opts.forEach(function (b) {
+        b.addEventListener('click', function () {
+          opts.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+          var s = answer.querySelector('[data-sl-status]');
+          s.textContent = b.getAttribute('data-label');
+          s.setAttribute('data-tone', b.getAttribute('data-status'));
+          answer.querySelector('[data-sl-text]').textContent = b.getAttribute('data-text');
+          answer.hidden = false;
+          push('cross_promo_interact', b, { kind: 'pick' });
+        });
+      });
+    }
+
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]');
+      if (a) push('cross_promo_click', a, {});
+    });
+
+    if ('IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        seen.disconnect();
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'cross_promo_view', page_path: location.pathname });
+      }, { threshold: 0.5 });
+      seen.observe(root);
+    }
+  })();
+</script>

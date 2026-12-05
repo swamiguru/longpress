@@ -75,7 +75,7 @@ function normSources(p) {
 }
 
 /**
- * First-party newsroom hosts. The generator sets `firstParty` on a post or tap
+ * First-party newsroom hosts. The generator sets `firstParty` on a post
  * explicitly (STEP 2e of the daily task); this is the fallback, matched on the
  * item's primary (first) cited URL so a press write-up that only links a
  * company page is not mislabelled. Keep in sync with FIRST_PARTY in
@@ -115,7 +115,6 @@ function normRegion(r) {
   const s = String(r || '').trim().toLowerCase();
   return s === 'india' || s === 'global' ? s : null;
 }
-const tapStats = new Map();
 const regionStats = new Map();
 
 const files = readdirSync(SRC).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
@@ -301,30 +300,6 @@ for (const file of files) {
     }
   });
 
-  // Taps: the quick hits under the five. Each needs a headline; a source is
-  // kept only if it is an absolute http(s) URL, same rule as item sources.
-  const taps = (Array.isArray(d.taps) ? d.taps : [])
-    .filter((t) => t && typeof t.headline === 'string' && t.headline.trim().length >= 3)
-    .slice(0, 8);
-  if (taps.length) {
-    lines.push('taps:');
-    for (const t of taps) {
-      lines.push(`  - headline: ${quote(t.headline.trim())}`);
-      const r = normRegion(t.region);
-      if (r) lines.push(`    region: ${r}`);
-      if (t.line) lines.push(`    line: ${quote(String(t.line).trim())}`);
-      const src = t.source && typeof t.source === 'object' ? t.source : (typeof t.source === 'string' ? { url: t.source } : null);
-      if (src && /^https?:\/\/\S+$/.test(String(src.url || ''))) {
-        lines.push('    source:');
-        if (src.label) lines.push(`      label: ${quote(src.label)}`);
-        lines.push(`      url: ${quote(src.url)}`);
-      } else {
-        warnings.push(`${date} tap "${t.headline.slice(0, 40)}": no valid source`);
-      }
-      if (t.firstParty === true || (src && isFirstPartyUrl(String(src.url || '')))) lines.push('    firstParty: true');
-    }
-  }
-  tapStats.set(date, taps.length);
   regionStats.set(date, posts.filter((p) => normRegion(p.region) === 'india').length);
 
   lines.push('draft: false');
@@ -365,11 +340,10 @@ if (latestSrc) {
   const { ok, total } = sourceStats.get(latestSrc);
   console.log(`  sources ${latestSrc}: ${ok}/${total} items cited${ok === 0 ? '  <-- the generator is not emitting sources (see claude/longpress-source-links.md)' : ok < total ? '  <-- some items have no source' : ''}`);
 }
-const latestDate = [...tapStats.keys()].sort().pop();
+const latestDate = [...regionStats.keys()].sort().pop();
 if (latestDate) {
   const indiaN = regionStats.get(latestDate) || 0;
   console.log(`  india-led ${latestDate}: ${indiaN}/5 items${indiaN < 2 ? '  <-- below the India quota of 2' : ''}`);
-  console.log(`  taps ${latestDate}: ${tapStats.get(latestDate)}`);
 }
 const latestAeo = [...aeoStats.keys()].sort().pop();
 if (latestAeo) {

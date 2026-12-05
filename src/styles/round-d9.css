@@ -30,7 +30,7 @@
   .about-pillar-card, .about-standards-card, .column-manifesto__card,
   .search-page__bar-card, .wa-card, .wa-strip, .drawer-card, .drawer-theme-card,
   .column-callout, .column-tip-box, .column-verdict, .issue-jump-bar, .ki-strip,
-  .taps, .fp-receipt, .share-bar, .article-share-end, .brief-share-end
+  .fp-receipt, .share-bar, .article-share-end, .brief-share-end
 ) { border-radius: var(--lp-r-card) !important; }
 
 /* containers that hold a flush image or a coloured band must clip it */

@@ -9,13 +9,12 @@ const ITEM_KINDS = [
 const REGIONS = ['india', 'global'] as const;
 
 /**
- * A Tap: the quick hit under the Daily Five. One headline, at most one line
- * of context, one source. No card, no four-part analysis - a tap, not a
- * long press.
+ * Taps were retired on 5 Dec 2026. The field stays optional so briefs written
+ * before then still validate. Nothing renders it.
  */
 const tap = z.object({
   region: z.enum(REGIONS).optional(),
-  /** First-party: the tap's source is the company's own newsroom. Drives the "From the source" lane. */
+  /** First-party: the tap's source is the company's own newsroom. */
   firstParty: z.boolean().optional(),
   headline: z.string().min(3),
   line: z.string().optional(),

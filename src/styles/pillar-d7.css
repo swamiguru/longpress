@@ -231,7 +231,7 @@ html:not([data-lp-legacy]) :is(.pg--daily, .pg--ki, .fp) {
   .df-chip { background: var(--lp-block); color: #fff; font-size: 12px; }
   .df-chip--opinion { background: var(--pc); color: var(--lp-on-field); }
   .df-chip--india { background: var(--lp-surf); color: var(--lp-ink); box-shadow: inset 0 0 0 2px var(--lp-line); }
-  .df-story__title, .df-qa .df-qa__q, .df-qa .df-qa__label, .taps__title, .edition-nav__title { color: var(--lp-ink); }
+  .df-story__title, .df-qa .df-qa__q, .df-qa .df-qa__label, .edition-nav__title { color: var(--lp-ink); }
   .df-node { font-family: var(--mono); font-weight: 600; font-size: 20px; }
   .df-story__title {
     font-family: var(--lp-fr); font-variation-settings: var(--lp-fr-sm); font-weight: 700;
@@ -279,17 +279,6 @@ html:not([data-lp-legacy]) :is(.pg--daily, .pg--ki, .fp) {
   .df-source__label { color: var(--pc-text); }
   .df-source a { text-decoration-color: var(--pc); text-decoration-thickness: 2px; }
   .df-prev { padding: 0 0 12px; }
-
-  /* ---------- TAPS ---------- */
-  .taps { border-top: 0; padding-top: 0; margin-top: 56px; padding: 22px clamp(16px, 3vw, 28px) 10px; background: var(--pc-tint); }
-  .taps__title { font-family: var(--lp-fr); font-variation-settings: var(--lp-fr-sm); font-weight: 700; font-size: clamp(26px, 4vw, 32px); letter-spacing: 0; }
-  .taps__sub { color: var(--lp-muted); }
-  .tap { border-bottom: 0; border-top: 1px solid rgba(19, 18, 24, .14); }
-  .tap:first-child { border-top: 0; }
-  .tap__region { background: transparent; border: 0; padding: 0; margin-top: 4px; color: var(--lp-muted); font-size: 12px; }
-  .tap__region--india { background: var(--pc); color: var(--lp-on-field); padding: 3px 6px; }
-  .tap__source { color: var(--lp-muted); }
-  .tap__source:hover { color: var(--lp-ink); }
 
   /* ---------- END CAP, NAV ---------- */
   .df-cap {

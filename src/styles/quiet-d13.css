@@ -401,9 +401,6 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
     .df-answer__tag, .df-answer__label { color: var(--q-mut); }
     .df-answer .df-answer__q, .df-answer__a p { color: var(--q-ink); }
     .df-part--forYou { background: var(--lp-block); border-radius: 20px; }
-    .taps { border: 0; border-top: 1px solid var(--q-line); border-radius: 0; padding-inline: 0; background: transparent; }
-    .tap__region--india { background: transparent; color: var(--q-olive); padding-inline: 0; }
-    .taps__lane-tag { background: transparent; color: var(--q-ink); box-shadow: inset 0 0 0 1px var(--q-line); }
     .df-cap { background: transparent; color: var(--q-ink); border-block: 1px solid var(--q-line); border-radius: 0; }
     .df-cap svg, .df-cap small { color: var(--q-olive); }
     .edition-nav .chip { border: 1px solid var(--q-line); border-radius: 999px; background: transparent; color: var(--q-ink); }
@@ -478,7 +475,7 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
 html:has(body.lp-quiet .page-head + .entries) { background-color: var(--q-ground); }
 
 /* 13px floor and AA on labels that missed it before this change */
-html:not([data-lp-legacy]) body.lp-quiet:not(#q) :is(.dx2-rhead, .hp-arch-slim__k, .taps__lane-tag, .wa-card .wa-btn, .wa-card .wa-btn span) { font-size: .8125rem !important; }
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) :is(.dx2-rhead, .hp-arch-slim__k, .wa-card .wa-btn, .wa-card .wa-btn span) { font-size: .8125rem !important; }
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .pg--daily .df-next__arrow { color: var(--q-olive); }
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) a.fp-fn { font-size: .8125rem !important; }
 
