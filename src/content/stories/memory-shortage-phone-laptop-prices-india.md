@@ -2,8 +2,7 @@
 slug: "memory-shortage-phone-laptop-prices-india"
 title: "Cheap phones got hit hardest by the memory shortage"
 description: "Phones under ₹12,000 got 21.9% costlier in a year, Techarc says. Here is why, what else went up, and whether you should buy now."
-published: 2026-10-20
-updated: 2026-12-05
+published: 2026-12-05
 category: "known-issue"
 topics: ["memory-prices", "india-pricing", "smartphones", "laptops", "playstation"]
 image: "/images/known-issue/memory-shortage-phone-laptop-prices-india-v2.png"
@@ -99,3 +98,5 @@ These are our own guesses. None of these companies has announced a price.
 For the iPhone, we think Apple will add a smaller increase after the big one in September. For the Galaxy, an [unconfirmed leak from Europe](https://gadgets.beebom.com/news/samsung-galaxy-s27-series-european-pricing-leaked) says the S27 will start at €1,149, compared with €1,100 for the S26. Apply the same jump in India and you get about ₹1,07,600. For the PS5, we think Sony will leave the price alone for now, and the worst case is another ₹10,000. The best case for all three is that nothing changes. We wouldn't count on anything getting cheaper.
 
 Techarc thinks phone, laptop and tablet prices will [keep going up in 2027, only more slowly](https://www.business-standard.com/technology/tech-news/memory-crunch-phone-laptop-prices-rise-earbuds-appliances-get-cheaper-126112900458_1.html), and that companies will cut some memory to keep entry-level prices down. So when you compare two models, check the RAM and storage first. And before you get excited about a "% off" tag, read our [piece on festive sale discounts](/festive-sale-percent-off). We've also written about [the iPhone Duo's price in India](/iphone-duo-india-price-gap).
+
+*First published on 20 October. Rewritten on 5 December.*
