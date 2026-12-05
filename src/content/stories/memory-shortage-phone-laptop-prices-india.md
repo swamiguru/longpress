@@ -1,74 +1,99 @@
 ---
 slug: "memory-shortage-phone-laptop-prices-india"
-title: "The same money now buys less phone and laptop in India"
-description: "Smartphone memory costs nearly four times its September 2025 price (Counterpoint). Phones and laptops in India cost more, and forecasts see no relief in 2027."
+title: "Cheap phones got hit hardest by the memory shortage"
+description: "Phones under ₹12,000 got 21.9% costlier in a year, Techarc says. Here is why, what else went up, and whether you should buy now."
 published: 2026-10-20
+updated: 2026-12-05
 category: "known-issue"
-topics: ["memory-prices", "india-pricing", "smartphones", "laptops"]
-image: "/images/known-issue/memory-shortage-phone-laptop-prices-india.png"
-imageAlt: "A stack of coins beside a small phone and a small laptop, each inside a dashed outline of its larger old size, while a smiling memory chip looms above them"
+topics: ["memory-prices", "india-pricing", "smartphones", "laptops", "playstation"]
+image: "/images/known-issue/memory-shortage-phone-laptop-prices-india-v2.png"
+imageAlt: "A steel tray heaped with black memory chips beside a phone in a white box, with a single chip next to it on a teal table"
+imageCaption: "Illustration: Long Press"
 workaround: "Compare the exact RAM and storage variant, not the model name, and check what that same variant cost in the spring."
 trigger: >-
-  Memory prices started climbing in the second half of 2025, and the forecasts now put relief in 2028. This is not a launch and not a spike to wait out. It is the new price level, and the festive season is when most people buy at it.
+  Memory has been getting costlier since the second half of 2025. More than a year later we're still paying for it, and RAM isn't expected to get cheaper until late 2027 at the earliest.
 whoBenefits: >-
-  Whoever sells the memory. The three big suppliers are putting their best capacity into server and AI parts first, and TrendForce expects the supply left for PCs to shrink further in 2027. Phone and laptop makers can pass the cost on, cut the spec or end discounts. Buyers can keep the old device longer or buy refurbished, which Gartner expects more people to do.
+  Mostly the companies that make memory. Samsung makes both chips and phones, so you can see the difference there. From July to September its chip division made an operating profit of 106.5 trillion won. The division that sells its phones, TVs and appliances lost 0.8 trillion won.
 operatorsRead: >-
-  On a product listing page, the price is the field everyone checks, so a cost increase tends to show up in the fields people do not: a discount that quietly ended, a smaller storage size sold under the same model name, an accessory no longer in the box. Read the whole line, not the headline number.
+  Everyone checks the price on a product page. So look at the other things too. A discount may have quietly ended. The same model name may now come with less storage, or something may be missing from the box. I'd read the whole listing before comparing two prices.
 verdict: "buy"
 verdictNote: >-
-  Buy, and do it this season if a replacement is already due. Waiting for lower prices is the wrong plan: Counterpoint does not expect memory costs to fall before 2028, and TrendForce expects them to rise again this quarter. Those are forecasts and could move, but no source quoted here expects a fall this season. A phone or laptop that still works does not need replacing.
+  If you need a new one, buy it. Waiting for 2025 prices to come back isn't a good plan. If your phone, laptop or console still works fine, keep using it.
 sources:
-  - label: "Counterpoint via Communications Today: memory prices and 4G phones"
-    url: "https://www.communicationstoday.co.in/?p=421711"
-  - label: "Daily Pioneer: India phone prices up 16% in H1 2026 (Counterpoint)"
+  - label: "Business Standard: Techarc study of India device prices"
+    url: "https://www.business-standard.com/technology/tech-news/memory-crunch-phone-laptop-prices-rise-earbuds-appliances-get-cheaper-126112900458_1.html"
+  - label: "Samsung: third quarter 2026 results"
+    url: "https://news.samsung.com/my/samsung-electronics-announces-third-quarter-2026-results"
+  - label: "TrendForce: HBM share of DRAM wafer capacity"
+    url: "https://www.trendforce.com/news/2026/09/29/news-samsung-sees-hbm-taking-nearly-30-of-industry-dram-capacity-in-2027-up-from-20-currently/"
+  - label: "ITdaily: TrendForce DRAM outlook"
+    url: "https://itdaily.com/blogs/datacenter/dram-prices-trendforce-forecast-2027/"
+  - label: "VLSI Korea: November contract prices"
+    url: "https://www.vlsi.kr/en/daily-silicon-2026-12-02-en/"
+  - label: "Daily Pioneer: Counterpoint on India phone prices"
     url: "https://dailypioneer.com/news/mobile-phone-price-up-16-in-india-in-first-half-of-2026"
-  - label: "UNI India: India's phone price rise vs global (Counterpoint)"
-    url: "https://www.uniindia.com/business-economy/business-smartphones-price-rise/173850"
-  - label: "T2 Online: India June-quarter shipments (Counterpoint)"
-    url: "https://www.t2online.in/tech/tech-news/india-smartphone-shipments-record-biggest-june-quarter-fall-in-six-years---counterpoint-report/2006566"
-  - label: "Gartner: memory costs and PC and smartphone shipments, 26 Feb 2026"
-    url: "https://www.gartner.com/en/newsroom/press-releases/2026-02-26-gartner-says-surging-memory-costs-will-reduce-global-pc-and-smartphone-shipments-in-2026"
-  - label: "Tele.net.in: AIMRA and Counterpoint on Apple withdrawing discounts"
-    url: "https://tele.net.in/smartphone-prices-surge-across-india-owing-to-supply-crunch-and-memory-cost-increases-as-per-industry-data/"
-  - label: "Fone Arena: Apple Mac price hike in India, June 2026"
+  - label: "Business Today: iPhone price changes"
+    url: "https://www.businesstoday.in/technology/news/story/iphone-17-iphone-air-17e-get-costlier-in-india-after-apple-event-check-new-prices-554418-2026-09-10"
+  - label: "Telangana Today (PTI): Galaxy S26 price hike"
+    url: "https://telanganatoday.com/samsung-hikes-galaxy-s26-series-prices-by-up-to-17pc-in-india"
+  - label: "TelecomTalk: Galaxy A series price hike"
+    url: "https://telecomtalk.info/samsung-galaxy-a-series-price-hike-announced-check-new-price/1013989/"
+  - label: "Cashify: PS5 price rise in India"
+    url: "https://www.cashify.in/news/ps5-price-rise-in-india-by-rs-15000-new-cost-revealed"
+  - label: "Fone Arena: Apple Mac price hike in India"
     url: "https://www.fonearena.com/blog/485977/apple-mac-price-hike-june-2026.html"
-  - label: "GSMArena: Apple price hikes in India"
-    url: "https://m.gsmarena.com/apple_price_hikes_hit_india_even_harder_than_other_regions-amp-73454.php"
-  - label: "Inc42: iPhone Duo launch and older iPhone price changes"
-    url: "https://inc42.com/buzz/apple-unveils-first-foldable-iphone-duo-priced-%E2%82%B93-lakh-onwards-in-india/"
-  - label: "Apple India: Buy MacBook Air"
-    url: "https://www.apple.com/in/shop/buy-mac/macbook-air"
-  - label: "Yahoo Tech (Notebookcheck): TrendForce on laptop RAM cuts"
-    url: "https://tech.yahoo.com/computing/articles/ddr5-memory-shortage-pressures-laptop-164558002.html"
-  - label: "Communications Today: TrendForce 4Q26 DRAM outlook"
-    url: "https://www.communicationstoday.co.in/?p=424298"
+  - label: "Beebom: leaked Galaxy S27 European prices"
+    url: "https://gadgets.beebom.com/news/samsung-galaxy-s27-series-european-pricing-leaked"
 draft: false
 ---
 
-A phone or laptop that cost a given amount a year ago now costs more, and may come with less. The reason is the memory shortage, and it is the longest-running price story in the shops this festive season. The [iPhone Duo piece](/iphone-duo-india-price-gap) treated it as one factor among several. This is the whole story, for the phones and laptops most people actually buy.
+I bought a MacBook Air M5 at a list price of about ₹1.2 lakh. With ₹20,000 off in deals, I paid about ₹1 lakh. A week later, the price had gone up to ₹1.5 lakh. That's about ₹50,000 more than what I had paid.
 
-## The numbers
+Phones have been going the same way, and people have a name for it: RAMageddon. In simple words, AI data centers need a lot of memory, chip companies are selling it to them, and there's less left for phones and laptops.
 
-Counterpoint says smartphone memory prices have risen [nearly four times](https://www.communicationstoday.co.in/?p=421711) since September 2025, and could reach five times in the coming months. That is the cost of the memory itself, not the price of a phone. [India's average smartphone price rose about 16%](https://dailypioneer.com/news/mobile-phone-price-up-16-in-india-in-first-half-of-2026) in the first half of 2026, to a record $318 in the June quarter. Phones under ₹10,000 rose the most, around 32%. By Counterpoint's September comparison, [average retail prices in India are up 21%](https://www.uniindia.com/business-economy/business-smartphones-price-rise/173850) on last year, against 15% globally.
+It hasn't hit everyone equally. A research firm called Techarc tracked online prices in India and found that [smartphones got 16.6% costlier](https://www.business-standard.com/technology/tech-news/memory-crunch-phone-laptop-prices-rise-earbuds-appliances-get-cheaper-126112900458_1.html) between October 2025 and October 2026. Phones up to ₹12,000 went up 21.9%. Phones above ₹1 lakh actually came down 5.7%. Cheaper laptops and tablets went up sharply too, by 20.1% and 27.5% for the cheapest third. One reason is that memory is a bigger part of what it costs to make a cheap device.
 
-Buyers have noticed. India's smartphone shipments [fell 10% year on year](https://www.t2online.in/tech/tech-news/india-smartphone-shipments-record-biggest-june-quarter-fall-in-six-years---counterpoint-report/2006566) from April to June, the steepest June-quarter drop in six years. Laptops follow the same arithmetic. [Gartner](https://www.gartner.com/en/newsroom/press-releases/2026-02-26-gartner-says-surging-memory-costs-will-reduce-global-pc-and-smartphone-shipments-in-2026) estimates that combined DRAM and SSD prices rise about 130% by the end of 2026, which lifts PC prices 17% and phone prices 13% globally against 2025. It also expects memory to grow from 16% to 23% of a PC's parts cost, a share at which low-margin entry-level laptops stop being viable to build.
+The drop in expensive phones is a bit odd, because as you'll see below, some of their official prices went up. The news reports on the study don't explain it.
 
-![A memory chip drops into a funnel that splits into three pipes: one ends at a phone with a price sticker peeling off, one at a phone with an oversized price tag, one at a laptop beside a memory stick shorter than the dashed outline of the old one](/images/known-issue/memory-shortage-phone-laptop-prices-india-body.webp)
+## Why memory got so expensive
 
-## Apple shows how it reaches you
+AI chips use a special kind of memory called HBM. It's made on the same silicon wafers as the normal RAM in your phone, and it takes up about three times as much space on them. Samsung expects [HBM to take nearly 30% of the industry's DRAM wafer capacity](https://www.trendforce.com/news/2026/09/29/news-samsung-sees-hbm-taking-nearly-30-of-industry-dram-capacity-in-2027-up-from-20-currently/) next year, up from about 20% now.
 
-[AIMRA and Counterpoint data](https://tele.net.in/smartphone-prices-surge-across-india-owing-to-supply-crunch-and-memory-cost-increases-as-per-industry-data/) showed Apple taking an indirect route on the iPhone 15, 16 and 17 series: it withdrew discounts of ₹5,000 to ₹6,000 instead of announcing a hike.
+## What got costlier
 
-Then, in June, [list prices on Macs went up](https://www.fonearena.com/blog/485977/apple-mac-price-hike-june-2026.html). The 13-inch MacBook Air with 16GB and 512GB went from ₹1,19,900 to ₹1,49,900, up 25%. The MacBook Neo went from ₹69,900 to ₹79,900. The 256GB Mac mini went from ₹59,900 to ₹94,900. [GSMArena reported](https://m.gsmarena.com/apple_price_hikes_hit_india_even_harder_than_other_regions-amp-73454.php) that the India increases came out larger than in other regions.
+| Device | Before | Now | Change |
+|---|---|---|---|
+| [Galaxy A07](https://telecomtalk.info/samsung-galaxy-a-series-price-hike-announced-check-new-price/1013989/), 4GB/128GB | ₹20,999 | ₹22,999 | +9.5% |
+| [Galaxy S26](https://telanganatoday.com/samsung-hikes-galaxy-s26-series-prices-by-up-to-17pc-in-india), 256GB | ₹87,999 | ₹1,02,999 | +17.0% |
+| [iPhone 17](https://www.businesstoday.in/technology/news/story/iphone-17-iphone-air-17e-get-costlier-in-india-after-apple-event-check-new-prices-554418-2026-09-10), 256GB | ₹82,900 | ₹99,900 | +20.5% |
+| [MacBook Air 13](https://www.fonearena.com/blog/485977/apple-mac-price-hike-june-2026.html), 16GB/512GB | ₹1,19,900 | ₹1,49,900 | +25.0% |
+| [PS5 with disc drive](https://www.cashify.in/news/ps5-price-rise-in-india-by-rs-15000-new-cost-revealed) | ₹54,990 | ₹69,990 | +27.3% |
 
-By September, with the Duo launch, [Inc42 reported](https://inc42.com/buzz/apple-unveils-first-foldable-iphone-duo-priced-%E2%82%B93-lakh-onwards-in-india/) the iPhone 16 up ₹16,000, the iPhone 17 up ₹17,000 and the iPhone Air up ₹30,000. The sources tie these increases to memory costs, but nothing cited here has Apple saying so. Counterpoint also says the weak rupee adds to import costs, so not all of the rise is memory.
+Each row is one price change on one model, so don't read it as a ranking. The Galaxy A07 row only counts the November increase.
 
-## Less, and not only more
+Memory isn't the only reason either. People in the industry linked the Galaxy S26 increase to memory and other parts, though Samsung didn't comment. The iPhone report gives no reason from Apple, and a weaker rupee also makes imports costlier. Sony hasn't given a reason for India, but it has blamed memory costs, among other things, before.
 
-The other way to pass on a cost is to take something out. [TrendForce has said](https://tech.yahoo.com/computing/articles/ddr5-memory-shortage-pressures-laptop-164558002.html) that Dell, Lenovo and Framework face pressure to move mid-range laptops that would have shipped with 16GB down to 8GB. No confirmed India example turned up in the sources used here, so check the RAM and storage line on any listing before you compare prices. Apple's own store still [lists the MacBook Air from 16GB](https://www.apple.com/in/shop/buy-mac/macbook-air).
+<figure>
 
-## When it ends
+![A phone, a closed laptop and a game controller raised on three steel car jacks, the phone lifted highest](/images/known-issue/memory-shortage-phone-laptop-prices-india-body-v2.webp)
 
-[TrendForce](https://www.communicationstoday.co.in/?p=424298) expects conventional DRAM contract prices to rise another 10% to 15% in October to December and NAND flash 15% to 20%. It says the supply of DRAM for PCs could shrink further in 2027 as capacity moves to servers. Counterpoint [does not expect memory prices to fall before 2028](https://dailypioneer.com/news/mobile-phone-price-up-16-in-india-in-first-half-of-2026). The two analysts are talking about different things, supply in one case and prices in the other, and both are forecasts.
+<figcaption>Illustration: Long Press</figcaption>
+</figure>
 
-That is the known issue. It has run for more than a year, the analysts quoted here expect it to run for at least another, and sale-season advice still assumes a cheaper price is coming. Read the [festive-sale piece](/festive-sale-percent-off) before you let a "% off" badge make the decision for you.
+## When will prices come down
+
+Storage may get some relief first. The benchmark price that device makers pay for one type of flash storage [fell 8% in November](https://www.vlsi.kr/en/daily-silicon-2026-12-02-en/), the first fall in 23 months. RAM is another story. The research firm TrendForce [doesn't expect it to get cheaper before late 2027](https://itdaily.com/blogs/datacenter/dram-prices-trendforce-forecast-2027/). Counterpoint, another research firm, [thinks it will be 2028](https://dailypioneer.com/news/mobile-phone-price-up-16-in-india-in-first-half-of-2026).
+
+## What the next ones might cost
+
+These are our own guesses. None of these companies has announced a price.
+
+| Device | Reference today | Our base case | Our bad case |
+|---|---|---|---|
+| iPhone 18, against iPhone 17 | ₹99,900 | ₹1,04,900 (+5.0%) | ₹1,09,900 (+10.0%) |
+| Galaxy S27, against S26 | ₹1,02,999 | ₹1,07,999 (+4.9%) | ₹1,14,999 (+11.7%) |
+| PS5 with disc drive, during 2027 | ₹69,990 | ₹69,990 (no change) | ₹79,990 (+14.3%) |
+
+For the iPhone, we think Apple will add a smaller increase after the big one in September. For the Galaxy, an [unconfirmed leak from Europe](https://gadgets.beebom.com/news/samsung-galaxy-s27-series-european-pricing-leaked) says the S27 will start at €1,149, compared with €1,100 for the S26. Apply the same jump in India and you get about ₹1,07,600. For the PS5, we think Sony will leave the price alone for now, and the worst case is another ₹10,000. The best case for all three is that nothing changes. We wouldn't count on anything getting cheaper.
+
+Techarc thinks phone, laptop and tablet prices will [keep going up in 2027, only more slowly](https://www.business-standard.com/technology/tech-news/memory-crunch-phone-laptop-prices-rise-earbuds-appliances-get-cheaper-126112900458_1.html), and that companies will cut some memory to keep entry-level prices down. So when you compare two models, check the RAM and storage first. And before you get excited about a "% off" tag, read our [piece on festive sale discounts](/festive-sale-percent-off). We've also written about [the iPhone Duo's price in India](/iphone-duo-india-price-gap).
