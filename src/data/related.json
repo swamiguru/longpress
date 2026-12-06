@@ -2130,25 +2130,6 @@
     "score": 0.7
    }
   ],
-  "story:memory-shortage-phone-laptop-prices-india": [
-   {
-    "type": "daily",
-    "date": "2026-07-29",
-    "n": 1,
-    "score": 0.83
-   },
-   {
-    "type": "daily",
-    "date": "2026-10-08",
-    "n": 2,
-    "score": 0.8
-   },
-   {
-    "type": "story",
-    "slug": "iphone-duo-india-price-gap",
-    "score": 0.72
-   }
-  ],
   "daily:2026-10-21#1": [
    {
     "type": "story",
@@ -2160,11 +2141,6 @@
     "date": "2026-10-11",
     "n": 1,
     "score": 0.68
-   },
-   {
-    "type": "story",
-    "slug": "memory-shortage-phone-laptop-prices-india",
-    "score": 0.67
    }
   ],
   "daily:2026-10-21#4": [
@@ -2619,8 +2595,8 @@
    },
    {
     "type": "story",
-    "slug": "memory-shortage-phone-laptop-prices-india",
-    "score": 0.7
+    "slug": "iphone-duo-india-price-gap",
+    "score": 0.68
    }
   ],
   "daily:2026-11-03#3": [
@@ -3534,9 +3510,10 @@
     "score": 0.8
    },
    {
-    "type": "story",
-    "slug": "memory-shortage-phone-laptop-prices-india",
-    "score": 0.7
+    "type": "daily",
+    "date": "2026-08-02",
+    "n": 2,
+    "score": 0.71
    }
   ],
   "daily:2026-11-23#3": [
@@ -3661,8 +3638,9 @@
     "score": 0.66
    },
    {
-    "type": "story",
-    "slug": "memory-shortage-phone-laptop-prices-india",
+    "type": "daily",
+    "date": "2026-10-11",
+    "n": 1,
     "score": 0.66
    }
   ],
@@ -3921,11 +3899,6 @@
   ],
   "daily:2026-12-04#4": [
    {
-    "type": "story",
-    "slug": "memory-shortage-phone-laptop-prices-india",
-    "score": 0.79
-   },
-   {
     "type": "daily",
     "date": "2026-10-08",
     "n": 2,
@@ -3936,6 +3909,64 @@
     "date": "2026-08-02",
     "n": 2,
     "score": 0.73
+   },
+   {
+    "type": "daily",
+    "date": "2026-10-11",
+    "n": 1,
+    "score": 0.72
+   }
+  ],
+  "story:memory-shortage-phone-laptop-prices-india": [
+   {
+    "type": "daily",
+    "date": "2026-07-29",
+    "n": 1,
+    "score": 0.83
+   },
+   {
+    "type": "daily",
+    "date": "2026-10-08",
+    "n": 2,
+    "score": 0.78
+   },
+   {
+    "type": "story",
+    "slug": "flagship-repair-fees-india",
+    "score": 0.66
+   }
+  ],
+  "daily:2026-12-06#4": [
+   {
+    "type": "daily",
+    "date": "2026-09-03",
+    "n": 1,
+    "score": 0.71
+   },
+   {
+    "type": "story",
+    "slug": "skip-support-without-human",
+    "score": 0.66
+   }
+  ],
+  "daily:2026-12-06#5": [
+   {
+    "type": "daily",
+    "date": "2026-11-26",
+    "n": 5,
+    "score": 0.73
+   },
+   {
+    "type": "daily",
+    "date": "2026-08-22",
+    "n": 4,
+    "score": 0.66
+   },
+   {
+    "type": "daily",
+    "date": "2026-07-26",
+    "n": 2,
+    "score": 0.66
    }
   ]
  }
