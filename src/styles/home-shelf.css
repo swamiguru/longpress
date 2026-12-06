@@ -45,16 +45,8 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
     .dx2-rsec { display: none; }
   }
 }
-/* phones: the shelf shows each pillar's lead, so the sections below don't repeat it */
-@media (max-width: 719.98px) {
-  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
-    .hp-kf, .hp-fpl { display: none; }
-    .hp-fpo { counter-reset: fpo; }
-    .hp-fpo > li { counter-increment: fpo; }
-    .hp-fpo__n { font-size: 0; }
-    .hp-fpo__n::before { content: counter(fpo, decimal-leading-zero); font-size: var(--lp-idx); }
-  }
-}
+/* phones: the shelf repeats the leads; the Known Issue and Fine Print sections keep
+   their own leads too, so the stories are not lost further down the page. */
 
 /* ---------- 720px and up: both columns end on the same line ----------
    The taller column sets the height. The shorter one shares the difference
