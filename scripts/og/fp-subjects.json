@@ -62,5 +62,9 @@
   "kindle-store-india": {
     "hero": "a small wooden bookshelf of plain blank-spined books that stays standing while the shop door beside it is closed and fastened with a padlock, the bookshelf filled yellow",
     "body": "a wicker basket of borrowed blank books set beside an hourglass with the last grains of sand running out, the hourglass filled yellow"
+  },
+  "belated-revised-itr": {
+    "hero": "a large hourglass with only a thin stream of sand left, beside a door standing half open, and a second smaller door further back also half open, the hourglass sand filled yellow",
+    "body": "a pencil with its eraser end resting on a small balance scale, with a single coin on the other pan, the coin filled yellow"
   }
 }
