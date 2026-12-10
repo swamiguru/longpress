@@ -5,8 +5,8 @@ seoTitle: "12-hour payment hold after changing your mobile number"
 description: "Change the mobile number or email on a wallet or other non-bank payment service and online payments stop for at least 12 hours. Who it covers, what to do."
 category: Payments
 published: 2026-11-16
-lastChecked: 2026-11-14
-nextCheck: 2026-12-14
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   Change the mobile number or email linked to a wallet, prepaid card or other non-bank payment service and ==online payments stay blocked for at least 12 hours==. RBI first set this in 2024 and restated it on 5 November 2026.[^1][^2]
 keyFigures:
@@ -55,15 +55,17 @@ finePrint:
   - The directions cover non-bank operators only. RBI lists NPCI, card networks, payment aggregators, bill payment operators and large and medium prepaid issuers such as wallet companies. Your bank isn't on the list.[^1]
   - Small wallet companies don't have to follow any of this until 1 April 2028.[^1]
   - Wallets can add a second wait. RBI asks prepaid issuers to set "a suitable cooling period" for transfers and cash withdrawal after money is loaded electronically, with no number of hours given.[^1]
+  - RBI's 23 November draft for banks leaves out its April idea of a one-hour delay on UPI and IMPS transfers above Rs 10,000. In its place, the draft offers a Stop Switch and an optional trusted-person check from 1 July 2027.[^4][^5]
   - Reports calling this a new rule are off. The 12-hour hold has been due from big operators since April 2025. What's new on 5 November is the consolidated rulebook.[^2]
 unknowns:
   - Whether UPI apps apply the 12-hour hold. RBI's text never names UPI. NPCI is covered and must make sure participants follow the mobile rules, and at least one compliance firm reads that as reaching UPI apps, but we found nothing from NPCI or any app confirming it.[^1][^3]
   - Which wallet companies count as large, medium or small. The directions point to RBI's oversight framework and don't name companies.
   - Whether your bank holds payments after a number change. The directions say existing mobile-banking instructions continue but don't say what they require.
-  - What happened to RBI's April 2026 proposal for a one-hour delay on transfers above Rs 10,000 over UPI and IMPS. Comments were due by 8 May 2026, and we found no final rule in this check.[^4]
 take: >-
   This is a good rule that most people have never heard of. SIM-swap fraud works because the thief is fast: take over your number, then empty the wallet before you notice your phone has lost signal. A forced 12-hour wait breaks that, and gives you time to call and block. The cost to you is small, since you plan a number change the way you'd plan a bank visit. What I want is a straight answer on UPI, because that's where most of our money moves now, and RBI's text leaves it to NPCI without saying so. Until NPCI or the apps confirm it, don't assume your UPI app has the same safety net.
 changelog:
+  - date: 2026-12-10
+    text: "Answered the open question on RBI's April proposal for a one-hour delay on transfers above Rs 10,000: RBI's 23 November draft leaves it out in favour of a Stop Switch and an optional trusted-person check. Moved it into the catches and added one source."
   - date: 2026-11-14
     text: First draft. Checked against RBI's Master Directions on Cyber Resilience and Digital Payment Security Controls of 5 November 2026 and 30 July 2024.
 sources:
@@ -75,6 +77,8 @@ sources:
     url: https://ecorpit.com/rbi-cyber-resilience-payment-apps-november-2026/
   - label: Business Today, 10 Apr 2026, on RBI's proposed one-hour delay
     url: https://www.businesstoday.in/technology/news/story/rbi-suggests-cooling-off-period-for-upi-bank-transfers-what-it-means-for-you-525178-2026-04-10
+  - label: Business Standard, 23 Nov 2026, on RBI's draft dropping the one-hour delay
+    url: https://www.business-standard.com/finance/news/rbi-proposes-greater-customer-control-over-digital-payments-to-curb-fraud-126112301054_1.html
 topics: [payments, scams, india]
 draft: false
 ---
