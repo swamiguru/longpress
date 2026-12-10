@@ -5,8 +5,8 @@ seoTitle: "SIM-binding for WhatsApp and Telegram, explained"
 description: "Messaging apps must work only while your number's SIM is in your phone, reportedly from 1 January 2027. What's live, what was dropped, what to check."
 category: Telecom
 published: 2026-10-11
-lastChecked: 2026-11-10
-nextCheck: 2026-12-10
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   Messaging apps will have to ==work only while the SIM for your number is in your phone==. Apps have until 31 December 2026 to comply, and reports say binding switches on for users from 1 January 2027. The six-hour WhatsApp Web logout was dropped.[^2][^5][^6]
 heroImage: "/images/fine-print/sim-binding-messaging-apps-hero.webp"
@@ -17,7 +17,7 @@ bodyImageAfter: "rules"
 applies:
   - who: Your WhatsApp number's SIM is in your phone
     status: no-change
-    text: You may see a one-time prompt asking WhatsApp to check the phone number on your SIM. Allow it inside the app and carry on.[^3]
+    text: You may see a one-time prompt asking WhatsApp to check the phone number on your SIM. Allow it inside the app and carry on. Apps are reported to re-check for the SIM at least once every 24 hours, and with the SIM in your phone that check should pass.[^3][^10]
   - who: You use WhatsApp Web or the desktop app
     status: no-change
     text: The plan to log everyone out every six hours was dropped in April 2026. Logouts will be "risk-based" instead. Reports say linked devices are logged out when the SIM isn't in your main phone, and risky-looking sessions can be cut off, but "risky" isn't defined.[^2][^6][^8]
@@ -38,9 +38,11 @@ steps:
   - Keep that SIM active. A SIM that lapses for non-payment could lock you out of your chats once binding starts, expected on 1 January 2027.
   - Keep your phone, with its SIM, nearby when you link WhatsApp to a laptop or tablet.
 finePrint:
-  - Android and iOS don't let apps read SIM details freely, so how apps will check the SIM is still unclear. UPI apps do it by sending an SMS from your phone.[^2]
+  - Android and iOS don't let apps read SIM details freely, so how apps will run even a daily SIM check is still unclear. UPI apps do it by sending an SMS from your phone.[^2][^10]
   - The government's case is that accounts which keep working after a SIM is removed help scammers stay anonymous. It cites cyber-fraud losses of more than Rs 22,800 crore in a year.[^1]
   - WhatsApp asked for four to six more months in March 2026, saying it needed to avoid disrupting legitimate users.[^4]
+  - It won't be limited to a few accounts. WhatsApp offered to apply SIM binding only to the 3% to 4% of Indian users it rates as high risk, and a home ministry-led panel turned that down on 16 November and told it to comply by 31 December.[^9]
+  - WhatsApp, Telegram and Arattai have said they will implement it. MediaNama also reports, citing a source, that DoT has asked apps to check for the SIM every 24 hours.[^10]
 unknowns:
   - What "risk-based" web logouts will mean in practice. Reports say linked devices log out when the SIM leaves your main phone, but what makes a session "risky" hasn't been published.[^2][^6][^8]
   - Whether 1 January 2027 is official. Several outlets report it as the date binding starts for users, but we haven't seen a published DoT notice that says so.[^5][^7]
@@ -48,6 +50,8 @@ unknowns:
 take: >-
   The goal is fair enough: a banned scam account shouldn't be back an hour later on the same number. But this is a blunt tool for a problem that mostly runs out of scam compounds abroad, and the six-hour logout showed how quickly a good intention turns into a daily annoyance for millions of people who use WhatsApp at work. Dropping it was the right call. For now, expect a SIM check prompt, keep your SIM active, and wait to see what "risk-based" turns out to mean.
 changelog:
+  - date: 2026-12-10
+    text: "Added that a government panel rejected WhatsApp's offer to apply SIM binding to only 3% to 4% of users and set 31 December for full compliance, and reports that apps must re-check for the SIM every 24 hours, which shouldn't log you out while the SIM is in your phone. Noted that WhatsApp, Telegram and Arattai have said they will comply. Added two sources."
   - date: 2026-11-10
     text: 'Reports from 22 and 23 October say binding switches on for users from 1 January 2027, after the 31 December compliance deadline; added that date, framed as reported since no DoT notice has been published. Narrowed the open questions on web logouts and eSIMs, and noted reports that Snapchat may not have to comply. Added four sources.'
   - date: 2026-10-11
@@ -69,6 +73,10 @@ sources:
     url: https://www.digit.in/news/general/whatsapp-telegram-and-other-apps-to-enforce-sim-binding-from-jan-1-2027-what-it-means.html
   - label: Beebom, SIM binding in India explained (23 Oct 2026)
     url: https://gadgets.beebom.com/guides/sim-binding-in-india-explained
+  - label: Khaleej Times (Reuters), 2 Dec 2026, panel rejects WhatsApp's limited SIM-binding offer
+    url: https://www.khaleejtimes.com/world/asia/whatsapp-resists-indias-sim-card-rule-for-messaging-apps-in-latest-regulatory-row
+  - label: MediaNama, 19 Nov 2026, ten questions on SIM binding
+    url: https://www.medianama.com/2026/11/223-questions-dot-must-answer-on-sim-binding/
 topics: [telecom, whatsapp, india]
 draft: false
 ---
