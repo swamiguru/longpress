@@ -5,8 +5,8 @@ seoTitle: "RBI Stop Switch: freeze debits from your bank account"
 description: "RBI's draft rules let you block all outgoing debits, set your own limits and add a trusted person for big transfers. Due by 1 July 2027."
 category: Banking
 published: 2026-11-30
-lastChecked: 2026-11-29
-nextCheck: 2026-12-29
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   RBI wants every commercial bank to give you a ==Stop Switch that blocks all money going out of your account== at once, plus your own spending limits and an optional trusted person who must approve big transfers, from 1 July 2027. It's a draft, open for comments until 14 December.[^1][^2]
 keyFigures:
@@ -65,6 +65,8 @@ unknowns:
 take: >-
   The Stop Switch is the part I'd want on my phone today. If you realize halfway through a call that the "police officer" is a scammer, flipping one switch beats hunting for your bank's helpline while your account drains. The trusted person idea is good for parents, but it skips UPI, which is how most of us move money now, so it won't cover a lot of what actually happens in these scams. And July 2027 is a long wait for something this simple. The draft lets banks start earlier, so I'd like to see the big ones do exactly that.
 changelog:
+  - date: 2026-12-10
+    text: Re-checked against the sources. No change.
   - date: 2026-11-29
     text: First draft. Checked against RBI's draft Commercial Banks - Responsible Business Conduct Fifth Amendment Directions, 2026 (23 November 2026).
 sources:

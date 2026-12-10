@@ -5,8 +5,8 @@ seoTitle: "Caller names on your screen from 1 November (CNAP)"
 description: "Since 1 November, unsaved numbers calling on 4G or 5G show the caller's registered name. Whose name appears, who can hide it, and what to check now."
 category: Telecom
 published: 2026-10-22
-lastChecked: 2026-11-10
-nextCheck: 2026-12-10
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   Since 1 November 2026, when an unsaved number calls you on 4G or 5G, your phone shows ==the name that number is registered under with its operator==. It's on for everyone by default, and names you've saved in your contacts still come first.[^1][^5]
 keyFigures:
@@ -58,6 +58,8 @@ unknowns:
 take: >-
   This was slow in coming, since TRAI's recommendations date to February 2024, but it's the right default. For years the only way to know an unknown caller was to hand your contact list to a private caller-ID app and trust crowd-sourced guesses. A name from the operator's KYC record is better for most people, especially parents who'll never install one of those apps. I have two reservations. Turning it on for everyone with no clear off switch goes further than TRAI asked for. And the name is only as honest as the SIM's paperwork, so a scammer on a SIM taken out in someone else's name will show that person's real name. Treat the name as a hint about who's calling, not proof.[^2]
 changelog:
+  - date: 2026-12-10
+    text: Re-checked against the sources. No change.
   - date: 2026-11-10
     text: 'Caller names went live on 1 November; government sources said on 6 November the service is in place for 4G and above, so the piece now says "since". Removed the open question on how ordinary users turn on CLIR: under DoT''s guidelines it is limited to VIPs and officials, and anyone else needs a senior police recommendation and DoT approval, renewed yearly. Added three sources.'
   - date: 2026-10-22

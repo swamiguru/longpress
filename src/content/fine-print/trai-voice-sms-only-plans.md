@@ -5,8 +5,8 @@ seoTitle: "TRAI's calls-and-SMS-only plans: what changes"
 description: "Jio, Airtel and Vi now sell the calls-and-SMS-only packs TRAI requires, from Rs 177 for 28 days. What the rule says, what they cost, and what's still open."
 category: Telecom
 published: 2026-10-12
-lastChecked: 2026-11-10
-nextCheck: 2026-12-10
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   Jio, Airtel and Vi must sell ==a calls-and-SMS-only pack for every validity of 30 days or less==, at a lower price than the matching pack with data. TRAI fixed no price, and all three operators now list these packs, at Rs 177 to Rs 185 for 28 days.[^1][^4][^5][^6]
 heroImage: "/images/fine-print/trai-voice-sms-only-plans-hero.webp"
@@ -86,6 +86,8 @@ unknowns:
 take: >-
   This is a modest rule that could save real money for people who use a second SIM only for calls. Because TRAI set no formula, the saving depends on each operator's pricing, and the draft's "largely proportional" wording was dropped from the final text. The first prices are out, Rs 177 to Rs 185 for 28 days, so judge each pack by what it costs per month against the bundled one you pay for today. Some coverage already says the price must be proportional. The final text does not say that.[^1][^2]
 changelog:
+  - date: 2026-12-10
+    text: Re-checked against the sources. No change.
   - date: 2026-11-10
     text: 'All three operators now sell calls-and-SMS-only packs (Airtel from about 19 October, Jio and Vi by 31 October); added their prices. Added TRAI''s October direction requiring a "TRAI Mandated Packs" tab, which replaces our line that no new display rule applied. The Gazette date is still unconfirmed. Added five sources.'
   - date: 2026-10-12

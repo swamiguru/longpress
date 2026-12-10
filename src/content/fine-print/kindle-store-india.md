@@ -5,8 +5,8 @@ seoTitle: "Kindle Store India closing: your books, KU and UPI"
 description: "Amazon.in stops selling Kindle ebooks after 26 Feb 2027. Your books stay, Kindle Unlimited and Prime Reading end, and UPI won't work on Amazon.com."
 category: Apps
 published: 2026-12-07
-lastChecked: 2026-12-05
-nextCheck: 2027-01-05
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   From 27 February 2027 you can buy Kindle ebooks in India ==only on Amazon.com, with an international card or an Amazon.com gift card==, and Kindle Unlimited and Prime Reading end for Indian readers, but every ebook you've already bought stays in your library.[^1]
 keyFigures:
@@ -61,6 +61,8 @@ unknowns:
 take: >-
   Your library is safe, and that's the part most people were worried about after China, where Amazon later stopped downloads of books people had bought.[^4] What's lost is the easy part. UPI and Amazon.in gift cards are how a lot of people here pay, and both stop working for ebooks. Making people dig out an international card, and then possibly pay their bank's foreign fee on a Rs 150 book, is a strange choice in a country that pays for nearly everything with UPI. If you're on Kindle Unlimited, read what you can before February. After that, reading a lot on a Kindle in India means buying every book, one international card payment at a time.
 changelog:
+  - date: 2026-12-10
+    text: Re-checked against the sources. No change.
   - date: 2026-12-05
     text: First draft. Checked against Amazon's announcement of 1 December 2026 and the Amazon KDP help page on India changes.
 sources:

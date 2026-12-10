@@ -4,8 +4,8 @@ title: "Belated ITR: file by 31 December, fix one by 31 March"
 description: "Missed the ITR deadline for FY 2025-26? File a belated return by 31 December. Mistakes can be fixed until 31 March 2027, with a fee after 31 December."
 category: Tax
 published: 2026-12-10
-lastChecked: 2026-12-08
-nextCheck: 2027-01-08
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   If you haven't filed your return for FY 2025-26, ==31 December 2026 is the last day==, with a late fee of Rs 1,000 or Rs 5,000. If you filed and got something wrong, you now have until 31 March 2027 to revise it, free until 31 December and for a fee after that.[^1][^2]
 keyFigures:
@@ -85,6 +85,8 @@ unknowns:
 take: >-
   Giving people until March to fix a return is a sensible change. Corrected Form 16s and late TDS entries often turn up after December, and until this year a mistake found in January meant an updated return with extra tax on top. The fee is where it gets clumsy. Charging Rs 5,000 to someone fixing a Rs 500 error, because the fee looks at total income and not the change, punishes the honest correction the rule is supposed to encourage. My advice is simple: treat 31 December as your real deadline for both filing and fixing, and do it this week, not on the 31st when the portal is crawling.
 changelog:
+  - date: 2026-12-10
+    text: Re-checked against the sources. No change.
   - date: 2026-12-08
     text: First draft. Checked against the Income Tax e-filing portal's help page on returns and CBDT's FAQs on Budget 2026.
 sources:

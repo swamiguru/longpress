@@ -4,8 +4,8 @@ title: "Telecom complaint rules: 15 days to appeal, not 30"
 description: "TRAI's new complaint rules give you round-the-clock help and app filing, but halve your appeal window to 15 days. Who's covered and what to do now."
 category: Telecom
 published: 2026-11-19
-lastChecked: 2026-11-17
-nextCheck: 2026-12-17
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   Under TRAI's new complaint rules, your telecom or broadband provider has to take complaints round the clock and inside its app, but once it closes a complaint you get ==15 days, not 30, to appeal==.[^1]
 keyFigures:
@@ -58,6 +58,8 @@ unknowns:
 take: >-
   Most of this is overdue and good: an app button for complaints, a human for most of the day, a help desk for people with disabilities, and appeals that go to senior staff instead of a committee nobody could reach. The one change that works against you is the appeal window. TRAI sells it as speed, and a 15-day answer beats waiting 40 days, but it also means the operator's "resolved" SMS starts a clock you probably weren't watching. Ten days of patchy signal after a "fixed" ticket is normal in India, and now that's two-thirds of your window gone. So treat every closed complaint as a deadline. If it isn't fixed, appeal that week.
 changelog:
+  - date: 2026-12-10
+    text: Re-checked against the sources. No change.
   - date: 2026-11-17
     text: First draft. Checked against TRAI Press Release No. 146/2026 (2 November 2026).
 sources:

@@ -4,8 +4,8 @@ title: "Sending cash home: RBI's new money transfer limits"
 description: "RBI's new money transfer rules cap cash sent through agents at Rs 5,000 a go and Rs 25,000 a month. Who's affected, what changed and how to send more."
 category: Payments
 published: 2026-11-26
-lastChecked: 2026-11-24
-nextCheck: 2026-12-24
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   If you hand cash to a bank agent, kiosk or ATM to send money to someone, RBI's new rules from 11 November cap it at ==Rs 5,000 a transaction and Rs 25,000 a month==, while a bank branch will take up to Rs 50,000 in cash for one NEFT transfer.[^1][^2]
 keyFigures:
@@ -79,6 +79,8 @@ unknowns:
 take: >-
   For most of us with UPI on our phones, this changes nothing. The people it does touch are the ones with the least room: a construction worker in Pune paying cash at a kiosk to get money to his family in Bihar. Rs 25,000 a month through an agent is enough for many of them, and the ID and authentication checks are a fair price for keeping mule accounts out of this channel. What bothers me is the line on fees. RBI wrote the limits down to the rupee but left charges at "reasonable", and agents are exactly where small senders get overcharged with no receipt. If you're sending money this way, or helping someone who does, ask the fee every time, and if you're crossing Rs 25,000 a month, a basic bank account and UPI will save you money.
 changelog:
+  - date: 2026-12-10
+    text: Re-checked against the sources. No change.
   - date: 2026-11-24
     text: First draft. Checked against the RBI (Domestic Money Transfer) Directions, 2026 (11 November 2026).
 sources:

@@ -5,8 +5,8 @@ seoTitle: "UPI merchant fee: who pays, how much, what's free"
 description: "UPI's 0.4% shop fee on payments above Rs 2,000 still has no start date, and reports say it could slip into 2027. You still pay nothing extra."
 category: Payments
 published: 2026-10-11
-lastChecked: 2026-11-21
-nextCheck: 2026-12-21
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   UPI's merchant fee ==still has no start date==, and reports now say it could slip into 2027. When it starts, shops pay 0.4% on UPI payments above Rs 2,000, capped at Rs 300. You pay nothing extra, and NPCI has told the Supreme Court that rule is binding.[^7][^11][^12]
 keyFigures:
@@ -96,6 +96,8 @@ unknowns:
 take: >-
   Zero-fee UPI was always being paid for by someone, and a 0.4% charge on big shop payments is a fair way to share the bill. What bothers me is that the silence keeps getting longer. NPCI said "immediately post Diwali", Diwali has passed, and now the talk is of 2027. Meanwhile NPCI has written a whole scheme for small shops that runs on money from a fee nobody is collecting yet, which tells you the plan is still on even if the date isn't. For you at the counter nothing changes: no fee, and push back if a shopkeeper quietly adds Rs 20. In June 2025 the government called talk of a UPI fee "completely false", so a little skepticism about how this rolls out is earned.[^3]
 changelog:
+  - date: 2026-12-10
+    text: Re-checked against the sources. No change.
   - date: 2026-11-21
     text: "Checked again: still no start date, and reports now say it could slip past the 2027 state elections. Added NPCI's 11 November UPI Vyapaar Saksham scheme, which pays banks for QR codes and soundboxes at small shops out of the fee, and the reported flat Rs 5 fee for shop-to-shop payments, with a new row in who it applies to and a new cost line. Dropped the catch on credit over UPI to make room. Added three sources."
   - date: 2026-11-10

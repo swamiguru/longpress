@@ -5,8 +5,8 @@ seoTitle: "1601 numbers: which companies call from them"
 description: "TRAI wants big shopping sites, hospitals, airlines, cab and food apps and lenders on 1601 numbers for service calls by 26 May 2027. No sales calls allowed."
 category: Telecom
 published: 2026-12-03
-lastChecked: 2026-12-01
-nextCheck: 2027-01-01
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   TRAI has told telcos to move big shopping sites, retail chains, hospitals, airlines, cab and food apps, lenders and more onto numbers starting with 1601 for service calls by ==26 May 2027==, and a 1601 number is never allowed to make a sales call.[^1][^2]
 keyFigures:
@@ -67,6 +67,8 @@ unknowns:
 take: >-
   I like this. A delivery call from a number you can't recognize is exactly the gap scammers live in, and giving big companies a separate, checked series for service calls closes some of it. Two things bother me. First, the Rs 500 crore bar means the number you'll most often see from a real business is still a plain 10-digit one, so "no 1601, must be fake" is the wrong lesson. Second, caller ID apps are now barred from flagging these numbers at all, so the system leans entirely on telcos policing the companies they sell numbers to. That's the part I'll be watching. Treat 1601 as a useful hint, not a guarantee, and keep your OTP to yourself no matter who's calling.
 changelog:
+  - date: 2026-12-10
+    text: Re-checked against the sources. No change.
   - date: 2026-12-01
     text: First draft. Checked against TRAI's Direction of 27 November 2026 on the 1601 series.
 sources:
