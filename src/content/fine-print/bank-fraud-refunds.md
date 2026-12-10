@@ -5,8 +5,8 @@ seoTitle: "Money lost to online fraud: who pays from 1 January"
 description: "RBI's new fraud rules start on 1 January 2027. When your bank must refund you in full, and when you get 85% back, capped at Rs 25,000."
 category: Banking
 published: 2026-11-05
-lastChecked: 2026-11-10
-nextCheck: 2026-12-10
+lastChecked: 2026-12-10
+nextCheck: 2027-01-10
 oneLine: >-
   From 1 January 2027, if your bank was at fault you get ==every rupee back==. If you were tricked into handing over an OTP, a loss of up to Rs 50,000 gets you 85% back, capped at Rs 25,000, once in your life, but only if you report it within five days.[^1]
 keyFigures:
@@ -82,13 +82,17 @@ finePrint:
   - The scheme covers frauds in its first year only, so up to 31 December 2027. RBI hasn't said what happens after that.[^1]
   - Ignoring a specific scam warning from your bank, or downloading a malicious app, is listed as customer negligence. Read the warnings your bank sends.[^1]
   - The 45-day limit has no penalty attached if a bank misses it. Payments banks follow the same refund rules, but their version has no shadow-reversal clause.[^2]
+  - If police freeze your stolen money in another account and a court orders it returned, the bank holding it has 48 hours from receiving the order to pay. Late payment carries 8% a year interest. The Supreme Court set this in its digital arrest case, as reported on 9 December.[^6]
 unknowns:
   - How banks will classify a digital arrest case. The rules count a payment made under pressure as fraud, but don't say whether that's customer negligence. Those losses usually run into lakhs, well past the Rs 50,000 limit.
-  - What the Supreme Court adds. On 29 October it said banks should compensate victims where a due-diligence lapse enabled the fraud, and asked RBI to notify new KYC rules by 30 November.[^4][^5] Whether any of that changes these rules before 1 January isn't known.
+  - What the Supreme Court adds. On 29 October it said banks should compensate victims where a due-diligence lapse enabled the fraud.[^4][^5] RBI's new KYC rules, reported to the court in December, deal with freezing suspected mule accounts, not with paying victims. The court hasn't ordered compensation itself, so nothing changes these rules before 1 January.[^6]
+  - Whether a wider definition of bank negligence arrives in time. RBI's 23 November draft would write a bank's own system failure, a security breach and staff collusion into the definition from 1 January 2027, which would close off arguments over who was at fault in those cases. It is still a draft, open for comments until 14 December.[^7][^8]
   - Whether the compensation scheme is extended or widened after its first year.
 take: >-
   This is the first time RBI has put in writing that a payment you were tricked into making is fraud, and that the bank, not you, has to prove you were careless. That's a real shift, and bank-side failures like a missing SMS alert now mean a full refund with no argument. The compensation scheme is the weaker half. Rs 25,000, once in your life, for losses under Rs 50,000 helps someone who loses a month's rent to a fake delivery link. It does nothing for someone who loses lakhs to a fake police officer on a video call, and those are the cases the Supreme Court is angry about. I'd like RBI to take the court's hint and widen it. Until then, report within five days, because almost everything in these rules hangs on it.[^5]
 changelog:
+  - date: 2026-12-10
+    text: "Updated the open question on the Supreme Court: RBI's new KYC rules cover freezing mule accounts, not compensation, and the court hasn't ordered compensation, so these rules start unchanged on 1 January. Added the court's direction that banks return court-released frozen money within 48 hours, and RBI's 23 November draft widening bank negligence. Added three sources."
   - date: 2026-11-10
     text: Re-checked against the sources. No change.
   - date: 2026-11-05
@@ -104,6 +108,12 @@ sources:
     url: https://www.medianama.com/2026/10/223-sc-rbi-banks-compensate-digital-arrest-victims/
   - label: Outlook Money, 30 Oct 2026
     url: https://www.outlookmoney.com/banking/supreme-court-pushes-for-bank-compensation-in-digital-arrest-fraud-cases
+  - label: LiveLaw, 9 Dec 2026, Supreme Court on refunding frozen amounts within 48 hours
+    url: https://www.livelaw.in/top-stories/supreme-court-digital-arrest-frauds-banks-to-comply-in-48-hours-with-court-orders-for-refund-of-frozen-amount-or-deposit-marked-as-lien-561820
+  - label: RBI press release on draft amendment directions, 23 Nov 2026
+    url: https://www.rbi.org.in/SCRIPTS/BS_PressReleaseDisplay.aspx?prid=64026
+  - label: RBI draft Commercial Banks Responsible Business Conduct Fifth Amendment Directions, 23 Nov 2026
+    url: https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5221
 topics: [banking, fraud, rbi]
 draft: false
 ---
