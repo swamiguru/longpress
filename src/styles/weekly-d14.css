@@ -234,3 +234,7 @@ body .wk .wk-article > .wk-item:first-child { margin-top: 16px; padding-top: 16p
   body .wk .wk-glance a { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
 }
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk .wk-head .ph__tag { letter-spacing: 0; padding: 3px 8px; }
+
+/* Homepage Our Call intro: air between the headline and the standfirst. The D13 layer zeroes heading margins, so match its selector weight. */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wkh .wkh__intro .wkh__title { margin-bottom: 18px; }
+@media (max-width: 640px) { html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wkh .wkh__intro .wkh__title { margin-bottom: 14px; } }
