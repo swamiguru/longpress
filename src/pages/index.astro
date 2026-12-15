@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import WhatsAppCta from '../components/WhatsAppCta.astro';
 import EvergreenCarousel from '../components/EvergreenCarousel.astro';
-import DispatchShelf from '../components/DispatchShelf.astro';
 import type { Pick } from '../lib/homePicks';
 import { getResponsiveImage } from '../lib/images';
 import { getArticleReadingTime } from '../lib/readingTime';
@@ -14,10 +13,8 @@ import { WEEKLY, CALLS, CALLS_PATH, weeklyDate } from '../lib/weekly';
 
 const briefs = (await getCollection('daily', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const today = briefs[0];
 const weeklyIssues = (await getCollection('weekly', ({ data }) => !data.draft)).sort((a, b) => b.data.issue - a.data.issue);
 const latest = weeklyIssues[0];
-const archive = briefs.slice(1, 5);
 
 const allStories = (await getCollection('stories', ({ data }) => !data.draft))
   .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
@@ -67,40 +64,6 @@ function excerpt(text: string | undefined, max = 150): string {
   const cut = clean.slice(0, max);
   const lastSpace = cut.lastIndexOf(' ');
   return `${cut.slice(0, lastSpace > 0 ? lastSpace : max)}…`;
-}
-
-/**
- * Fallback illustrations (public/images/fallback, drawn by scripts/make-fallbacks.mjs).
- * Used whenever a story has no generated illustration: a Gemini timeout or outage,
- * a missing file, or the community poll slot, which never gets one. NEVER the
- * headline-baked card_N, which would print the title twice under the overlay.
- */
-const FALLBACK_BY_KIND: Record<string, string> = {
-  commentary: 'commentary',
-  'hot-take': 'commentary',
-  'known-issue': 'commentary',
-  'myth-buster': 'myth',
-  tip: 'tip',
-};
-const dayNumber = (d: Date) => Math.floor(d.getTime() / 86_400_000);
-function fallbackFor(kind: string, date: Date): string {
-  // Community rotates through three images by date, so it never repeats two days running.
-  if (kind === 'community') return `/images/fallback/community-${(dayNumber(date) % 3) + 1}.png`;
-  return `/images/fallback/${FALLBACK_BY_KIND[kind] ?? 'news'}.png`;
-}
-
-const tiles = today
-  ? today.data.items.slice(0, 5).map((item, i) => {
-      const generated = Boolean(item.image);
-      const src = item.image ?? fallbackFor(item.kind, today.data.date);
-      const sizes = i === 0 ? '(max-width: 719px) 84px, 760px' : '(max-width: 719px) 84px';
-      return { item, generated, img: getResponsiveImage(src, { aspectRatio: '1/1', customSizes: sizes }) };
-    })
-  : [];
-const communityCount = tiles.filter((t) => t.item.kind === 'community').length;
-const fallbackCount = tiles.filter((t) => !t.generated && t.item.kind !== 'community').length;
-if (today && fallbackCount > 0) {
-  console.warn(`[homepage] ${today.id}: ${fallbackCount} of ${tiles.length - communityCount} Daily Five illustrations fell back to a stock illustration`);
 }
 
 /** Known Issue image: square illustration, else the 16:9 hero, else the column fallback. */
