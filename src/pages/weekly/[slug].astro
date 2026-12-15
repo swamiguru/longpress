@@ -39,7 +39,8 @@ const hasAhead = d.ahead.length > 0;
   schema="NewsArticle"
   published={d.published}
   updated={d.published}
-  imageAlt={`${WEEKLY.name}, issue ${issueNo}`}
+  image={`/images/weekly/${d.slug}.png`}
+  imageAlt={`${WEEKLY.name}, issue ${issueNo}: ${d.title}`}
   wide
 >
   <div class="wk">
