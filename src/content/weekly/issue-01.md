@@ -17,7 +17,7 @@ items:
     image: "/images/weekly/signature-27-scam-alert-teamviewer-art-1.webp"
     imageAlt: "A plain dark handset balanced on a leaning stack of thick metal discs, the top disc painted lime, on a cobalt blue backdrop."
     callNote: "Hold until January 7 and the first independent reviews. The battery and the seven-year update promise are the strongest parts of this phone."
-    context: "Flagship phones in India are crossing ₹1 lakh and it's hard to tell which ones earn it. Part of the jump is memory chips, which cost far more this year than last."
+    context: "Flagship phones in India are crossing ₹1 lakh and it's hard to tell which ones earn it. Part of the jump is a global memory chip shortage. A report cited by Deccan Herald puts the rise in Indian smartphone prices at 16.6% between October 2025 and October 2026."
     said: "Motorola launched the Signature 27 on December 9 at ₹1,34,999 for 12GB + 256GB and ₹1,49,999 for 16GB + 512GB. It has a 7,000mAh battery, a 200MP periscope telephoto camera, and a promise of seven Android upgrades and seven years of security updates. Sales start December 16 at 12 PM."
     showed:
       - "₹1,34,999 is the sticker price. Beebom reports a ₹10,000 discount on Axis and HDFC credit cards or a ₹10,000 exchange bonus, which gives ₹1,24,999. Gizbot lists ₹14,000 off with a Flipkart Axis card, which gives ₹1,20,999."
@@ -43,6 +43,7 @@ items:
       - { label: "Beebom, January Signature price hike", url: "https://gadgets.beebom.com/news/motorola-signature-price-in-india-hiked-by-rs-15000" }
       - { label: "DXOMARK, Signature 27 camera test", url: "https://www.dxomark.com/motorola-signature-27-camera-test/" }
       - { label: "Gizmochina, DXOMARK ranking", url: "https://www.gizmochina.com/?p=762472" }
+      - { label: "Deccan Herald, memory shortage and phone prices", url: "https://www.deccanherald.com/business/memory-shortage-drives-up-smartphone-and-laptop-prices-in-india-report-4235465" }
   - region: india
     call: do
     heading: "WhatsApp's scam warning is live in India, and you have to switch it on"
@@ -95,6 +96,7 @@ items:
     sources:
       - { label: "Gizbot, cap deadline", url: "https://www.gizbot.com/news/upi-30-percent-market-share-cap-deadline-phonepe-google-pay-npci-130293.html" }
       - { label: "Inc42, deferral report", url: "https://inc42.com/buzz/npci-likely-to-defer-upi-market-cap-deadline-amid-mdr-uncertainty-report/" }
+      - { label: "Inc42, MDR deferred past October 15", url: "https://inc42.com/buzz/575789/" }
   - region: global
     call: do
     heading: "TeamViewer patched a maximum-severity flaw. Update it today."
