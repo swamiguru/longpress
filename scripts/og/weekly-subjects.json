@@ -1,0 +1,24 @@
+{
+  "signature-27-scam-alert-teamviewer": [
+    {
+      "treatment": "flash",
+      "colours": "cobalt #2F4BA8, off-white #F3EEE1, lime #CDE063 on exactly one element",
+      "subject": "A plain unbranded dark handset balanced on top of a tall, slightly leaning stack of thick flat metal discs. The top disc is painted lime. The stack is cropped by the right edge of the frame and sits in the upper right; a large area of empty cobalt paper fills the left."
+    },
+    {
+      "treatment": "cutout",
+      "colours": "tomato #E4572E, cream #F3EEE1, lime #CDE063 on exactly one element",
+      "subject": "A real white wall light switch plate photographed close up, the plain toggle switched to the on position, with a large lime paper cut-out shape behind it like a spotlight. A loose grease-pencil circle is drawn around the toggle. Placed upper centre to right of the frame, wall painted tomato red."
+    },
+    {
+      "treatment": "misprint",
+      "colours": "bottle green #1F5C4A, mustard #D9A441, lime #CDE063 on exactly one element",
+      "subject": "A row of identical plain cardboard boxes on a workshop table, with a heavy flat steel plate held a hand's width above them on two lime-painted wooden props, not yet lowered onto the boxes. Subject in the upper two thirds of the frame, shifted right. No rope, no cord, no hanging objects."
+    },
+    {
+      "treatment": "flash",
+      "colours": "violet #5B4B9A, peach #F4B393, lime #CDE063 on exactly one element",
+      "subject": "A close view of a hand turning a plain metal window catch to close a casement window, the window frame painted lime, the glass reflecting nothing. Cropped by the top and right edges, with the hand and catch in the upper right and plain peach wall to the left."
+    }
+  ]
+}

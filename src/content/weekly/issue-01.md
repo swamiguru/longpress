@@ -1,5 +1,5 @@
 ---
-slug: issue-01
+slug: signature-27-scam-alert-teamviewer
 issue: 1
 title: "Wait on the Signature 27, switch on Scam Alert, update TeamViewer"
 seoTitle: "Signature 27, Scam Alert, TeamViewer: Our Call"
@@ -14,6 +14,8 @@ items:
     call: wait
     heading: "The Signature 27 costs ₹75,000 more than January's Signature did at launch"
     figure: { big: "₹75,000", label: "more than January's Signature cost at launch" }
+    image: "/images/weekly/signature-27-scam-alert-teamviewer-art-1.webp"
+    imageAlt: "A plain dark handset balanced on a leaning stack of thick metal discs, the top disc painted lime, on a cobalt blue backdrop."
     callNote: "Hold until January 7 and the first independent reviews. The battery and the seven-year update promise are the strongest parts of this phone."
     context: "Flagship phones in India are crossing ₹1 lakh and it's hard to tell which ones earn it. Part of the jump is memory chips, which cost far more this year than last."
     said: "Motorola launched the Signature 27 on December 9 at ₹1,34,999 for 12GB + 256GB and ₹1,49,999 for 16GB + 512GB. It has a 7,000mAh battery, a 200MP 3x periscope camera, and a promise of seven Android upgrades and seven years of security updates. Sales start December 16 at 12 PM."
@@ -45,6 +47,8 @@ items:
     call: do
     heading: "WhatsApp's scam warning is live in India, and you have to switch it on"
     figure: { big: "Dec 8", label: "India launch, built with input from SEBI" }
+    image: "/images/weekly/signature-27-scam-alert-teamviewer-art-2.webp"
+    imageAlt: "A white wall light switch in the on position, circled in grease pencil, on a collage of torn red paper with a lime spotlight shape."
     callNote: "Switch it on today. It costs nothing, and the only downside Meta admits to is an occasional false warning."
     said: "WhatsApp launched Scam Alert in India on December 8, built with input from SEBI. It checks messages from unknown senders on your phone. If one looks like a scam, it pauses the chat, shows where the sender is messaging from and any groups you share, and lets you block and report or carry on."
     showed:
@@ -67,6 +71,8 @@ items:
     call: skip
     heading: "NPCI is reportedly set to delay the UPI 30% cap for a third time"
     figure: { big: "77%", label: "PhonePe and Google Pay combined in October. The cap is 30% per app." }
+    image: "/images/weekly/signature-27-scam-alert-teamviewer-art-3.webp"
+    imageAlt: "A row of cardboard boxes with a heavy steel plate held above them on two lime props, not yet lowered, against a mustard backdrop."
     callNote: "Nothing here needs action from you before December 31, and the reports point to another delay."
     said: "NPCI's 30% cap on any single UPI app is due on December 31, 2026, after being pushed back twice."
     showed:
@@ -91,6 +97,8 @@ items:
     call: do
     heading: "TeamViewer patched a maximum-severity flaw. Update it today."
     figure: { big: "10.0", label: "CVSS score, the maximum" }
+    image: "/images/weekly/signature-27-scam-alert-teamviewer-art-4.webp"
+    imageAlt: "A hand turning a metal catch on a lime-painted window frame, with a peach wall and a violet pane."
     callNote: "Update today. It takes a few minutes, and the flaw is rated as bad as these get."
     said: "TeamViewer released version 15.84.7 on December 7 to fix a chain of flaws that could let an attacker run code on a device over a network. The chain scored 10.0, the maximum on the CVSS scale. TeamViewer says it found no sign of attacks and that the chain came in through its bug bounty program."
     showed:

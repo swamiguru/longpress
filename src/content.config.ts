@@ -331,6 +331,9 @@ const weeklyItem = z.object({
   heading: z.string().min(10),
   /** One number that carries the story, set large beside the call. It must appear in the piece. */
   figure: z.object({ big: z.string(), label: z.string() }),
+  /** Story picture: public path of the 1024 webp (a -640w sibling is expected), made by scripts/og/weekly-art.py. Alt text is required with it. */
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
   /** The call in a sentence or two, shown in the strip at the top of the story. */
   callNote: z.string(),
   /** Why this matters, in a sentence or two. Shown on the lead story only. */
@@ -352,12 +355,12 @@ const weeklyItem = z.object({
   /** A dated list. Optional. */
   timeline: z.object({ title: z.string(), note: z.string().optional(), rows: z.array(z.object({ date: z.string(), text: z.string() })).min(1) }).optional(),
   sources: z.array(z.object({ label: z.string(), url: z.string().url() })).min(1).max(6),
-}).refine((it) => it.status === 'open' || !!it.statusNote, { message: 'statusNote is required once a call is marked held, changed or wrong', path: ['statusNote'] });
+}).refine((it) => !it.image || (it.imageAlt && it.imageAlt.length >= 20), { message: 'imageAlt (20+ characters) is required when image is set', path: ['imageAlt'] }).refine((it) => it.status === 'open' || !!it.statusNote, { message: 'statusNote is required once a call is marked held, changed or wrong', path: ['statusNote'] });
 const weekly = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/weekly' }),
   schema: z.object({
-    /** Explicit and permanent: the URL is /weekly/<slug>, e.g. issue-01. */
-    slug: z.string().regex(/^issue-\d{2,3}$/),
+    /** Explicit and permanent: the URL is /weekly/<slug>. Two to five keywords from the stories, lowercase and hyphenated, no issue number, no verbs from the calls. 'calls' is the record page. */
+    slug: z.string().min(5).max(60).regex(/^[a-z0-9]+(-[a-z0-9]+){1,7}$/).refine((v) => v !== 'calls', { message: "'calls' is reserved for /weekly/calls" }),
     issue: z.number().int().min(1),
     title: z.string(),
     seoTitle: z.string().min(10).max(60).optional(),

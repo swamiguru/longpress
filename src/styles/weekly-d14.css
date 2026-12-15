@@ -183,3 +183,11 @@ body .wkh__call { font-family: "Figtree", system-ui, sans-serif; font-size: 1rem
 body .wkh__more { display: flex; gap: 20px; flex-wrap: wrap; margin: 18px 0 0; font-family: "Figtree", system-ui, sans-serif; font-weight: 600; }
 body .wkh__more a { color: var(--lp-ink); }
 @media (max-width: 640px) { body .wkh__row a { grid-template-columns: 1fr; } }
+
+/* Story pictures: square, one per story, the Daily Five's credit line. */
+body .wk .wk-art { margin: 22px 0 6px; max-width: 30rem; }
+body .wk .wk-art img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; background: rgba(128,128,128,.15); }
+body .wk .wk-art figcaption { margin-top: 8px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; color: var(--lp-muted, #6b6760); }
+@media (max-width: 640px) { body .wk .wk-art { max-width: none; } }
+/* The glance line is running text: its link must stay inline (it had inherited a row layout). */
+body .wk .wk-glance__meta a { display: inline; width: auto; padding: 0; border: 0; color: var(--lp-ink); text-decoration: underline; text-underline-offset: 2px; }

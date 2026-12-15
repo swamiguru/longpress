@@ -103,6 +103,18 @@ const hasAhead = d.ahead.length > 0;
             <figcaption class="wk-figure__label">{it.figure.label}</figcaption>
           </figure>
 
+          {it.image && (
+            <figure class="wk-art">
+              <img
+                src={it.image}
+                srcset={`${it.image.replace(/\.webp$/, '-640w.webp')} 640w, ${it.image} 1024w`}
+                sizes="(max-width: 700px) 100vw, 480px"
+                width="1024" height="1024" alt={it.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
+              />
+              <figcaption>Illustration: Long Press</figcaption>
+            </figure>
+          )}
+
           {it.context && i === 0 && <p class="wk-context">{it.context}</p>}
 
           <div class="wk-beat"><h3 class="wk-label"><span class="wk-beat__n">1</span> What they said</h3><p>{it.said}</p></div>
