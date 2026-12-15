@@ -128,8 +128,7 @@ import '../styles/weekly-d14.css';
           {latest.data.items.map((it, i) => (
             <li class:list={['wkh__row', { 'wkh__row--lead': i === 0 }]}>
               <a href={`${WEEKLY.path}/${latest.data.slug}#story-${i + 1}`}>
-                <span class="wkh__fig"><b>{it.figure.big}</b><small>{it.figure.label}</small></span>
-                <span class="wkh__tx">
+                                <span class="wkh__tx">
                   <span class="wkh__meta"><span class={`wk-pill wk-pill--${it.call}`}>{CALLS[it.call].label}</span><span>{it.region === 'india' ? 'India' : 'Global'}</span></span>
                   <h3 class="wkh__h">{it.heading}</h3>
                   <p class="wkh__call">{it.callNote}</p>

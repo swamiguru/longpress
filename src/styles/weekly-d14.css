@@ -173,9 +173,6 @@ body .wkh__list { list-style: none; margin: 0; padding: 0; }
 body .wkh__row { border-top: 1.5px solid var(--lp-line); }
 body .wkh__row--lead { border-top: 6px solid var(--lp-lime); }
 body .wkh__row a { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); gap: 6px 20px; padding: 18px 0; color: var(--lp-ink); text-decoration: none; }
-body .wkh__fig b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.75rem; line-height: 1.05; }
-body .wkh__row--lead .wkh__fig b { font-size: 2.25rem; }
-body .wkh__fig small { display: block; font-family: "Figtree", system-ui, sans-serif; font-size: 0.8125rem; margin-top: 4px; }
 body .wkh__meta { display: flex; gap: 10px; align-items: center; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; margin-bottom: 6px; }
 body .wkh__h { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; line-height: 1.25; margin: 0 0 6px; }
 body .wkh__row a:hover .wkh__h { text-decoration: underline; }
@@ -192,19 +189,20 @@ body .wk .wk-art figcaption { margin-top: 8px; font-family: "IBM Plex Mono", ui-
 /* The glance line is running text: its link must stay inline (it had inherited a row layout). */
 body .wk .wk-glance__meta a { display: inline; width: auto; padding: 0; border: 0; color: var(--lp-ink); text-decoration: underline; text-underline-offset: 2px; }
 
-/* Story thumbnails: homepage rows and the /weekly issue cards. Decorative; the headline carries the meaning. */
-body .wkh__thumb { display: block; width: 100%; max-width: 176px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; background: rgba(128,128,128,.15); justify-self: end; }
-body .wkh__row a { grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) 176px; align-items: start; }
-/* Under 900px the sidebar and text compete for width: picture beside the big figure, headline and call at full width. */
-@media (max-width: 900px) {
-  body .wkh__row a { grid-template-columns: minmax(0, 1fr) 128px; grid-template-areas: "fig thumb" "tx tx"; gap: 12px 16px; align-items: start; }
-  body .wkh__row a > .wkh__fig { grid-area: fig; }
-  body .wkh__row a > .wkh__tx { grid-area: tx; }
-  body .wkh__row a > .wkh__thumb { grid-area: thumb; width: 128px; max-width: 128px; }
-}
+/* Homepage rows: no figure column. Pill and headline on the left, square picture on the right, the call line under them. */
+body .wkh__thumb { display: block; width: 176px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; background: rgba(128,128,128,.15); }
+body .wkh__row a { grid-template-columns: minmax(0, 1fr) 176px; grid-template-areas: "meta thumb" "h thumb" "call thumb"; column-gap: 24px; row-gap: 0; align-content: start; align-items: start; padding: 16px 0; }
+body .wkh__row a > .wkh__tx { display: contents; }
+body .wkh__row a .wkh__meta { grid-area: meta; }
+body .wkh__row a .wkh__h { grid-area: h; }
+body .wkh__row a .wkh__call { grid-area: call; }
+body .wkh__row a > .wkh__thumb { grid-area: thumb; justify-self: end; }
+body .wkh__row--lead .wkh__h { font-size: 1.5rem; }
 @media (max-width: 640px) {
-  body .wkh__row a { grid-template-columns: minmax(0, 1fr) 120px; }
-  body .wkh__row a > .wkh__thumb { width: 120px; max-width: 120px; }
+  body .wkh__row a { grid-template-columns: minmax(0, 1fr) 112px; grid-template-areas: "meta thumb" "h thumb" "call call"; column-gap: 14px; }
+  body .wkh__row a > .wkh__thumb { width: 112px; }
+  body .wkh__row a .wkh__call { margin-top: 8px; }
+  body .wkh__row--lead .wkh__h { font-size: 1.25rem; }
 }
 body .wk .wk-issue__thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; max-width: 34rem; }
 body .wk .wk-issue__thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; background: rgba(128,128,128,.15); }
