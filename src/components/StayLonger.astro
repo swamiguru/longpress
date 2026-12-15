@@ -64,7 +64,7 @@ const fpImg = leadFp && thumb(leadFp.data.heroImage, '16/9');
           {leadKi.data.verdict && leadKi.data.verdictNote && (
             <div aria-live="polite">
               <div class="sl__call" data-sl-call tabindex="-1">
-                <span class="sl__tag">The call</span>
+                <span class="sl__tag">The verdict</span>
                 <strong>{leadKi.data.verdict}</strong>
                 <p>{leadKi.data.verdictNote}</p>
                 <a class="sl__more" href={`/${leadKi.data.slug}`}>Read why &rarr;</a>
