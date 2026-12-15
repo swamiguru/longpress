@@ -315,4 +315,63 @@ const finePrint = defineCollection({
   }),
 });
 
-export const collections = { daily, stories, finePrint };
+
+/**
+ * The weekly issue: one page a week, written on Friday with the week behind it.
+ * Hand-authored like Fine Print: everything is frontmatter, no body. Every item
+ * carries a call (buy, wait, skip or do) and the same four labelled blocks as
+ * the old daily brief: The problem / What changed / The catch / What it means
+ * for you. The call is never "it depends".
+ */
+const weeklyRows = z.array(z.object({ label: z.string(), value: z.string(), highlight: z.boolean().default(false) })).min(1);
+const weeklyItem = z.object({
+  region: z.enum(['india', 'global']),
+  /** buy, wait, skip are purchases. do is for an action that costs nothing. */
+  call: z.enum(['buy', 'wait', 'skip', 'do']),
+  heading: z.string().min(10),
+  /** The call in a sentence or two, shown in the ink block. */
+  callNote: z.string(),
+  problem: z.string(),
+  changed: z.string(),
+  /** Each entry is one paragraph or bullet under "The catch". */
+  catches: z.array(z.string()).min(1),
+  forYou: z.string(),
+  /** What would move the call to a different one. */
+  changeCall: z.string(),
+  /** A table that carries the numbers. Heading and column labels are per item. */
+  numbers: z.object({ title: z.string(), note: z.string().optional(), colLabel: z.string().default('Item'), colValue: z.string().default('Rupees'), rows: weeklyRows }).optional(),
+  /** A dated list. Optional. */
+  timeline: z.object({ title: z.string(), note: z.string().optional(), rows: z.array(z.object({ date: z.string(), text: z.string() })).min(1) }).optional(),
+  sources: z.array(z.object({ label: z.string(), url: z.string().url() })).min(1).max(6),
+});
+const weekly = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/weekly' }),
+  schema: z.object({
+    /** Explicit and permanent: the URL is /weekly/<slug>, e.g. issue-01. */
+    slug: z.string().regex(/^issue-\d{2,3}$/),
+    issue: z.number().int().min(1),
+    title: z.string(),
+    seoTitle: z.string().min(10).max(60).optional(),
+    description: z.string().max(160),
+    author: z.string().default('Swami Guru'),
+    published: z.coerce.date(),
+    /** The week the issue covers, as printed: "7 to 13 December". */
+    weekLabel: z.string(),
+    standfirst: z.string(),
+    items: z.array(weeklyItem).min(1).max(5),
+    /** Loud this week, no action for most readers. */
+    ignore: z.array(z.object({ what: z.string(), status: z.enum(['ignore', 'check', 'do']), text: z.string() })).default([]),
+    ignoreSources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    /** Dates that could change a call. firm says how solid each one is. */
+    ahead: z.array(z.object({ date: z.string(), what: z.string(), detail: z.string().optional(), firm: z.enum(['official', 'reported', 'tipped']) })).default([]),
+    aheadSources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    /** What we said last time, and whether it held. Empty on issue 01. */
+    lastWeek: z.array(z.object({ said: z.string(), held: z.enum(['held', 'changed', 'open']), text: z.string() })).default([]),
+    /** The signed note. Short paragraphs. */
+    note: z.array(z.string()).default([]),
+    lastChecked: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { daily, stories, finePrint, weekly };

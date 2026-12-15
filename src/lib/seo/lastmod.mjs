@@ -12,6 +12,7 @@ import path from 'node:path';
 const DAILY_DIR = 'src/content/daily';
 const STORIES_DIR = 'src/content/stories';
 const FINE_PRINT_DIR = 'src/content/fine-print';
+const WEEKLY_DIR = 'src/content/weekly';
 
 const iso = (d) => new Date(d).toISOString();
 const read = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : []);
@@ -70,6 +71,18 @@ export function buildLastmodMap(root = process.cwd()) {
   }
   const fpNewest = fpDates.sort().pop();
   if (fpNewest) map.set('/fine-print', iso(fpNewest));
+
+  // Weekly issues: `published`, since an issue is written once. A correction
+  // adds a real edit and moves this by hand; nothing else may.
+  const weeklyDates = [];
+  for (const f of read(path.join(root, WEEKLY_DIR))) {
+    const fm = frontmatter(path.join(root, WEEKLY_DIR, f));
+    if (fm.draft === 'true' || !fm.slug || !fm.published) continue;
+    weeklyDates.push(fm.published);
+    map.set(`/weekly/${fm.slug}`, iso(fm.published));
+  }
+  const weeklyNewest = weeklyDates.sort().pop();
+  if (weeklyNewest) map.set('/weekly', iso(weeklyNewest));
 
   // Newest content on the site. The rolling pages inherit it.
   const newest = [...dailyDates, ...storyDates].sort().pop();

@@ -1,6 +1,6 @@
 // Route segments the site owns. A story slug may never equal one of these.
 export const RESERVED_ROOT = new Set([
-  'daily', 'archive', 'known-issue', 'fine-print', 'topics', 'tags', 'about',
+  'daily', 'weekly', 'archive', 'known-issue', 'fine-print', 'topics', 'tags', 'about',
   'privacy', 'terms', 'contact', 'editorial-policy', 'privacy-policy',
   'cookies', 'cookie-policy', 'disclosure', 'corrections', 'advertise',
   'search', 'feed', 'api', 'assets', 'static', 'admin', 'preview',
@@ -9,7 +9,7 @@ export const RESERVED_ROOT = new Set([
 ]);
 
 // Nothing may START with these.
-export const RESERVED_PREFIXES = ['daily/', 'topics/', 'api/', '_', '.'];
+export const RESERVED_PREFIXES = ['daily/', 'weekly/', 'topics/', 'api/', '_', '.'];
 
 const SHAPE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_LIKE = /^\d{4}-\d{2}(-\d{2})?$/;

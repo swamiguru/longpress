@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { WEEKLY, CALLS, weeklyDate } from '../../lib/weekly';
+import '../../styles/chrome-d7.css';
+import '../../styles/pillar-d7.css';
+import '../../styles/weekly-d14.css';
+
+const issues = (await getCollection('weekly', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.issue - a.data.issue);
+---
+<BaseLayout
+  title={`${WEEKLY.name}: a tech verdict every week`}
+  description="One tech issue a week from Long Press. Every story ends in a call: buy, wait, skip or do it. Written with the week behind it, sources linked."
+  imageAlt={WEEKLY.name}
+  wide
+>
+  <div class="wk">
+    <header class="ph ph--landing">
+      <span class="ph__tag">One issue a week</span>
+      <h1 class="ph__title">{WEEKLY.name}</h1>
+      <p class="ph__stand">{WEEKLY.line}</p>
+      <p class="ph__promise">A call on every story <span aria-hidden="true">&middot;</span> Sources linked <span aria-hidden="true">&middot;</span> What would change the call</p>
+    </header>
+
+    {issues.length === 0 ? (
+      <p class="wk-note">The first issue lands soon.</p>
+    ) : (
+      <ol class="wk-index">
+        {issues.map((x, i) => (
+          <li class:list={['wk-issue', { 'wk-issue--lead': i === 0 }]}>
+            <a href={`${WEEKLY.path}/${x.data.slug}`}>
+              <span class="wk-issue__meta">Issue {String(x.data.issue).padStart(2, '0')} &middot; {x.data.weekLabel} &middot; <time datetime={x.data.published.toISOString()}>{weeklyDate.format(x.data.published)}</time></span>
+              <h2 class="wk-issue__t">{x.data.title}</h2>
+              <p class="wk-issue__s">{x.data.standfirst}</p>
+              <span class="wk-issue__calls">
+                {x.data.items.map((it) => (<span class={`wk-pill wk-pill--${it.call}`}>{CALLS[it.call].label}</span>))}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</BaseLayout>
