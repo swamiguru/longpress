@@ -37,6 +37,13 @@ const issues = (await getCollection('weekly', ({ data }) => !data.draft))
               <span class="wk-issue__calls">
                 {x.data.items.map((it) => (<span class={`wk-pill wk-pill--${it.call}`}>{CALLS[it.call].label}</span>))}
               </span>
+              {x.data.items.some((it) => it.image) && (
+                <span class="wk-issue__thumbs" aria-hidden="true">
+                  {x.data.items.filter((it) => it.image).slice(0, 4).map((it) => (
+                    <img src={it.image.replace(/\.webp$/, '-640w.webp')} width="640" height="640" alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                  ))}
+                </span>
+              )}
             </a>
           </li>
         ))}
