@@ -11,20 +11,28 @@ body .wk .wk-label {
   font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; font-weight: 600;
   letter-spacing: .06em; text-transform: uppercase; color: var(--lp-muted); margin: 0 0 6px;
 }
-body .wk .ph__tag { background: var(--lp-lime); color: var(--lp-on-field); font-family: "IBM Plex Mono", ui-monospace, monospace; border-radius: 6px; padding: 3px 10px; }
+/* quiet-d13.css resets .ph__tag to a bare label with a dot, under body.lp-quiet:not(#q),
+   which carries an ID's weight. This takes the same prefix to win; a plain "body .wk" loses. */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk .ph--story .ph__tag {
+  background: var(--lp-lime); color: var(--lp-on-field); font-family: "IBM Plex Mono", ui-monospace, monospace;
+  border-radius: 6px; padding: 4px 10px; gap: 0;
+}
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk .ph--story .ph__tag::before { display: none; }
 body .wk .wk-weeklabel { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; color: var(--lp-muted); }
 body .wk .wk-share { margin-top: 14px; }
 
-/* Verdict pill: a field, so text is on-field. */
+/* Verdict pill. Distinguished by fill and border, not by pillar colour: teal is
+   Known Issue's and yellow is Fine Print's. Buy is solid ink (cream in dark), Do it is lime
+   (the weekly's own colour), Wait is dashed, Skip is a plain outline. */
 body .wk .wk-pill {
   display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; font-weight: 600;
   text-transform: uppercase; letter-spacing: .05em; padding: 3px 10px; border-radius: 999px;
-  border: 1.5px solid var(--lp-line); color: var(--lp-on-field); white-space: nowrap;
+  border: 1.5px solid var(--lp-ink); background: transparent; color: var(--lp-ink); white-space: nowrap;
 }
-body .wk .wk-pill--buy { background: var(--lp-teal); }
-body .wk .wk-pill--wait { background: var(--lp-fp); }
-body .wk .wk-pill--do { background: var(--lp-lime); }
-body .wk .wk-pill--skip { background: var(--lp-block); color: #fff; }
+body .wk .wk-pill--buy { background: var(--lp-ink); border-color: var(--lp-ink); color: var(--lp-ground); }
+body .wk .wk-pill--do { background: var(--lp-lime); border-color: var(--lp-lime); color: var(--lp-on-field); }
+body .wk .wk-pill--wait { border-style: dashed; }
+body .wk .wk-pill--skip { border-style: solid; }
 
 /* At a glance */
 body .wk .wk-glance { border: 1.5px solid var(--lp-line); border-radius: 18px; background: var(--lp-surf); padding: 18px 20px; margin: 22px 0 8px; }
@@ -41,24 +49,22 @@ body .wk .wk-item { border-top: 2px solid var(--lp-line); padding-top: 22px; mar
 body .wk .wk-item__top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 body .wk .wk-num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; font-size: 0.9375rem; }
 body .wk .wk-region { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .06em; color: var(--lp-muted); }
-body .wk .wk-item__top .wk-pill { margin-left: auto; }
 body .wk .wk-item__h { font-family: var(--lp-fr); font-variation-settings: var(--lp-fr-calm); font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.08; letter-spacing: -.02em; margin: 12px 0 18px; text-wrap: balance; }
 
-/* The call: an ink block, always dark. */
-body .wk .wk-call { background: var(--lp-block); color: #fff; border-radius: 18px; padding: 18px 22px; margin: 0 0 22px; }
-body .wk .wk-call__label { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .07em; color: #CFCBD8; }
-body .wk .wk-call p { font-family: "Source Serif 4", Georgia, serif; font-size: 1.1875rem; line-height: 1.5; margin: 6px 0 0; color: #fff; }
-body .wk .wk-call__word { font-family: "Figtree", system-ui, sans-serif; font-weight: 800; margin-right: 4px; }
-body .wk .wk-call__word--buy { color: var(--lp-teal); }
-body .wk .wk-call__word--wait { color: var(--lp-fp); }
-body .wk .wk-call__word--do { color: var(--lp-lime); }
-body .wk .wk-call__word--skip { color: #fff; }
+/* The call: a slim strip at the top of the story. The big ink verdict block
+   belongs to Known Issue, where it closes the piece after the argument. */
+body .wk .wk-call {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  background: var(--lp-surf); border: 1.5px solid var(--lp-line); border-left: 6px solid var(--lp-lime);
+  border-radius: 10px; padding: 10px 14px; margin: 0 0 22px;
+}
+body .wk .wk-call p { flex: 1 1 260px; font-family: "Figtree", system-ui, sans-serif; font-weight: 600; font-size: 1.0625rem; line-height: 1.4; margin: 0; color: var(--lp-ink); }
 
 /* The four labelled blocks. The rendered labels are the canon. */
 body .wk .wk-block { margin: 0 0 18px; }
 body .wk .wk-block p, body .wk .wk-catches li { font-family: "Source Serif 4", Georgia, serif; font-size: 1.125rem; line-height: 1.6; margin: 0; }
 body .wk .wk-catches { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
-body .wk .wk-block--change { border-left: 4px solid var(--lp-teal); padding-left: 16px; }
+body .wk .wk-block--change { border-left: 4px solid var(--lp-lime); padding-left: 16px; }
 
 /* Tables */
 body .wk .wk-table { margin: 4px 0 22px; overflow-x: auto; }
@@ -88,7 +94,6 @@ body .wk .wk-st {
   border: 1.5px solid var(--lp-line); color: var(--lp-ink); white-space: nowrap;
 }
 body .wk .wk-st--do, body .wk .wk-st--official { background: var(--lp-lime); color: var(--lp-on-field); }
-body .wk .wk-st--check { background: var(--lp-fp); color: var(--lp-on-field); }
 body .wk .wk-st--tipped { border-style: dashed; }
 
 body .wk .wk-ahead { list-style: none; margin: 0 0 8px; padding: 0; border-left: 2px solid var(--lp-line); margin-left: 6px; }

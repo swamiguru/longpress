@@ -88,13 +88,12 @@ const hasAhead = d.ahead.length > 0;
           <div class="wk-item__top">
             <span class="wk-num">{String(i + 1).padStart(2, '0')}</span>
             <span class="wk-region">{it.region === 'india' ? 'India' : 'Global'}</span>
-            <span class={`wk-pill wk-pill--${it.call}`}>{CALLS[it.call].label}</span>
           </div>
           <h2 class="wk-item__h" id={`story-${i + 1}-h`}>{it.heading}</h2>
 
-          <div class="wk-call">
-            <span class="wk-call__label">The call</span>
-            <p><strong class={`wk-call__word wk-call__word--${it.call}`}>{CALLS[it.call].word}</strong> {it.callNote}</p>
+          <div class="wk-call" role="note" aria-label="The call">
+            <span class={`wk-pill wk-pill--${it.call}`}>{CALLS[it.call].label}</span>
+            <p>{it.callNote}</p>
           </div>
 
           <div class="wk-block"><h3 class="wk-label">The problem</h3><p>{it.problem}</p></div>
