@@ -4,8 +4,8 @@
  * The URL (/weekly) does not change with the name.
  */
 export const WEEKLY = {
-  name: 'The Weekly Call',
-  nav: 'Weekly',
+  name: 'Our Call',
+  nav: 'Our Call',
   path: '/weekly',
   /** Reused verbatim wherever the pillar is described. */
   line: 'One issue a week: what happened in tech, and what to do about it. Every story ends in a call: buy, wait, skip or do it.',

@@ -2,7 +2,7 @@
 slug: issue-01
 issue: 1
 title: "Wait on the Signature 27, switch on Scam Alert, update TeamViewer"
-seoTitle: "Signature 27, Scam Alert, TeamViewer: The Weekly Call"
+seoTitle: "Signature 27, Scam Alert, TeamViewer: Our Call"
 description: "Four tech stories from 7 to 13 December, each with a verdict: wait on the Moto Signature 27, switch on WhatsApp Scam Alert, update TeamViewer."
 published: 2026-12-15
 weekLabel: "7 to 13 December"
