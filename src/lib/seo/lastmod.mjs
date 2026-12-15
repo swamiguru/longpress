@@ -14,7 +14,15 @@ const STORIES_DIR = 'src/content/stories';
 const FINE_PRINT_DIR = 'src/content/fine-print';
 const WEEKLY_DIR = 'src/content/weekly';
 
-const iso = (d) => new Date(d).toISOString();
+// A lastmod in the future is a wrong date. A piece dated for Thursday that is
+// merged on Tuesday (Fine Print drafts, weekly issues dated for Saturday) is
+// clamped to the start of today (UTC) until its date arrives. Midnight, not
+// "now", so the value does not change on every deploy.
+const startOfToday = () => {
+  const n = new Date();
+  return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+};
+const iso = (d) => new Date(Math.min(new Date(d).getTime(), startOfToday())).toISOString();
 const read = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : []);
 
 /** Front matter is small and flat here; a scanner beats pulling in a parser. */
@@ -39,6 +47,10 @@ export function buildLastmodMap(root = process.cwd()) {
     dailyDates.push(date);
     map.set(`/daily/${f.replace(/\.md$/, '')}`, iso(date));
   }
+  // The Daily Five closed on 15 Dec 2026, so /daily is an archive: dated by the
+  // newest brief, not by whatever else is published today.
+  const dailyNewest = [...dailyDates].sort().pop();
+  if (dailyNewest) map.set('/daily', iso(dailyNewest));
 
   const storyDates = [];
   for (const f of read(path.join(root, STORIES_DIR))) {
@@ -91,7 +103,7 @@ export function buildLastmodMap(root = process.cwd()) {
   if (callsNewest) map.set('/weekly/calls', iso(callsNewest));
 
   // Newest content on the site. The rolling pages inherit it.
-  const newest = [...dailyDates, ...storyDates].sort().pop();
+  const newest = [...dailyDates, ...storyDates, ...weeklyDates].sort().pop();
   const fallback = newest ? iso(newest) : new Date().toISOString();
 
   // Archive index pages: dated by the newest issue they contain.
@@ -106,12 +118,12 @@ export function buildLastmodMap(root = process.cwd()) {
 }
 
 /**
- * Pages with no content date of their own that still change every morning,
- * because a new issue reflows them.
+ * Pages with no content date of their own that still change whenever a new
+ * issue, brief or column is published, because it reflows them. /daily is not
+ * one: it is a closed archive and carries its own date (see above).
  */
 const ROLLING = (pathname) =>
   pathname === '/' ||
-  pathname === '/daily' ||
   pathname === '/known-issue' ||
   pathname.startsWith('/topics/');
 
