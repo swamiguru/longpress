@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
   title="About the desk and who writes it"
-  description="Long Press is a daily tech brief by Swami, ex-Condé Nast product lead: five stories each morning, a column on what stays broken, and Fine Print explainers."
+  description="Long Press is a tech publication by Swami, ex-Condé Nast product lead: Our Call every week, a column on what stays broken, and Fine Print explainers."
   wide
 >
   <div class="pg pg--about">
@@ -14,7 +14,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <span class="eyebrow">Masthead</span>
     <h1>About Long Press</h1>
     <p class="standfirst">
-      Long Press publishes three things. <strong>The Daily Five</strong> brings you five tech stories every morning, each one told the same way: the problem, what changed, the catch, and what it means for you. <strong>Known Issue</strong> is the column, and it goes after the things that have been broken for a while that nobody is fixing. <strong>Fine Print</strong> explains the rules, prices and service changes in India that most people skip, read from the source document and kept up to date.
+      Long Press publishes three things. <strong>Our Call</strong> is one issue a week: what happened in tech, and what to do about it. Every story ends in a call: buy, wait, skip or do it. <strong>Known Issue</strong> is the column, and it goes after the things that have been broken for a while that nobody is fixing. <strong>Fine Print</strong> explains the rules, prices and service changes in India that most people skip, read from the source document and kept up to date.
     </p>
   </div>
 
@@ -22,7 +22,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="about-profile" id="who-writes-it">
     <div class="about-profile__avatar" aria-hidden="true">
       <img src="/images/about/swami-headshot.jpg" alt="" width="72" height="72" loading="eager" />
-      <span class="about-profile__status" title="Desk active &middot; Writing daily"></span>
+      <span class="about-profile__status" title="Desk active &middot; Writing weekly"></span>
     </div>
 
     <div class="about-profile__content">
@@ -54,28 +54,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
 
     <div class="about-pillars-grid">
-      <!-- Pillar 1: The Daily Five -->
+      <!-- Pillar 1: Our Call -->
       <div class="about-pillar-card about-pillar-card--daily" id="cadence">
         <span class="about-pillar-card__eyebrow">
           <svg class="about-pillar-card__eyebrow-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
-          The morning brief
+          The weekly issue
         </span>
-        <h3>The Daily Five</h3>
+        <h3>Our Call</h3>
         <p>
-          Five tech stories every morning, each one told the same way: the problem, what changed, the catch, and what it means for you. Five is a cap, not a target. More than five things happen most days and most of them do not matter, so the work is deciding what to leave out.
+          One issue a week: what happened in tech, and what to do about it. Every story ends in a call: buy, wait, skip or do it. Four stories, not five and not ten. A call stays open until we know, then we mark it held, changed or wrong.
         </p>
         <div class="about-pillar-card__philosophy">
-          <h4>Every story, told the same way</h4>
-          <p style="font-size: 13.5px; color: var(--ink-soft); margin-bottom: 8px;">Every item in the brief answers the same four questions:</p>
+          <h4>Every story, in three beats</h4>
+          <p style="font-size: 13.5px; color: var(--ink-soft); margin-bottom: 8px;">Every story in an issue runs the same way:</p>
           <ul style="margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink-soft);">
-            <li><strong>The problem:</strong> What was annoying, expensive or broken before this.</li>
-            <li><strong>What changed:</strong> What actually shipped, with the dates, prices and numbers, minus the adjectives.</li>
-            <li><strong>The catch:</strong> The subscription, the region it is not available in, the line in the footnote. There is nearly always one.</li>
-            <li><strong>What it means for you:</strong> Whether to act on it, wait, or ignore it.</li>
+            <li><strong>What they said:</strong> The claim on the day, with the dates, prices and numbers, minus the adjectives.</li>
+            <li><strong>What the week showed:</strong> What came out since: the catch, the fine print, the first reviews.</li>
+            <li><strong>The call:</strong> Buy, wait, skip or do it, and what would change it.</li>
           </ul>
         </div>
-        <a href="/daily" class="dispatch-card__link" style="margin-top: auto; padding-top: 12px;">
-          Read the archive &rarr;
+        <a href="/weekly" class="dispatch-card__link" style="margin-top: auto; padding-top: 12px;">
+          Read Our Call &rarr;
         </a>
       </div>
 
@@ -90,13 +89,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           In software, a known issue is the bug everyone has agreed to live with. This column is about the other kind: the things in your phone and apps that have been wrong long enough to count as a decision, not an oversight. Not launch reviews. The brief handles those.
         </p>
         <div class="about-pillar-card__philosophy">
-          <h4>How it differs from the brief</h4>
+          <h4>How it differs from Our Call</h4>
           <p style="font-size: 13.5px; color: var(--ink-soft); margin-bottom: 8px;">No embargo access to protect, so nothing to soften:</p>
           <ul style="margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink-soft);">
-            <li><strong>Not today&rsquo;s news.</strong> The brief is set off by something that happened this morning. A column is set off by something that has been true for months.</li>
+            <li><strong>Not today&rsquo;s news.</strong> Our Call is set off by something that happened this week. A column is set off by something that has been true for months.</li>
             <li><strong>Plain about the money.</strong> Who benefits from the thing staying broken is usually the answer, and usually the part nobody prints.</li>
             <li><strong>The operator&rsquo;s read.</strong> 11+ years leading product inside large publishers, which is mostly an education in why obvious fixes do not ship.</li>
-            <li><strong>A verdict.</strong> Buy it, skip it, or wait. Not &ldquo;it depends&rdquo;.</li>
+            <li><strong>A bottom line.</strong> Buy it, skip it, or wait. Not &ldquo;it depends&rdquo;.</li>
           </ul>
         </div>
         <a href="/known-issue" class="dispatch-card__link" style="margin-top: auto; padding-top: 12px;">
@@ -166,7 +165,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="column-manifesto__card">
         <span class="column-manifesto__num">RSS 2.0</span>
         <h3>RSS</h3>
-        <p>Every brief and every column, the moment it publishes. Summaries rather than full text, so you still come to the page.</p>
+        <p>Every issue and every column, the moment it publishes. Summaries rather than full text, so you still come to the page.</p>
         <a href="/rss.xml" class="dispatch-card__link" style="margin-top: 8px;">Subscribe to RSS &rarr;</a>
       </div>
 

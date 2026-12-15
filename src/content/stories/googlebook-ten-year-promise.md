@@ -59,7 +59,7 @@ Google's own Chromebook page also warns that existing features can stop working 
 
 Then there is India. It is not on the launch list, and [Business Standard](https://www.business-standard.com/technology/tech-news/googlebook-android-laptops-gemini-hp-dell-asus-acer-lenovo-launch-126092200274_1.html) says Google has not confirmed a date or a price. The Cashify estimate of about ₹65,000 is a guess, not a Google figure.
 
-## The call
+## Bottom line
 
 Google is unlikely to drop the Googlebook the way it dropped Stadia or the Pixelbook, so that is not the reason to hold off. The reason is that the ten years cannot be checked yet.
 

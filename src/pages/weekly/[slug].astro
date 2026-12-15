@@ -1,0 +1,233 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageCrumb from '../../components/PageCrumb.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import PreferredSource from '../../components/PreferredSource.astro';
+import WhatsAppCta from '../../components/WhatsAppCta.astro';
+import { WEEKLY, CALLS, CALL_STATUS, CALLS_PATH, AHEAD_FIRM, IGNORE_STATUS, weeklyDate } from '../../lib/weekly';
+import '../../styles/chrome-d7.css';
+import '../../styles/pillar-d7.css';
+import '../../styles/weekly-d14.css';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('weekly', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.issue - a.data.issue);
+  return all.map((entry, i) => ({
+    params: { slug: entry.data.slug },
+    props: { entry, newer: all[i - 1], older: all[i + 1] },
+  }));
+}
+
+const { entry, newer, older } = Astro.props;
+const d = entry.data;
+const issueNo = String(d.issue).padStart(2, '0');
+const words = [
+  d.standfirst,
+  ...d.items.flatMap((i) => [i.heading, i.callNote, i.context ?? '', i.said, ...i.showed, i.action, i.changeCall]),
+  ...d.ignore.map((x) => `${x.what} ${x.text}`),
+  ...d.note,
+].join(' ').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(3, Math.round(words / 220));
+const nIndia = d.items.filter((i) => i.region === 'india').length;
+const hasAhead = d.ahead.length > 0;
+---
+<BaseLayout
+  title={d.title}
+  seoTitle={d.seoTitle}
+  description={d.description}
+  schema="NewsArticle"
+  published={d.published}
+  updated={d.published}
+  image={`/images/weekly/${d.slug}.png`}
+  imageAlt={`${WEEKLY.name}, issue ${issueNo}: ${d.title}`}
+  wide
+>
+  <div class="wk">
+    <PageCrumb label={WEEKLY.name} href={WEEKLY.path} />
+
+    <header class="ph ph--story wk-head">
+      <div class="ph__tags">
+        <span class="ph__tag">{WEEKLY.name} &middot; Issue {issueNo}</span>
+        <span class="wk-weeklabel">{d.weekLabel}</span>
+      </div>
+      <h1 class="ph__title">{d.title}</h1>
+      <p class="ph__stand">{d.standfirst}</p>
+      <div class="byline">
+        <span class="byline__mark"><img src="/images/about/swami-headshot.jpg" alt="" width="38" height="38" loading="lazy" decoding="async" /></span>
+        <span class="byline__who">
+          <strong class="byline__name">{d.author}</strong>
+          <span class="byline__date">Published <time datetime={d.published.toISOString()}>{weeklyDate.format(d.published)}</time></span>
+        </span>
+        <span class="byline__read">{minutes} min read</span>
+      </div>
+      <div class="wk-share">
+        <ShareButtons title={d.title} description={d.description} url={`${WEEKLY.path}/${d.slug}`} compact>
+          <PreferredSource />
+        </ShareButtons>
+      </div>
+    </header>
+
+    <nav class="wk-glance" aria-label="This issue at a glance">
+      <h2 class="wk-label">This issue at a glance</h2>
+      <ol>
+        {d.items.map((it, i) => (
+          <li>
+            <a href={`#story-${i + 1}`}>
+              <span class={`wk-pill wk-pill--${it.call}`}>{CALLS[it.call].label}</span>
+              <span class="wk-glance__t">{it.heading}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="wk-glance__meta">{d.items.length} stories, {nIndia} India-led. <a href={CALLS_PATH}>Every call we've made</a>. Last checked <time datetime={d.lastChecked.toISOString()}>{weeklyDate.format(d.lastChecked)}</time>.</p>
+    </nav>
+
+    <article class="wk-article">
+      {d.items.map((it, i) => (
+        <section class:list={['wk-item', { 'wk-item--lead': i === 0, 'wk-item--short': i > 0 }]} id={`story-${i + 1}`} aria-labelledby={`story-${i + 1}-h`}>
+          <div class="wk-item__top">
+            <span class="wk-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="wk-region">{it.region === 'india' ? 'India' : 'Global'}</span>
+            {i === 0 && <span class="wk-region wk-region--lead">Lead story</span>}
+          </div>
+          <h2 class="wk-item__h" id={`story-${i + 1}-h`}>{it.heading}</h2>
+
+          <div class="wk-call" role="note" aria-label="The call">
+            <span class={`wk-pill wk-pill--${it.call}`}>{CALLS[it.call].label}</span>
+            <p>{it.callNote}</p>
+          </div>
+
+          <figure class="wk-figure">
+            <span class="wk-figure__big">{it.figure.big}</span>
+            <figcaption class="wk-figure__label">{it.figure.label}</figcaption>
+          </figure>
+
+          {it.image && (
+            <figure class="wk-art">
+              <img
+                src={it.image}
+                srcset={`${it.image.replace(/\.webp$/, '-640w.webp')} 640w, ${it.image} 1024w`}
+                sizes="(max-width: 700px) 100vw, 480px"
+                width="1024" height="1024" alt={it.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
+              />
+              <figcaption>Illustration: Long Press</figcaption>
+            </figure>
+          )}
+
+          {it.context && i === 0 && <p class="wk-context">{it.context}</p>}
+
+          <div class="wk-beat"><h3 class="wk-label"><span class="wk-beat__n">1</span> What they said</h3><p>{it.said}</p></div>
+          <div class="wk-beat">
+            <h3 class="wk-label"><span class="wk-beat__n">2</span> What the week showed</h3>
+            <ul class="wk-catches">{it.showed.map((c) => <li>{c}</li>)}</ul>
+          </div>
+
+          {it.numbers && (
+            <div class="wk-table">
+              <h3 class="wk-label">{it.numbers.title}</h3>
+              <table>
+                <thead><tr><th scope="col">{it.numbers.colLabel}</th><th scope="col">{it.numbers.colValue}</th></tr></thead>
+                <tbody>
+                  {it.numbers.rows.map((r) => (
+                    <tr class={r.highlight ? 'is-hl' : undefined}><th scope="row">{r.label}</th><td>{r.value}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+              {it.numbers.note && <p class="wk-note">{it.numbers.note}</p>}
+            </div>
+          )}
+
+          {it.timeline && (
+            <div class="wk-table">
+              <h3 class="wk-label">{it.timeline.title}</h3>
+              <table>
+                <thead><tr><th scope="col">Date</th><th scope="col">What happened</th></tr></thead>
+                <tbody>
+                  {it.timeline.rows.map((r) => (<tr><th scope="row">{r.date}</th><td>{r.text}</td></tr>))}
+                </tbody>
+              </table>
+              {it.timeline.note && <p class="wk-note">{it.timeline.note}</p>}
+            </div>
+          )}
+
+          <div class="wk-beat wk-beat--call">
+            <h3 class="wk-label"><span class="wk-beat__n">3</span> The call</h3>
+            <p><b class={`wk-callword wk-callword--${it.call}`}>{CALLS[it.call].word}</b> {it.action}</p>
+          </div>
+          <div class="wk-block wk-block--change"><h3 class="wk-label">What would change this call</h3><p>{it.changeCall}</p></div>
+          {it.status !== 'open' && (
+            <p class={`wk-status wk-status--${it.status}`}><b>{CALL_STATUS[it.status]}.</b> {it.statusNote}</p>
+          )}
+
+          <p class="wk-src">
+            <span class="wk-label">Sources</span>
+            {it.sources.map((s) => (<a href={s.url} rel="noopener" target="_blank">{s.label}</a>))}
+          </p>
+        </section>
+      ))}
+
+      {d.ignore.length > 0 && (
+        <section class="wk-sec" id="ignore" aria-labelledby="ignore-h">
+          <h2 id="ignore-h" class="wk-sec__h">You can ignore</h2>
+          <p class="wk-sec__sub">Loud this week, no action for most readers. Each one says when it does apply.</p>
+          <ul class="wk-ign">
+            {d.ignore.map((x) => (
+              <li>
+                <b>{x.what}</b>
+                <span><em class={`wk-st wk-st--${x.status}`}>{IGNORE_STATUS[x.status]}</em>{x.text}</span>
+              </li>
+            ))}
+          </ul>
+          {d.ignoreSources.length > 0 && (
+            <p class="wk-src"><span class="wk-label">Source</span>{d.ignoreSources.map((s) => (<a href={s.url} rel="noopener" target="_blank">{s.label}</a>))}</p>
+          )}
+        </section>
+      )}
+
+      {hasAhead && (
+        <section class="wk-sec" id="ahead" aria-labelledby="ahead-h">
+          <h2 id="ahead-h" class="wk-sec__h">Next four weeks</h2>
+          <p class="wk-sec__sub">Dates that could change a call. The tag says how firm each one is.</p>
+          <ol class="wk-ahead">
+            {d.ahead.map((a) => (
+              <li class={a.firm === 'official' ? 'is-official' : undefined}>
+                <span class="wk-ahead__d">{a.date}</span>
+                <span class="wk-ahead__w"><b>{a.what}</b>{a.detail && <small>{a.detail}</small>}</span>
+                <span class={`wk-st wk-st--${a.firm}`}>{AHEAD_FIRM[a.firm]}</span>
+              </li>
+            ))}
+          </ol>
+          {d.aheadSources.length > 0 && (
+            <p class="wk-src"><span class="wk-label">Sources</span>{d.aheadSources.map((s) => (<a href={s.url} rel="noopener" target="_blank">{s.label}</a>))}</p>
+          )}
+        </section>
+      )}
+
+      {d.lastWeek.length > 0 && (
+        <section class="wk-sec" id="last-week" aria-labelledby="last-week-h">
+          <h2 id="last-week-h" class="wk-sec__h">Last week we said</h2>
+          <ul class="wk-ign">
+            {d.lastWeek.map((x) => (
+              <li><b>{x.said}</b><span><em class="wk-st">{x.held === 'held' ? 'Held' : x.held === 'changed' ? 'Changed' : 'Open'}</em>{x.text}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {d.note.length > 0 && (
+        <section class="wk-sec wk-signed" id="note" aria-labelledby="note-h">
+          <h2 id="note-h" class="wk-sec__h">A note from Swami</h2>
+          {d.note.map((p) => <p>{p}</p>)}
+        </section>
+      )}
+    </article>
+
+    <WhatsAppCta variant="card" location="weekly_end" heading="Get the next issue on WhatsApp" text="One message a week, on the Long Press channel, when the new issue is up." />
+
+    <nav class="wk-pager" aria-label="More issues">
+      {older ? <a href={`${WEEKLY.path}/${older.data.slug}`}>&larr; Issue {String(older.data.issue).padStart(2, '0')}: {older.data.title}</a> : <span></span>}
+      {newer ? <a href={`${WEEKLY.path}/${newer.data.slug}`}>Issue {String(newer.data.issue).padStart(2, '0')}: {newer.data.title} &rarr;</a> : <a href={WEEKLY.path}>All issues &rarr;</a>}
+    </nav>
+  </div>
+</BaseLayout>

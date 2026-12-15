@@ -40,7 +40,7 @@ const entries = [
 const sorted = entries.sort((a, b) => b.published.valueOf() - a.published.valueOf());
 const long = new Intl.DateTimeFormat('en-IN', { dateStyle: 'long' });
 ---
-<BaseLayout title={`${topic} stories`} description={`Every Long Press story tagged ${topic}: Daily Five briefs, Known Issue columns and Fine Print explainers.`} noindex={!isIndexableTopic(topic!)}>
+<BaseLayout title={`${topic} stories`} description={`Every Long Press story tagged ${topic}: Our Call issues, Daily Five briefs, Known Issue columns and Fine Print explainers.`} noindex={!isIndexableTopic(topic!)}>
   <div class="page-head">
     <span class="eyebrow">Topic</span>
     <h1>{topic}</h1>

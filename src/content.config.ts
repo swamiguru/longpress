@@ -183,9 +183,9 @@ const stories = defineCollection({
     whoBenefits: z.string().optional(),
     /** "The operator's read." The inside-the-job take a reporter without that background couldn't write. */
     operatorsRead: z.string().optional(),
-    /** "A verdict." Buy, skip, or wait - never "it depends". */
+    /** "A bottom line." Buy, skip, or wait - never "it depends". */
     verdict: z.enum(['buy', 'skip', 'wait']).optional(),
-    /** One or two sentences backing the verdict call. */
+    /** One or two sentences backing the bottom line. */
     verdictNote: z.string().optional(),
 
     /** Where the claims come from: primary pages first. Absolute http(s) URLs only. */
@@ -315,4 +315,77 @@ const finePrint = defineCollection({
   }),
 });
 
-export const collections = { daily, stories, finePrint };
+
+/**
+ * The weekly issue: one page a week, written on Friday with the week behind it.
+ * Hand-authored like Fine Print: everything is frontmatter, no body. Every item
+ * carries a call (buy, wait, skip or do) and the same four labelled blocks as
+ * the old daily brief: The problem / What changed / The catch / What it means
+ * for you. The call is never "it depends".
+ */
+const weeklyRows = z.array(z.object({ label: z.string(), value: z.string(), highlight: z.boolean().default(false) })).min(1);
+const weeklyItem = z.object({
+  region: z.enum(['india', 'global']),
+  /** buy, wait, skip are purchases. do is for an action that costs nothing. */
+  call: z.enum(['buy', 'wait', 'skip', 'do']),
+  heading: z.string().min(10),
+  /** One number that carries the story, set large beside the call. It must appear in the piece. */
+  figure: z.object({ big: z.string(), label: z.string() }),
+  /** Story picture: public path of the 1024 webp (a -640w sibling is expected), made by scripts/og/weekly-art.py. Alt text is required with it. */
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
+  /** The call in a sentence or two, shown in the strip at the top of the story. */
+  callNote: z.string(),
+  /** Why this matters, in a sentence or two. Shown on the lead story only. */
+  context: z.string().optional(),
+  /** Beat one, "What they said": the claim on the day. */
+  said: z.string(),
+  /** Beat two, "What the week showed": what came out since. Each entry is one bullet. */
+  showed: z.array(z.string()).min(1),
+  /** Beat three, "The call": what to do. */
+  action: z.string(),
+  /** What would move the call to a different one. */
+  changeCall: z.string(),
+  /** Marked once we know. Update this on the issue that made the call, then bump callsUpdated. */
+  status: z.enum(['open', 'held', 'changed', 'wrong']).default('open'),
+  /** Required once status is not open: what happened, in a sentence. */
+  statusNote: z.string().optional(),
+  /** A table that carries the numbers. Heading and column labels are per item. */
+  numbers: z.object({ title: z.string(), note: z.string().optional(), colLabel: z.string().default('Item'), colValue: z.string().default('Rupees'), rows: weeklyRows }).optional(),
+  /** A dated list. Optional. */
+  timeline: z.object({ title: z.string(), note: z.string().optional(), rows: z.array(z.object({ date: z.string(), text: z.string() })).min(1) }).optional(),
+  sources: z.array(z.object({ label: z.string(), url: z.string().url() })).min(1).max(6),
+}).refine((it) => !it.image || (it.imageAlt && it.imageAlt.length >= 20), { message: 'imageAlt (20+ characters) is required when image is set', path: ['imageAlt'] }).refine((it) => it.status === 'open' || !!it.statusNote, { message: 'statusNote is required once a call is marked held, changed or wrong', path: ['statusNote'] });
+const weekly = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/weekly' }),
+  schema: z.object({
+    /** Explicit and permanent: the URL is /weekly/<slug>. Two to five keywords from the stories, lowercase and hyphenated, no issue number, no verbs from the calls. 'calls' is the record page. */
+    slug: z.string().min(5).max(60).regex(/^[a-z0-9]+(-[a-z0-9]+){1,7}$/).refine((v) => v !== 'calls', { message: "'calls' is reserved for /weekly/calls" }),
+    issue: z.number().int().min(1),
+    title: z.string(),
+    seoTitle: z.string().min(10).max(60).optional(),
+    description: z.string().max(160),
+    author: z.string().default('Swami Guru'),
+    published: z.coerce.date(),
+    /** The week the issue covers, as printed: "7 to 13 December". */
+    weekLabel: z.string(),
+    standfirst: z.string(),
+    items: z.array(weeklyItem).min(1).max(5),
+    /** Loud this week, no action for most readers. */
+    ignore: z.array(z.object({ what: z.string(), status: z.enum(['ignore', 'check', 'do']), text: z.string() })).default([]),
+    ignoreSources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    /** Dates that could change a call. firm says how solid each one is. */
+    ahead: z.array(z.object({ date: z.string(), what: z.string(), detail: z.string().optional(), firm: z.enum(['official', 'reported', 'tipped']) })).default([]),
+    aheadSources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    /** What we said last time, and whether it held. Empty on issue 01. */
+    lastWeek: z.array(z.object({ said: z.string(), held: z.enum(['held', 'changed', 'open']), text: z.string() })).default([]),
+    /** The signed note. Short paragraphs. */
+    note: z.array(z.string()).default([]),
+    /** Moves only when a call's status really changes. Drives /weekly/calls in the sitemap. Not for re-checks. */
+    callsUpdated: z.coerce.date().optional(),
+    lastChecked: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { daily, stories, finePrint, weekly };

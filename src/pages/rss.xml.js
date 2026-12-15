@@ -5,8 +5,15 @@ export async function GET(context) {
   const briefs = await getCollection('daily', ({ data }) => !data.draft);
   const stories = await getCollection('stories', ({ data }) => !data.draft);
   const finePrint = await getCollection('finePrint', ({ data }) => !data.draft);
+  const weekly = await getCollection('weekly', ({ data }) => !data.draft);
 
   const items = [
+    ...weekly.map((w) => ({
+      title: `Our Call, issue ${String(w.data.issue).padStart(2, '0')}: ${w.data.title}`,
+      description: w.data.description,
+      pubDate: w.data.published,
+      link: `/weekly/${w.data.slug}`,
+    })),
     ...briefs.map((b) => ({
       title: b.data.title,
       description: b.data.description,
@@ -29,7 +36,7 @@ export async function GET(context) {
 
   return rss({
     title: 'Long Press',
-    description: 'The tech stories that mattered, with an honest take.',
+    description: 'Our Call, one tech issue a week with a call on every story, plus Known Issue and Fine Print.',
     site: context.site,
     items,
   });

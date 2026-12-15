@@ -188,7 +188,7 @@ const jsonLd = {
 // The masthead's daily label. It names no clock time on purpose: the generator
 // commits anywhere between 09:29 and 10:40 IST, so a time would be a promise
 // the pipeline cannot keep.
-const EDITION = 'DAILY EDITION';
+const EDITION = 'WEEKLY EDITION';
 const year = new Date().getFullYear();
 const todayHeaderDate = new Intl.DateTimeFormat('en-IN', {
   weekday: 'long',
@@ -198,7 +198,9 @@ const todayHeaderDate = new Intl.DateTimeFormat('en-IN', {
 }).format(new Date());
 
 const currentPath = cleanPath(Astro.url.pathname);
-const isDailyActive = section === 'daily' || currentPath === '/daily' || currentPath.startsWith('/daily/');
+// The first pillar is now Our Call (/weekly). The variable keeps its old name because the
+// header, drawer and tab bar styles key off it; the closed Daily Five archive highlights nothing.
+const isDailyActive = section === 'daily' || currentPath === '/weekly' || currentPath.startsWith('/weekly/');
 const isKnownIssueActive = section === 'ki' || currentPath === '/known-issue' || currentPath.startsWith('/known-issue/');
 const isAboutActive = currentPath === '/about' || currentPath.startsWith('/about/');
 const isFinePrintActive = section === 'fp' || currentPath === '/fine-print' || currentPath.startsWith('/fine-print/');
@@ -352,12 +354,12 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
           <div class="masthead__actions">
             <nav class="nav" aria-label="Main Sections" id="main-navigation">
               <a
-                href="/daily"
+                href="/weekly"
                 class:list={['nav__link', { 'is-active': isDailyActive }]}
                 aria-current={isDailyActive ? 'page' : undefined}
                 id="nav-daily"
               >
-                The Daily Five
+                Our Call
               </a>
               <a
                 href="/known-issue"
@@ -431,8 +433,9 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
           <nav class="footer__col" aria-labelledby="footer-h-coverage">
             <h3 class="footer__col-title" id="footer-h-coverage">Coverage</h3>
             <ul class="footer__nav-list">
-              <li><a href="/" class="footer__link">Today's Brief</a></li>
-              <li><a href="/daily" class="footer__link">Daily Archive</a></li>
+              <li><a href="/weekly" class="footer__link">Our Call, every week</a></li>
+              <li><a href="/weekly/calls" class="footer__link">Every call, and whether it held</a></li>
+              <li><a href="/daily" class="footer__link">Daily Five Archive</a></li>
               <li><a href="/known-issue" class="footer__link">Known Issue Column</a></li>
               <li><a href="/fine-print" class="footer__link">Fine Print Explainers</a></li>
               <li><a href="/search" class="footer__link">Search Archives</a></li>

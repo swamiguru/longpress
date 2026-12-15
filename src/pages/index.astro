@@ -10,10 +10,13 @@ import { getResponsiveImage } from '../lib/images';
 import { getArticleReadingTime } from '../lib/readingTime';
 import { stripLinks } from '../lib/text/inline.mjs';
 import { fpPlain, FP_STATUS } from '../lib/text/finePrint';
+import { WEEKLY, CALLS, CALLS_PATH, weeklyDate } from '../lib/weekly';
 
 const briefs = (await getCollection('daily', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const today = briefs[0];
+const weeklyIssues = (await getCollection('weekly', ({ data }) => !data.draft)).sort((a, b) => b.data.issue - a.data.issue);
+const latest = weeklyIssues[0];
 const archive = briefs.slice(1, 5);
 
 const allStories = (await getCollection('stories', ({ data }) => !data.draft))
@@ -130,104 +133,52 @@ import '../styles/df-d8.css';
 import '../styles/fade-d11.css';
 import '../styles/home-b.css';
 import '../styles/home-shelf.css';
+import '../styles/weekly-d14.css';
 ---
 <BaseLayout
-  title="Long Press: five tech stories every morning"
-  description="Five tech stories every morning in The Daily Five, Known Issue on what stays broken, and Fine Print explainers on India's rules and prices."
+  title="Long Press: a tech call every week"
+  description="Our Call is one tech issue a week, with a buy, wait, skip or do-it call on every story. Plus Known Issue on what stays broken and Fine Print on India's rules."
   bare
   wide
 >
 <link slot="head" rel="preload" href="/fonts/fraunces-latin-full-normal.e75e106b.woff2" as="font" type="font/woff2" crossorigin />
 <div class="hp">
-  <h1 class="hp-h1">Long Press: five tech stories every morning</h1>
+  <h1 class="hp-h1">Long Press: a tech call every week</h1>
   <!-- Mobile only: the nav is behind the hamburger, so keep both doors in reach -->
   <nav class="hp-doors-m" aria-label="Sections">
-    <a class="hp-door-m hp-door-m--daily" href={today ? path(today) : '/daily'} id="cta-read-today">The Daily Five &rarr;</a>
+    <a class="hp-door-m hp-door-m--daily" href={latest ? `${WEEKLY.path}/${latest.data.slug}` : WEEKLY.path} id="cta-read-weekly">{WEEKLY.name} &rarr;</a>
     <a class="hp-door-m hp-door-m--ki" href="/known-issue" id="cta-known-issue-door">Known Issue &rarr;</a>
     <a class="hp-door-m hp-door-m--fp" href="/fine-print" id="cta-fine-print-door">Fine Print &rarr;</a>
   </nav>
 
-  <!-- 1. Today's Five -->
-  {today && (
-    <section class="dx" aria-labelledby="todays-five-heading" id="section-todays-five">
+  <!-- 1. Our Call, latest issue -->
+  {latest && (
+    <section class="dx" aria-labelledby="our-call-heading" id="section-our-call">
       <div class="dx2-grid">
-      <div class="dx__in">
-        <header class="dx__intro">
-          <div class="dx__head">
-            <h2 id="todays-five-heading">Today&rsquo;s Five</h2>
-            <time class="dx__date" datetime={today.data.date.toISOString().slice(0, 10)}>{wdFmt.format(today.data.date)} {dayFmt.format(today.data.date)} {monFmt.format(today.data.date)}</time>
-          </div>
-          <span class="dx__bar" aria-hidden="true"></span>
-          <a href={path(today)} class="dx__go" id="link-read-full-issue">Read the full issue &rarr;</a>
+      <div class="dx__in wkh">
+        <header class="wkh__intro">
+          <p class="wkh__kick">{WEEKLY.name} &middot; Issue {String(latest.data.issue).padStart(2, '0')} &middot; <time datetime={latest.data.published.toISOString()}>{weeklyDate.format(latest.data.published)}</time></p>
+          <h2 id="our-call-heading" class="wkh__title"><a href={`${WEEKLY.path}/${latest.data.slug}`}>{latest.data.title}</a></h2>
+          <p class="wkh__stand">{latest.data.standfirst}</p>
         </header>
-
-        {tiles[0] && (
-          <a class="dx__lead" href={`${path(today)}#story-${tiles[0].item.slot}`} id="daily-lead">
-            <span class="dx__lead-fig">
-              <img
-                src={tiles[0].img.src}
-                srcset={tiles[0].img.srcset}
-                sizes="(max-width: 719px) 84px, 760px"
-                width={tiles[0].img.width}
-                height={tiles[0].img.height}
-                alt=""
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-              <span class="dx__lead-eyebrow">
-                <span class="dx__lead-num" aria-hidden="true">01</span>
-                <span class:list={['dx__tag', { 'dx__tag--op': OPINION_TAG.includes(tiles[0].item.kind) }]}>{label(tiles[0].item.kind)}</span>
-              </span>
-              <h3 class="dx__lead-title">{tiles[0].item.heading}</h3>
-            </span>
-            {tiles[0].item.forYou ? (
-              <span class="dx__fy dx__fy--lead">
-                <span class="dx__fy-t">{plain(tiles[0].item.forYou)}</span>
-              </span>
-            ) : (
-              <span class="dx__lead-tx">
-                <p class="dx__lead-take">{excerpt(tiles[0].item.teaser || tiles[0].item.body, 240)}</p>
-              </span>
-            )}
-          </a>
-        )}
-        <ol class="dx__list" id="daily-list">
-          {tiles.map(({ item, img }, i) => (
-            <>
-            <li class:list={['dx__row', { 'dx__row--lead': i === 0 }]} id={`daily-list-slot-${item.slot}`}>
-              <a class="dx__a" href={`${path(today)}#story-${item.slot}`}>
-                <span class="dx__num" aria-hidden="true">{String(item.slot).padStart(2, '0')}</span>
-                <span class="dx__tx">
-                  <span class:list={['dx__tag', { 'dx__tag--op': OPINION_TAG.includes(item.kind) }]}>{label(item.kind)}</span>
-                  <h3 class="dx__title">{item.heading}</h3>
-                  <p class="dx__take">{excerpt(item.teaser || item.forYou || item.body, 200)}</p>
-                </span>
-                <span class="dx__fig">
-                  <img
-                    src={img.src}
-                    srcset={img.srcset}
-                    sizes="(max-width: 719px) 84px, 150px"
-                    width={img.width}
-                    height={img.height}
-                    alt=""
-                    loading={i === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                  />
+        <ol class="wkh__list">
+          {latest.data.items.map((it, i) => (
+            <li class:list={['wkh__row', { 'wkh__row--lead': i === 0 }]}>
+              <a href={`${WEEKLY.path}/${latest.data.slug}#story-${i + 1}`}>
+                <span class="wkh__fig"><b>{it.figure.big}</b><small>{it.figure.label}</small></span>
+                <span class="wkh__tx">
+                  <span class="wkh__meta"><span class={`wk-pill wk-pill--${it.call}`}>{CALLS[it.call].label}</span><span>{it.region === 'india' ? 'India' : 'Global'}</span></span>
+                  <h3 class="wkh__h">{it.heading}</h3>
+                  <p class="wkh__call">{it.callNote}</p>
                 </span>
               </a>
             </li>
-            {i === 1 && (
-              <li class="dx__shelf" role="presentation">
-                <DispatchShelf knownIssuePicks={knownIssuePicks} finePrintPicks={finePrintPicks} />
-              </li>
-            )}
-            </>
           ))}
         </ol>
-        </div>
+        <p class="wkh__more"><a href={`${WEEKLY.path}/${latest.data.slug}`} id="link-read-full-issue">Read the full issue &rarr;</a> <a href={CALLS_PATH}>Every call, and whether it held</a></p>
+      </div>
         <aside class="dx2-rail" aria-label="Known Issue and Fine Print previews">
-          <div class="dx2-wa-strip">{today && <WhatsAppCta variant="strip" location="home_after_five" />}</div>
+          <div class="dx2-wa-strip">{latest && <WhatsAppCta variant="strip" location="home_after_five" />}</div>
 
           {(featured || earlierRail) && (
             <div class="dx2-rsec">
@@ -493,7 +444,7 @@ import '../styles/home-shelf.css';
   <!-- Slim Daily Five archive -->
   <a class="hp-arch-slim" href="/daily" id="link-all-daily-archive">
     <span class="hp-arch-slim__k">Archive</span>
-    <span class="hp-arch-slim__t">The Daily Five, every morning since 12 July</span>
+    <span class="hp-arch-slim__t">The Daily Five, 12 July to 15 December 2026. Closed, still readable.</span>
     <span class="hp-arch-slim__go">All {briefs.length} issues &rarr;</span>
   </a>
 </div>

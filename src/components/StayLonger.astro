@@ -1,7 +1,7 @@
 ---
 // StayLonger.astro: "Stay a beat longer", after the Daily Five on every brief.
 // Picks the two newest Known Issue and Fine Print pieces at build time.
-// Known Issue lead: press and hold for the verdict. Fine Print lead: "Does this
+// Known Issue lead: press and hold for the bottom line. Fine Print lead: "Does this
 // apply to you?". Styles: stay-longer.css.
 import { getCollection } from 'astro:content';
 import { getResponsiveImage } from '../lib/images';
@@ -64,7 +64,7 @@ const fpImg = leadFp && thumb(leadFp.data.heroImage, '16/9');
           {leadKi.data.verdict && leadKi.data.verdictNote && (
             <div aria-live="polite">
               <div class="sl__call" data-sl-call tabindex="-1">
-                <span class="sl__tag">The call</span>
+                <span class="sl__tag">Bottom line</span>
                 <strong>{leadKi.data.verdict}</strong>
                 <p>{leadKi.data.verdictNote}</p>
                 <a class="sl__more" href={`/${leadKi.data.slug}`}>Read why &rarr;</a>

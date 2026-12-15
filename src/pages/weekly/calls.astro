@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageCrumb from '../../components/PageCrumb.astro';
+import { WEEKLY, CALLS, CALL_STATUS, weeklyDate } from '../../lib/weekly';
+import '../../styles/chrome-d7.css';
+import '../../styles/pillar-d7.css';
+import '../../styles/weekly-d14.css';
+
+const issues = (await getCollection('weekly', ({ data }) => !data.draft)).sort((a, b) => b.data.issue - a.data.issue);
+const rows = issues.flatMap((e) => e.data.items.map((it, i) => ({ it, i, issue: e.data })));
+const count = (s: string) => rows.filter((r) => r.it.status === s).length;
+const marked = rows.length - count('open');
+---
+<BaseLayout
+  title={`${WEEKLY.name}: every call, and whether it held`}
+  seoTitle="Our Call: every call and whether it held"
+  description="Every buy, wait, skip and do-it call from Our Call, with the issue it came from and whether it held. Marked open until we know."
+  image="/images/weekly/default.png"
+  imageAlt={`${WEEKLY.name}: buy, wait, skip or do it`}
+  wide
+>
+  <div class="wk">
+    <PageCrumb label={WEEKLY.name} href={WEEKLY.path} />
+    <header class="ph ph--landing">
+      <span class="ph__tag">The record</span>
+      <h1 class="ph__title">Every call, and whether it held</h1>
+      <p class="ph__stand">Each story in {WEEKLY.name} ends in a call. Here they all are. A call stays open until what it depends on happens, and we mark it held, changed or wrong when we know.</p>
+      <p class="ph__promise">{rows.length} calls <span aria-hidden="true">&middot;</span> {marked} marked <span aria-hidden="true">&middot;</span> {count('open')} open</p>
+    </header>
+
+    <ol class="wk-record">
+      {rows.map(({ it, i, issue }) => (
+        <li class="wk-rec">
+          <a href={`${WEEKLY.path}/${issue.slug}#story-${i + 1}`}>
+            <span class="wk-rec__meta">Issue {String(issue.issue).padStart(2, '0')} &middot; <time datetime={issue.published.toISOString()}>{weeklyDate.format(issue.published)}</time></span>
+            <span class="wk-rec__row">
+              <span class={`wk-pill wk-pill--${it.call}`}>{CALLS[it.call].label}</span>
+              <span class="wk-rec__t">{it.heading}</span>
+            </span>
+            <span class="wk-rec__s"><em class={`wk-st wk-status-tag wk-status-tag--${it.status}`}>{CALL_STATUS[it.status]}</em>{it.statusNote ?? it.changeCall}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>
