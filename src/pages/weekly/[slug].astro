@@ -53,18 +53,17 @@ const hasAhead = d.ahead.length > 0;
       </div>
       <h1 class="ph__title">{d.title}</h1>
       <p class="ph__stand">{d.standfirst}</p>
-      <div class="byline">
-        <span class="byline__mark"><img src="/images/about/swami-headshot.jpg" alt="" width="38" height="38" loading="lazy" decoding="async" /></span>
-        <span class="byline__who">
-          <strong class="byline__name">{d.author}</strong>
-          <span class="byline__date">Published <time datetime={d.published.toISOString()}>{weeklyDate.format(d.published)}</time></span>
-        </span>
-        <span class="byline__read">{minutes} min read</span>
-      </div>
-      <div class="wk-share">
-        <ShareButtons title={d.title} description={d.description} url={`${WEEKLY.path}/${d.slug}`} compact>
-          <PreferredSource />
-        </ShareButtons>
+      <div class="wk-meta">
+        <div class="byline">
+          <span class="byline__mark"><img src="/images/about/swami-headshot.jpg" alt="" width="38" height="38" loading="lazy" decoding="async" /></span>
+          <span class="byline__who">
+            <strong class="byline__name">{d.author}</strong>
+            <span class="byline__date"><time datetime={d.published.toISOString()}>{weeklyDate.format(d.published)}</time> &middot; {minutes} min read</span>
+          </span>
+        </div>
+        <div class="wk-share">
+          <ShareButtons title={d.title} description={d.description} url={`${WEEKLY.path}/${d.slug}`} compact />
+        </div>
       </div>
     </header>
 
@@ -221,6 +220,7 @@ const hasAhead = d.ahead.length > 0;
           {d.note.map((p) => <p>{p}</p>)}
         </section>
       )}
+      <div class="wk-pref"><PreferredSource /></div>
     </article>
 
     <WhatsAppCta variant="card" location="weekly_end" heading="Get the next issue on WhatsApp" text="One message a week, on the Long Press channel, when the new issue is up." />

@@ -210,3 +210,29 @@ body .wk .wk-issue__thumbs { display: grid; grid-template-columns: repeat(4, min
 body .wk .wk-issue__thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; background: rgba(128,128,128,.15); }
 body .wk .wk-issue--lead .wk-issue__thumbs { max-width: 42rem; }
 @media (max-width: 640px) { body .wk .wk-issue__thumbs { max-width: none; gap: 6px; } }
+
+/* ---- issue top: compact, one rule per break ---- */
+body .wk .wk-head .ph__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 0 0 6px; }
+body .wk .wk-head .ph__title { margin-bottom: 8px; }
+body .wk .wk-head .ph__stand { margin-bottom: 12px; }
+body .wk .wk-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 14px; }
+body .wk .wk-meta .byline { display: flex; align-items: center; gap: 10px; width: auto; border: 0; padding: 0; margin: 0; }
+body .wk .wk-meta .byline__mark img { width: 34px; height: 34px; }
+body .wk .wk-meta .byline__who { display: flex; flex-direction: column; gap: 0; }
+body .wk .wk-meta .byline__date { margin: 0; }
+body .wk .wk-meta .wk-share { margin: 0; }
+body .wk .wk-meta .share-bar { border: 0; background: none; box-shadow: none; padding: 0; margin: 0; border-radius: 0; }
+body .wk .wk-meta .share-bar::before, body .wk .wk-meta .share-bar::after { display: none; }
+body .wk .wk-meta .share-bar__label { display: none; }
+body .wk .wk-pref { margin: 28px 0 0; }
+body .wk .wk-glance { border: 0; border-top: 1.5px solid var(--lp-line); border-radius: 0; background: transparent; padding: 6px 0 0; margin: 0; }
+body .wk .wk-glance .wk-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+body .wk .wk-glance a { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 0; }
+body .wk .wk-glance .wk-pill { width: 64px; justify-content: center; text-align: center; padding-left: 0; padding-right: 0; }
+body .wk .wk-glance__t { font-size: 1rem; line-height: 1.3; }
+body .wk .wk-glance__meta { margin: 6px 0 0; }
+body .wk .wk-article > .wk-item:first-child { margin-top: 16px; padding-top: 16px; }
+@media (max-width: 640px) {
+  body .wk .wk-glance a { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+}
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk .wk-head .ph__tag { letter-spacing: 0; padding: 3px 8px; }
