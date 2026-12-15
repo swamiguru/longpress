@@ -66,5 +66,9 @@
   "belated-revised-itr": {
     "hero": "a large hourglass with only a thin stream of sand left, beside a door standing half open, and a second smaller door further back also half open, the hourglass sand filled yellow",
     "body": "a pencil with its eraser end resting on a small balance scale, with a single coin on the other pan, the coin filled yellow"
+  },
+  "bank-debit-hold-mule-accounts": {
+    "hero": "a sturdy wooden drawer pulled half open with a heavy padlock hanging from its handle and a small hourglass standing on top of the drawer, the padlock filled yellow",
+    "body": "a large hourglass beside a small brass key lying on a wooden table, with only a thin stream of sand left in the top bulb, the key filled yellow"
   }
 }
