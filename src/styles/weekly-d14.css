@@ -11,6 +11,7 @@ body .wk .wk-label {
   font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; font-weight: 600;
   letter-spacing: .06em; text-transform: uppercase; color: var(--lp-muted); margin: 0 0 6px;
 }
+body .wk .ph__tag { background: var(--lp-lime); color: var(--lp-on-field); font-family: "IBM Plex Mono", ui-monospace, monospace; border-radius: 6px; padding: 3px 10px; }
 body .wk .wk-weeklabel { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; color: var(--lp-muted); }
 body .wk .wk-share { margin-top: 14px; }
 
