@@ -24,15 +24,15 @@ body .wk .wk-share { margin-top: 14px; }
 /* Verdict pill. Distinguished by fill and border, not by pillar colour: teal is
    Known Issue's and yellow is Fine Print's. Buy is solid ink (cream in dark), Do it is lime
    (the weekly's own colour), Wait is dashed, Skip is a plain outline. */
-body .wk .wk-pill {
+body :is(.wk, .wkh) .wk-pill {
   display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; font-weight: 600;
   text-transform: uppercase; letter-spacing: .05em; padding: 3px 10px; border-radius: 999px;
   border: 1.5px solid var(--lp-ink); background: transparent; color: var(--lp-ink); white-space: nowrap;
 }
-body .wk .wk-pill--buy { background: var(--lp-ink); border-color: var(--lp-ink); color: var(--lp-ground); }
-body .wk .wk-pill--do { background: var(--lp-lime); border-color: var(--lp-lime); color: var(--lp-on-field); }
-body .wk .wk-pill--wait { border-style: dashed; }
-body .wk .wk-pill--skip { border-style: solid; }
+body :is(.wk, .wkh) .wk-pill--buy { background: var(--lp-ink); border-color: var(--lp-ink); color: var(--lp-ground); }
+body :is(.wk, .wkh) .wk-pill--do { background: var(--lp-lime); border-color: var(--lp-lime); color: var(--lp-on-field); }
+body :is(.wk, .wkh) .wk-pill--wait { border-style: dashed; }
+body :is(.wk, .wkh) .wk-pill--skip { border-style: solid; }
 
 /* At a glance */
 body .wk .wk-glance { border: 1.5px solid var(--lp-line); border-radius: 18px; background: var(--lp-surf); padding: 18px 20px; margin: 22px 0 8px; }
@@ -155,3 +155,31 @@ body .wk .wk-rec__s { font-family: "Source Serif 4", Georgia, serif; font-size: 
 body .wk .wk-status-tag { font-style: normal; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; border: 1.5px solid var(--lp-ink); border-radius: 6px; padding: 1px 8px; margin-right: 8px; }
 body .wk .wk-status-tag--held { background: var(--lp-lime); color: var(--lp-on-field); border-color: var(--lp-lime); }
 body .wk .wk-status-tag--wrong { background: var(--lp-ink); color: var(--lp-ground); }
+
+/* ---- flat: hairlines and space, no boxes (matches D13) ---- */
+body .wk .wk-glance { border: 0; border-top: 1.5px solid var(--lp-line); border-bottom: 1.5px solid var(--lp-line); border-radius: 0; background: transparent; padding: 16px 0; }
+body .wk .wk-call { background: transparent; border: 0; border-left: 6px solid var(--lp-lime); border-radius: 0; padding: 4px 0 4px 14px; }
+body .wk .wk-status { border: 0; border-left: 3px solid var(--lp-line); border-radius: 0; padding: 4px 0 4px 14px; }
+body .wk .wk-issue a { border: 0; border-top: 1.5px solid var(--lp-line); border-radius: 0; background: transparent; padding: 22px 0; }
+body .wk .wk-issue--lead a { background: transparent; border-top: 6px solid var(--lp-lime); }
+body .wk .wk-table tr.is-hl th, body .wk .wk-table tr.is-hl td { background: transparent; font-weight: 700; }
+
+/* ---- homepage block ---- */
+body .wkh__kick { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; letter-spacing: .05em; text-transform: uppercase; color: var(--lp-ink); margin: 0 0 8px; }
+body .wkh__title { font-family: "Fraunces", Georgia, serif; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); line-height: 1.15; margin: 0 0 8px; }
+body .wkh__title a { color: var(--lp-ink); text-decoration: none; }
+body .wkh__stand { font-family: "Source Serif 4", Georgia, serif; font-size: 1.125rem; margin: 0 0 18px; color: var(--lp-ink); }
+body .wkh__list { list-style: none; margin: 0; padding: 0; }
+body .wkh__row { border-top: 1.5px solid var(--lp-line); }
+body .wkh__row--lead { border-top: 6px solid var(--lp-lime); }
+body .wkh__row a { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); gap: 6px 20px; padding: 18px 0; color: var(--lp-ink); text-decoration: none; }
+body .wkh__fig b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.75rem; line-height: 1.05; }
+body .wkh__row--lead .wkh__fig b { font-size: 2.25rem; }
+body .wkh__fig small { display: block; font-family: "Figtree", system-ui, sans-serif; font-size: 0.8125rem; margin-top: 4px; }
+body .wkh__meta { display: flex; gap: 10px; align-items: center; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; margin-bottom: 6px; }
+body .wkh__h { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; line-height: 1.25; margin: 0 0 6px; }
+body .wkh__row a:hover .wkh__h { text-decoration: underline; }
+body .wkh__call { font-family: "Figtree", system-ui, sans-serif; font-size: 1rem; margin: 0; }
+body .wkh__more { display: flex; gap: 20px; flex-wrap: wrap; margin: 18px 0 0; font-family: "Figtree", system-ui, sans-serif; font-weight: 600; }
+body .wkh__more a { color: var(--lp-ink); }
+@media (max-width: 640px) { body .wkh__row a { grid-template-columns: 1fr; } }

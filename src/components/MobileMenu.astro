@@ -18,7 +18,7 @@ const {
   isFinePrintActive = false,
   isAboutActive = false,
   todayHeaderDate = '',
-  edition = 'DAILY EDITION',
+  edition = 'WEEKLY EDITION',
   year = new Date().getFullYear(),
 } = Astro.props;
 
@@ -113,9 +113,9 @@ import WhatsAppCta from './WhatsAppCta.astro';
       <div class="drawer-group" id="drawer-group-primary">
         <div class="drawer-group__label">Core Coverage</div>
         <nav class="drawer-nav" aria-label="Core Sections">
-          <!-- The Daily Five -->
+          <!-- Our Call -->
           <a
-            href="/daily"
+            href="/weekly"
             class:list={['drawer-card', { 'is-active': isDailyActive }]}
             aria-current={isDailyActive ? 'page' : undefined}
             id="drawer-nav-daily"
@@ -130,10 +130,10 @@ import WhatsAppCta from './WhatsAppCta.astro';
             </div>
             <div class="drawer-card__content">
               <div class="drawer-card__header">
-                <span class="drawer-card__title">The Daily Five</span>
-                <span class="drawer-card__badge drawer-card__badge--brief">Morning Brief</span>
+                <span class="drawer-card__title">Our Call</span>
+                <span class="drawer-card__badge drawer-card__badge--brief">Every week</span>
               </div>
-              <p class="drawer-card__desc">Five tech stories every morning, each one told the same way.</p>
+              <p class="drawer-card__desc">One issue a week. Every story ends in a call: buy, wait, skip or do it.</p>
             </div>
             <span class="drawer-card__arrow" aria-hidden="true">&rarr;</span>
           </a>
@@ -242,8 +242,8 @@ import WhatsAppCta from './WhatsAppCta.astro';
                 </svg>
               </span>
               <div class="drawer-utility-item__text">
-                <span class="drawer-utility-item__title">Volume Archive</span>
-                <span class="drawer-utility-item__sub">Browse past editions by month</span>
+                <span class="drawer-utility-item__title">Daily Five archive</span>
+                <span class="drawer-utility-item__sub">The closed morning brief, by month</span>
               </div>
             </a>
           </li>

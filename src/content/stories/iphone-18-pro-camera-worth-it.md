@@ -62,7 +62,7 @@ What people will notice first is the color. Burgundy replaces last year's orange
 
 *The four iPhone 18 Pro colors. Image: Apple.*
 
-## The verdict
+## Bottom line
 
 If you have a 17 Pro, skip it. If you have a 16 Pro, look at the 17 Pro first. If your phone is older than that, the 18 Pro makes sense, but buy it for the whole phone and not for the aperture.
 

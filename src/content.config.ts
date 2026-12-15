@@ -183,9 +183,9 @@ const stories = defineCollection({
     whoBenefits: z.string().optional(),
     /** "The operator's read." The inside-the-job take a reporter without that background couldn't write. */
     operatorsRead: z.string().optional(),
-    /** "A verdict." Buy, skip, or wait - never "it depends". */
+    /** "A bottom line." Buy, skip, or wait - never "it depends". */
     verdict: z.enum(['buy', 'skip', 'wait']).optional(),
-    /** One or two sentences backing the verdict call. */
+    /** One or two sentences backing the bottom line. */
     verdictNote: z.string().optional(),
 
     /** Where the claims come from: primary pages first. Absolute http(s) URLs only. */
