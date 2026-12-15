@@ -171,6 +171,9 @@ import '../styles/weekly-d14.css';
                   <h3 class="wkh__h">{it.heading}</h3>
                   <p class="wkh__call">{it.callNote}</p>
                 </span>
+                {it.image && (
+                  <img class="wkh__thumb" src={it.image.replace(/\.webp$/, '-640w.webp')} width="640" height="640" alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                )}
               </a>
             </li>
           ))}
