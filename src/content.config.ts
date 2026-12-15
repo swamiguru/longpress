@@ -329,21 +329,30 @@ const weeklyItem = z.object({
   /** buy, wait, skip are purchases. do is for an action that costs nothing. */
   call: z.enum(['buy', 'wait', 'skip', 'do']),
   heading: z.string().min(10),
-  /** The call in a sentence or two, shown in the ink block. */
+  /** One number that carries the story, set large beside the call. It must appear in the piece. */
+  figure: z.object({ big: z.string(), label: z.string() }),
+  /** The call in a sentence or two, shown in the strip at the top of the story. */
   callNote: z.string(),
-  problem: z.string(),
-  changed: z.string(),
-  /** Each entry is one paragraph or bullet under "The catch". */
-  catches: z.array(z.string()).min(1),
-  forYou: z.string(),
+  /** Why this matters, in a sentence or two. Shown on the lead story only. */
+  context: z.string().optional(),
+  /** Beat one, "What they said": the claim on the day. */
+  said: z.string(),
+  /** Beat two, "What the week showed": what came out since. Each entry is one bullet. */
+  showed: z.array(z.string()).min(1),
+  /** Beat three, "The call": what to do. */
+  action: z.string(),
   /** What would move the call to a different one. */
   changeCall: z.string(),
+  /** Marked once we know. Update this on the issue that made the call, then bump callsUpdated. */
+  status: z.enum(['open', 'held', 'changed', 'wrong']).default('open'),
+  /** Required once status is not open: what happened, in a sentence. */
+  statusNote: z.string().optional(),
   /** A table that carries the numbers. Heading and column labels are per item. */
   numbers: z.object({ title: z.string(), note: z.string().optional(), colLabel: z.string().default('Item'), colValue: z.string().default('Rupees'), rows: weeklyRows }).optional(),
   /** A dated list. Optional. */
   timeline: z.object({ title: z.string(), note: z.string().optional(), rows: z.array(z.object({ date: z.string(), text: z.string() })).min(1) }).optional(),
   sources: z.array(z.object({ label: z.string(), url: z.string().url() })).min(1).max(6),
-});
+}).refine((it) => it.status === 'open' || !!it.statusNote, { message: 'statusNote is required once a call is marked held, changed or wrong', path: ['statusNote'] });
 const weekly = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/weekly' }),
   schema: z.object({
@@ -369,6 +378,8 @@ const weekly = defineCollection({
     lastWeek: z.array(z.object({ said: z.string(), held: z.enum(['held', 'changed', 'open']), text: z.string() })).default([]),
     /** The signed note. Short paragraphs. */
     note: z.array(z.string()).default([]),
+    /** Moves only when a call's status really changes. Drives /weekly/calls in the sitemap. Not for re-checks. */
+    callsUpdated: z.coerce.date().optional(),
     lastChecked: z.coerce.date(),
     draft: z.boolean().default(false),
   }),

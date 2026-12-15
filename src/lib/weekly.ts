@@ -20,6 +20,18 @@ export const CALLS = {
 
 export type CallKey = keyof typeof CALLS;
 
+/** Where a call stands once we know. Open means what it depends on hasn't happened yet. */
+export const CALL_STATUS = {
+  open: 'Open',
+  held: 'Held',
+  changed: 'Changed',
+  wrong: 'Wrong',
+} as const;
+export type CallStatus = keyof typeof CALL_STATUS;
+
+/** Page for the running record of calls. Not an issue, so not a slug. */
+export const CALLS_PATH = '/weekly/calls';
+
 export const AHEAD_FIRM = {
   official: 'Official',
   reported: 'Reported',

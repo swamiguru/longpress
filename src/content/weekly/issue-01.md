@@ -8,20 +8,22 @@ published: 2026-12-15
 weekLabel: "7 to 13 December"
 standfirst: "Nothing to buy this week. Four stories, each with a call: one wait, two do-its, one skip."
 lastChecked: 2026-12-15
+callsUpdated: 2026-12-15
 items:
   - region: india
     call: wait
     heading: "The Signature 27 costs ₹75,000 more than January's Signature did at launch"
+    figure: { big: "₹75,000", label: "more than January's Signature cost at launch" }
     callNote: "Hold until January 7 and the first independent reviews. The battery and the seven-year update promise are the strongest parts of this phone."
-    problem: "Flagship phones in India are crossing ₹1 lakh and it's hard to tell which ones earn it. Part of the jump is memory chips, which cost far more this year than last."
-    changed: "Motorola launched the Signature 27 on December 9 at ₹1,34,999 for 12GB + 256GB and ₹1,49,999 for 16GB + 512GB. It has a 7,000mAh battery, a 200MP 3x periscope camera, and a promise of seven Android upgrades and seven years of security updates. Sales start December 16 at 12 PM."
-    catches:
+    context: "Flagship phones in India are crossing ₹1 lakh and it's hard to tell which ones earn it. Part of the jump is memory chips, which cost far more this year than last."
+    said: "Motorola launched the Signature 27 on December 9 at ₹1,34,999 for 12GB + 256GB and ₹1,49,999 for 16GB + 512GB. It has a 7,000mAh battery, a 200MP 3x periscope camera, and a promise of seven Android upgrades and seven years of security updates. Sales start December 16 at 12 PM."
+    showed:
       - "₹1,34,999 is the sticker price. Motorola's ₹10,000 offer is either a card discount (Axis or HDFC credit cards) or an exchange bonus, and the two generally can't be stacked. The usual effective price is ₹1,24,999."
       - "The \"as low as ₹99,999\" figure needs the card offer plus a strong exchange value."
       - "Motorola's own launch material gives the camera a DXOMARK score of 173 against the iPhone 18 Pro's 172. That is a one-point gap."
       - "Motorola flagships have historically lost resale value faster than Samsung's or Apple's, according to Geekman."
       - "Two outlets report a 90W charger in the box. Geekman says Motorola hasn't confirmed it. Check before you order."
-    forYou: "If your phone works, nothing forces a purchase this month. Geekman reports India launches for the iQOO 16 and Xiaomi 18 Pro on January 7, 2027, though its own FAQ still calls the iQOO date unconfirmed. Wait for those and for independent reviews, then compare effective prices."
+    action: "If your phone works, nothing forces a purchase this month. Geekman reports India launches for the iQOO 16 and Xiaomi 18 Pro on January 7, 2027, though its own FAQ still calls the iQOO date unconfirmed. Wait for those and for independent reviews, then compare effective prices."
     changeCall: "It moves to Buy if your exchange value brings the price close to ₹99,999 and you need a phone before January. It moves to Skip if reviews don't back the camera claims, or if the January phones come in cheaper with similar specs."
     numbers:
       title: "The numbers behind the call"
@@ -42,15 +44,14 @@ items:
   - region: india
     call: do
     heading: "WhatsApp's scam warning is live in India, and you have to switch it on"
+    figure: { big: "Dec 8", label: "India launch, built with input from SEBI" }
     callNote: "Switch it on today. It costs nothing, and the only downside Meta admits to is an occasional false warning."
-    problem: "Fake stock tips and guaranteed-return offers reach people on WhatsApp from numbers they don't know. SEBI has also warned about invitation-only stock-tip groups."
-    changed: "WhatsApp launched Scam Alert in India on December 8, built with input from SEBI. It checks messages from unknown senders on your phone. If one looks like a scam, it pauses the chat, shows where the sender is messaging from and any groups you share, and lets you block and report or carry on."
-    catches:
+    said: "WhatsApp launched Scam Alert in India on December 8, built with input from SEBI. It checks messages from unknown senders on your phone. If one looks like a scam, it pauses the chat, shows where the sender is messaging from and any groups you share, and lets you block and report or carry on."
+    showed:
       - "It's an optional setting, so check whether it is already on for you. The rollout is phased, so you may not see it yet."
-      - "Meta's global post says the rollout starts in countries where English is widely spoken, with more languages next year. The India post doesn't say whether Hindi or other Indian languages are covered."
+      - "The India post doesn't say whether Hindi or other Indian languages are covered. Meta's global post says the rollout starts where English is widely spoken, with more languages next year."
       - "Meta says it may warn on chats that turn out to be fine. It hasn't published accuracy figures."
-      - "SEBI's chairman called it an extra layer, not a replacement for caution."
-    forYou: "Open WhatsApp, go to Settings, then Account, then Scam Alert, and switch it on. If you don't see it, update the app and check again in a few days. Show a parent how to do the same. If their messages are mostly in Hindi, don't lean on it until Meta says Hindi is covered."
+    action: "Open WhatsApp, go to Settings, then Account, then Scam Alert, and switch it on. If you don't see it, update the app and check again in a few days. If a parent's messages are mostly in Hindi, don't lean on it until Meta says Hindi is covered."
     changeCall: "We'd drop the language caveat once Meta confirms support for Hindi and other Indian languages. We'd downgrade the call if false warnings turn out to be frequent."
     timeline:
       title: "How we got here"
@@ -65,14 +66,14 @@ items:
   - region: india
     call: skip
     heading: "NPCI is reportedly set to delay the UPI 30% cap for a third time"
+    figure: { big: "77%", label: "PhonePe and Google Pay combined in October. The cap is 30% per app." }
     callNote: "Nothing here needs action from you before December 31, and the reports point to another delay."
-    problem: "PhonePe and Google Pay carry most UPI payments in India. NPCI's 30% cap on any single app was meant to change that, and it has already been pushed back twice."
-    changed: "Reports between December 1 and 11 say NPCI is considering a third delay to the December 31, 2026 deadline, probably shorter than the earlier two-year ones. The reports tie the decision to the merchant fee (MDR), which NPCI scheduled for October 15 and then deferred."
-    catches:
+    said: "NPCI's 30% cap on any single UPI app is due on December 31, 2026, after being pushed back twice."
+    showed:
+      - "Reports between December 1 and 11 say NPCI is considering a third delay, probably shorter than the earlier two-year ones. They tie it to the merchant fee (MDR), which NPCI scheduled for October 15 and then deferred."
       - "NPCI hasn't confirmed a delay. The reports trace back to unnamed sources cited by Business Standard, and Inc42 says it asked NPCI for comment."
-      - "Inc42 puts PhonePe and Google Pay at a combined 77% in October, down from more than 85% two years earlier."
-      - "Google Pay is close to the cap. PhonePe would need to shed about 15 points to comply."
-    forYou: "Nothing changes in how you pay. If the cap were enforced, apps above 30% would have to stop adding new users, and existing accounts would keep working. UPI stays free for regular users, and person-to-person transfers and payments up to ₹2,000 are exempt from the proposed merchant fee. There's no reason to switch apps."
+      - "Inc42 puts PhonePe and Google Pay at a combined 77% in October, down from more than 85% two years earlier. PhonePe would need to shed about 15 points to comply."
+    action: "Nothing changes in how you pay. If the cap were enforced, apps above 30% would have to stop adding new users, and existing accounts would keep working. UPI stays free for regular users, and person-to-person transfers and payments up to ₹2,000 are exempt from the proposed merchant fee. There's no reason to switch apps."
     changeCall: "It moves to Fine Print if NPCI publishes an enforcement notice or sets a date for the merchant fee, because then there are rupee costs to work out."
     numbers:
       title: "UPI share by app, October 2026"
@@ -89,14 +90,13 @@ items:
   - region: global
     call: do
     heading: "TeamViewer patched a maximum-severity flaw. Update it today."
+    figure: { big: "10.0", label: "CVSS score, the maximum" }
     callNote: "Update today. It takes a few minutes, and the flaw is rated as bad as these get."
-    problem: "Remote-access tools like TeamViewer give whoever connects control of the computer, so a flaw in the app itself is the worst place to have one."
-    changed: "TeamViewer released version 15.84.7 on December 7 to fix a chain of flaws that could let an attacker run code on a device over a network. The chain scored 10.0, the maximum on the CVSS scale. TeamViewer says it found no sign of attacks and that the chain came in through its bug bounty program."
-    catches:
+    said: "TeamViewer released version 15.84.7 on December 7 to fix a chain of flaws that could let an attacker run code on a device over a network. The chain scored 10.0, the maximum on the CVSS scale. TeamViewer says it found no sign of attacks and that the chain came in through its bug bounty program."
+    showed:
       - "Older branches have their own patched builds. Check the version on every machine you support, not only your own."
-      - "TeamViewer has held back technical details, so you can't judge your own exposure. Updating is the only step."
-      - "\"No sign of attacks\" is TeamViewer's statement as of its bulletin, not a guarantee."
-    forYou: "Open TeamViewer, check for updates from the Help menu, and confirm the version reads 15.84.7 or higher. Do the same on any relative's computer you support remotely. If you no longer use it, uninstall it."
+      - "TeamViewer has held back technical details, so you can't judge your own exposure. \"No sign of attacks\" is its statement as of its bulletin, not a guarantee."
+    action: "Open TeamViewer, check for updates from the Help menu, and confirm the version reads 15.84.7 or higher. Do the same on any relative's computer you support remotely. If you no longer use it, uninstall it."
     changeCall: "It doesn't apply if TeamViewer isn't installed on your devices, so skip it then. We'd escalate it if TeamViewer or a government agency reports active attacks."
     sources:
       - { label: "TechRepublic, week in tech", url: "https://www.techrepublic.com/article/this-week-in-tech-ai-coworkers-delivery-robots-and-data-breaches/" }

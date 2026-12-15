@@ -129,3 +129,29 @@ body .wk .wk-issue--lead a { background: var(--lp-tint-daily); }
   body .wk .wk-pager { flex-direction: column; }
   body .wk .wk-pager a { max-width: none; }
 }
+
+/* ---- three beats, lead story, figure, record of calls ---- */
+body .wk .wk-item--lead .wk-item__h { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); }
+body .wk .wk-item--short .wk-item__h { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); }
+body .wk .wk-region--lead { background: var(--lp-lime); color: var(--lp-on-field); border-radius: 6px; padding: 2px 8px; }
+body .wk .wk-figure { margin: 18px 0 6px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+body .wk .wk-figure__big { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: clamp(2.5rem, 1.6rem + 4vw, 4rem); line-height: 1; color: var(--lp-ink); }
+body .wk .wk-figure__label { font-family: "Figtree", system-ui, sans-serif; font-size: 1rem; color: var(--lp-ink); max-width: 30ch; }
+body .wk .wk-context { font-family: "Source Serif 4", Georgia, serif; font-size: 1.125rem; margin: 10px 0 0; color: var(--lp-ink); }
+body .wk .wk-beat { margin-top: 22px; }
+body .wk .wk-beat p { margin: 6px 0 0; }
+body .wk .wk-beat__n { display: inline-block; min-width: 1.5em; font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--lp-ink); border: 1.5px solid var(--lp-ink); border-radius: 50%; text-align: center; margin-right: 6px; }
+body .wk .wk-beat--call { border-left: 6px solid var(--lp-lime); padding-left: 14px; }
+body .wk .wk-callword { font-family: "Figtree", system-ui, sans-serif; font-weight: 800; color: var(--lp-ink); }
+body .wk .wk-status { margin-top: 14px; padding: 10px 14px; border: 1.5px solid var(--lp-line); border-radius: 10px; color: var(--lp-ink); }
+body .wk .wk-record { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 0; }
+body .wk .wk-rec { border-top: 1.5px solid var(--lp-line); }
+body .wk .wk-rec a { display: grid; gap: 6px; padding: 16px 2px; color: var(--lp-ink); text-decoration: none; }
+body .wk .wk-rec a:hover .wk-rec__t { text-decoration: underline; }
+body .wk .wk-rec__meta { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; color: var(--lp-ink); }
+body .wk .wk-rec__row { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+body .wk .wk-rec__t { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; font-weight: 600; }
+body .wk .wk-rec__s { font-family: "Source Serif 4", Georgia, serif; font-size: 1rem; color: var(--lp-ink); }
+body .wk .wk-status-tag { font-style: normal; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8125rem; border: 1.5px solid var(--lp-ink); border-radius: 6px; padding: 1px 8px; margin-right: 8px; }
+body .wk .wk-status-tag--held { background: var(--lp-lime); color: var(--lp-on-field); border-color: var(--lp-lime); }
+body .wk .wk-status-tag--wrong { background: var(--lp-ink); color: var(--lp-ground); }

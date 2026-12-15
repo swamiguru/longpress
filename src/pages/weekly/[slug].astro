@@ -5,7 +5,7 @@ import PageCrumb from '../../components/PageCrumb.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 import PreferredSource from '../../components/PreferredSource.astro';
 import WhatsAppCta from '../../components/WhatsAppCta.astro';
-import { WEEKLY, CALLS, AHEAD_FIRM, IGNORE_STATUS, weeklyDate } from '../../lib/weekly';
+import { WEEKLY, CALLS, CALL_STATUS, CALLS_PATH, AHEAD_FIRM, IGNORE_STATUS, weeklyDate } from '../../lib/weekly';
 import '../../styles/chrome-d7.css';
 import '../../styles/pillar-d7.css';
 import '../../styles/weekly-d14.css';
@@ -24,7 +24,7 @@ const d = entry.data;
 const issueNo = String(d.issue).padStart(2, '0');
 const words = [
   d.standfirst,
-  ...d.items.flatMap((i) => [i.heading, i.callNote, i.problem, i.changed, ...i.catches, i.forYou, i.changeCall]),
+  ...d.items.flatMap((i) => [i.heading, i.callNote, i.context ?? '', i.said, ...i.showed, i.action, i.changeCall]),
   ...d.ignore.map((x) => `${x.what} ${x.text}`),
   ...d.note,
 ].join(' ').split(/\s+/).filter(Boolean).length;
@@ -79,15 +79,16 @@ const hasAhead = d.ahead.length > 0;
           </li>
         ))}
       </ol>
-      <p class="wk-glance__meta">{d.items.length} stories, {nIndia} India-led. Last checked <time datetime={d.lastChecked.toISOString()}>{weeklyDate.format(d.lastChecked)}</time>.</p>
+      <p class="wk-glance__meta">{d.items.length} stories, {nIndia} India-led. <a href={CALLS_PATH}>Every call we've made</a>. Last checked <time datetime={d.lastChecked.toISOString()}>{weeklyDate.format(d.lastChecked)}</time>.</p>
     </nav>
 
     <article class="wk-article">
       {d.items.map((it, i) => (
-        <section class="wk-item" id={`story-${i + 1}`} aria-labelledby={`story-${i + 1}-h`}>
+        <section class:list={['wk-item', { 'wk-item--lead': i === 0, 'wk-item--short': i > 0 }]} id={`story-${i + 1}`} aria-labelledby={`story-${i + 1}-h`}>
           <div class="wk-item__top">
             <span class="wk-num">{String(i + 1).padStart(2, '0')}</span>
             <span class="wk-region">{it.region === 'india' ? 'India' : 'Global'}</span>
+            {i === 0 && <span class="wk-region wk-region--lead">Lead story</span>}
           </div>
           <h2 class="wk-item__h" id={`story-${i + 1}-h`}>{it.heading}</h2>
 
@@ -96,11 +97,17 @@ const hasAhead = d.ahead.length > 0;
             <p>{it.callNote}</p>
           </div>
 
-          <div class="wk-block"><h3 class="wk-label">The problem</h3><p>{it.problem}</p></div>
-          <div class="wk-block"><h3 class="wk-label">What changed</h3><p>{it.changed}</p></div>
-          <div class="wk-block">
-            <h3 class="wk-label">The catch</h3>
-            <ul class="wk-catches">{it.catches.map((c) => <li>{c}</li>)}</ul>
+          <figure class="wk-figure">
+            <span class="wk-figure__big">{it.figure.big}</span>
+            <figcaption class="wk-figure__label">{it.figure.label}</figcaption>
+          </figure>
+
+          {it.context && i === 0 && <p class="wk-context">{it.context}</p>}
+
+          <div class="wk-beat"><h3 class="wk-label"><span class="wk-beat__n">1</span> What they said</h3><p>{it.said}</p></div>
+          <div class="wk-beat">
+            <h3 class="wk-label"><span class="wk-beat__n">2</span> What the week showed</h3>
+            <ul class="wk-catches">{it.showed.map((c) => <li>{c}</li>)}</ul>
           </div>
 
           {it.numbers && (
@@ -131,8 +138,14 @@ const hasAhead = d.ahead.length > 0;
             </div>
           )}
 
-          <div class="wk-block"><h3 class="wk-label">What it means for you</h3><p>{it.forYou}</p></div>
+          <div class="wk-beat wk-beat--call">
+            <h3 class="wk-label"><span class="wk-beat__n">3</span> The call</h3>
+            <p><b class={`wk-callword wk-callword--${it.call}`}>{CALLS[it.call].word}</b> {it.action}</p>
+          </div>
           <div class="wk-block wk-block--change"><h3 class="wk-label">What would change this call</h3><p>{it.changeCall}</p></div>
+          {it.status !== 'open' && (
+            <p class={`wk-status wk-status--${it.status}`}><b>{CALL_STATUS[it.status]}.</b> {it.statusNote}</p>
+          )}
 
           <p class="wk-src">
             <span class="wk-label">Sources</span>
