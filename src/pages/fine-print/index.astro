@@ -70,6 +70,7 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short
                 <span class="fp-card__body">
                   <span class="fp-meta">
                     <span>{p.data.category}</span>
+                    <time datetime={p.data.published.toISOString()}>{dateFmt.format(p.data.published)}</time>
                     <span class="fp-stamp">Last checked {dateFmt.format(p.data.lastChecked)}</span>
                   </span>
                   <h2 class="fp-card__title">{p.data.title}</h2>

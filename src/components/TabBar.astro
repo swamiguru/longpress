@@ -1,5 +1,5 @@
 ---
-// TabBar.astro: phone navigation (768px and down). Three pillars and search,
+// TabBar.astro: phone navigation (768px and down). Known Issue, Fine Print, Our Call and search,
 // on clear glass. The brand mark in the header goes home. Slides away on
 // scroll down and returns on scroll up, at the top and at the end of the page.
 // Search opens the header search; without JS it links to /search.
@@ -9,9 +9,9 @@ interface Props {
 }
 const { section, currentPath } = Astro.props;
 const TABS = [
-  { key: 'daily', href: '/weekly', label: 'Our Call' },
   { key: 'ki', href: '/known-issue', label: 'Known Issue' },
   { key: 'fp', href: '/fine-print', label: 'Fine Print' },
+  { key: 'daily', href: '/weekly', label: 'Our Call' },
 ] as const;
 ---
 <div class="tabbar">
