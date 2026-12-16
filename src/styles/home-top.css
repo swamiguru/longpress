@@ -1,0 +1,57 @@
+/* Homepage top five and the Our Call block below it (16 Dec 2026).
+   DOM order is the phone order; grid areas place the cards from 900px up.
+   Colours are role tokens or the pillar field colours. Nothing under 13px. */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
+  .top5, .hp-week__in { max-width: var(--shell-wide); margin-inline: auto; padding: 16px 16px 24px; }
+  .top5__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .top5__it { min-width: 0; --pillar: #19C3AE; }
+  .top5__it--fp { --pillar: #F5C04A; }
+  .top5__it--oc { --pillar: var(--lp-lime); }
+  .top5__a { display: block; color: var(--lp-ink); text-decoration: none; }
+  .top5__a:focus-visible { outline: 2px solid var(--lp-ink); outline-offset: 3px; }
+  .top5__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--q-fill); }
+  .top5__tx { display: block; min-width: 0; }
+  .top5__eb { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 12px 0 6px; font: 600 .8125rem/1.3 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--lp-ink); }
+  .top5__eb::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--pillar); }
+  .top5__new { padding: 1px 7px; border-radius: 999px; background: var(--lp-lime); color: var(--lp-on-field); }
+  .top5__new[hidden] { display: none; }
+  .top5__h { margin: 0 0 6px; font-family: "Fraunces", Georgia, serif; font-size: 1.125rem; font-weight: 700; line-height: 1.25; letter-spacing: 0; color: var(--lp-ink); }
+  .top5__a:hover .top5__h { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .top5__dek { display: block; font: 400 .9375rem/1.5 "Source Serif 4", Georgia, serif; color: var(--lp-muted); }
+  .top5__meta { display: block; margin-top: 6px; font: 400 .8125rem/1.3 "IBM Plex Mono", ui-monospace, monospace; color: var(--lp-muted); }
+  .top5__it--1 .top5__h { font-size: 1.625rem; line-height: 1.18; }
+  .top5__it--1 .top5__dek { font-size: 1.0625rem; }
+  .top5__wa { margin-top: 16px; }
+  .hp-week { border-top: 1px solid var(--q-line); }
+  .hp-week__in { padding-block: 32px 40px; }
+  .hp-week__line { margin: 0 0 18px; font: 400 .9375rem/1.5 Figtree, system-ui, sans-serif; color: var(--lp-muted); }
+
+  /* phones: the four after the lead are rows with a square picture on the right */
+  @media (max-width: 719.98px) {
+    .top5__it:not(.top5__it--1) { border-top: 1px solid var(--q-line); padding: 14px 0; }
+    .top5__it:not(.top5__it--1) .top5__a { display: flex; flex-direction: row-reverse; gap: 14px; align-items: flex-start; }
+    .top5__it:not(.top5__it--1) .top5__img { flex: 0 0 104px; width: 104px; aspect-ratio: 1; border-radius: 12px; }
+    .top5__it:not(.top5__it--1) .top5__tx { flex: 1; }
+    .top5__it:not(.top5__it--1) .top5__eb { margin-top: 0; }
+    .top5__it:not(.top5__it--1) :is(.top5__dek, .top5__meta) { display: none; }
+    .top5__it--oc .top5__a .top5__dek { display: block !important; font-size: .875rem; }
+    .top5__it--1 { padding-bottom: 16px; }
+  }
+  @media (min-width: 720px) {
+    .top5, .hp-week__in { padding-inline: 24px; }
+    .top5__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+    .top5__it--1 { grid-column: 1 / -1; }
+    .top5__it--1 .top5__img { aspect-ratio: 16 / 9; }
+  }
+  @media (min-width: 900px) {
+    .top5 { padding-top: 24px; }
+    .top5__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); grid-template-areas: "b lead a" "c lead oc"; grid-template-rows: auto 1fr; column-gap: 0; }
+    .top5__it--1 { grid-area: lead; grid-column: auto; padding-inline: 22px; border-inline: 1px solid var(--q-line); margin-inline: 22px; }
+    .top5__it--1 .top5__img { aspect-ratio: 4 / 3; }
+    .top5__it--1 .top5__h { font-size: clamp(2rem, 1rem + 1.6vw, 2.5rem); line-height: 1.12; }
+    .top5__it--2 { grid-area: b; }
+    .top5__it--3 { grid-area: a; }
+    .top5__it--4 { grid-area: c; }
+    .top5__it--5 { grid-area: oc; }
+  }
+}
