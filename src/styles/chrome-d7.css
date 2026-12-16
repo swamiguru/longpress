@@ -64,11 +64,11 @@ html[data-theme="dark"] {
 }
 
 /* ---------- page ground ---------- */
-html:not([data-lp-legacy]):has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)), html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) { --ground: var(--lp-ground); background: var(--lp-ground); }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .masthead .header-search__kbd { background: transparent; color: #B9B4C4; border-color: #4A4755; }
+html:not([data-lp-legacy]):has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)), html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) { --ground: var(--lp-ground); background: var(--lp-ground); }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .masthead .header-search__kbd { background: transparent; color: #B9B4C4; border-color: #4A4755; }
 
 /* ---------- header: warm ink, nav underlines in the pillar colours ---------- */
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .masthead {
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .masthead {
   --ink: #FFFFFF; --ink-soft: #FFFFFF; --muted: #B9B4C4;
   --surface: rgba(255,255,255,.07); --surface-card: rgba(255,255,255,.07); --surface-hover: rgba(255,255,255,.14);
   --rule: #4A4755; --rule-strong: #FFFFFF;
@@ -76,31 +76,31 @@ html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--abou
   --shadow-card: none; --shadow-hard-sm: none;
   background: #131218; border-bottom: 0; margin-bottom: 0;
 }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .masthead::before { background: #131218; -webkit-backdrop-filter: none; backdrop-filter: none; }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .masthead::after { display: none; }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .masthead .brand-logo__title .word-press { color: #FFFFFF; }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .masthead .brand-logo__tagline { color: #B9B4C4; }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .nav__link#nav-daily { border-bottom-color: var(--lp-lime); }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .nav__link#nav-known-issue { border-bottom-color: var(--lp-teal); }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .nav__link#nav-fine-print { border-bottom-color: var(--lp-fp); }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .masthead .wa-header { background: transparent; border-color: #FFFFFF; color: #FFFFFF; }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .masthead .wa-header:hover { background: var(--lp-surf); color: #131218; }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .masthead .wa-header .wa-icon { color: #4ADE80; }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) main { padding-top: var(--s4); }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .masthead::before { background: #131218; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .masthead::after { display: none; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .masthead .brand-logo__title .word-press { color: #FFFFFF; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .masthead .brand-logo__tagline { color: #B9B4C4; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .nav__link#nav-daily { border-bottom-color: var(--lp-lime); }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .nav__link#nav-known-issue { border-bottom-color: var(--lp-teal); }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .nav__link#nav-fine-print { border-bottom-color: var(--lp-fp); }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .masthead .wa-header { background: transparent; border-color: #FFFFFF; color: #FFFFFF; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .masthead .wa-header:hover { background: var(--lp-surf); color: #131218; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .masthead .wa-header .wa-icon { color: #4ADE80; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) main { padding-top: var(--s4); }
 
 /* ---------- footer matches the header: same warm ink, neutral headings, lime for hover/focus ---------- */
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .footer {
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .footer {
   --dark-ground: #131218; --accent-light: #CDE063;
   background: #131218; border-top: 0;
 }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .footer .footer__col-title { color: #B9B4C4; }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .footer .brand-logo__title .word-press { color: #FFFFFF; }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .footer a.wa-btn--footer { background: #F6F3EA; color: #131218; border-color: #F6F3EA; box-shadow: none; }
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .footer a.wa-btn--footer:hover { background: #CDE063; border-color: #CDE063; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .footer .footer__col-title { color: #B9B4C4; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .footer .brand-logo__title .word-press { color: #FFFFFF; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .footer a.wa-btn--footer { background: #F6F3EA; color: #131218; border-color: #F6F3EA; box-shadow: none; }
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .footer a.wa-btn--footer:hover { background: #CDE063; border-color: #CDE063; }
 
 
 /* WhatsApp strip and card: lime field, ink type, flat */
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) {
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) {
   .wa-strip, .wa-card { background: var(--lp-lime); border: 0; box-shadow: none; border-radius: 0; }
   .wa-strip__text, .wa-card__text { color: var(--lp-on-field); }
   .wa-strip__text strong { color: var(--lp-on-field); font-family: var(--lp-display, "Fraunces", Georgia, serif); font-variation-settings: var(--lp-fr-sm-calm); font-weight: 700; letter-spacing: 0; }
@@ -114,7 +114,7 @@ html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--abou
    The drawer sits inside .masthead, so it inherited the header's white-ink
    variables and went pale on a cream panel in light mode. Reset the tokens
    on the drawer itself so every child resolves against the ink panel. */
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .mobile-menu-drawer {
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .mobile-menu-drawer {
   --ink: #F6F3EA; --ink-soft: #D9D5DF; --muted: #B9B4C4; --muted-light: #B9B4C4;
   --ground: #131218; --ground-subtle: #1B1A22;
   --surface: #1F1E26; --surface-card: #25242D; --surface-hover: #2E2D38;
@@ -126,7 +126,7 @@ html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--abou
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .mobile-menu-drawer {
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .mobile-menu-drawer {
   .mobile-drawer-header { background: #131218; border-bottom: 1px solid #34323F; }
   .mobile-drawer-brand__title { font-family: var(--lp-fr, "Fraunces", Georgia, serif); font-variation-settings: var(--lp-fr-sm-calm, "SOFT" 0); font-weight: 700; letter-spacing: 0; color: #F6F3EA; }
   .mobile-drawer-brand .word-press { color: #F6F3EA; }
@@ -156,7 +156,7 @@ html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--abou
   .drawer-card__desc { color: #B9B4C4; }
 }
 
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .mobile-menu-drawer {
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .mobile-menu-drawer {
   .drawer-utility-item__hint { display: none; }
   .drawer-utility-item__title { font-family: var(--lp-fr, "Fraunces", Georgia, serif); font-variation-settings: var(--lp-fr-sm-calm, "SOFT" 0); font-weight: 700; font-size: 16px; }
   .drawer-utility-item__icon { border-radius: 0; background: transparent; border: 1.5px solid #4A4755; color: #F6F3EA; }
@@ -181,7 +181,7 @@ html:not([data-lp-legacy]) body .reading-progress { height: 4px; }
 
 /* Search dropdown: it sits inside the masthead, which resets the legacy tokens to header-ink (white text, 7% white
    surfaces). That made the panel see-through with white-on-white text. Give the panel the page's own tokens back. */
-html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) .masthead .header-search__dropdown {
+html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .masthead .header-search__dropdown {
   --ink: var(--lp-ink); --ink-soft: var(--lp-ink-soft); --muted: var(--lp-muted);
   --surface-card: var(--lp-ground);
   --surface: color-mix(in srgb, var(--lp-ink) 6%, var(--lp-ground));
