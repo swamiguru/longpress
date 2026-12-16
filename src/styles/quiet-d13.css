@@ -481,7 +481,7 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) a.fp-fn { font-size: .8125rem !
 
 /* D7 pages: chrome-d7 painted the header ink. Give its controls the theme tokens back.
    The footer and drawer follow the theme too (end of this file). */
-html:not([data-lp-legacy]) body.lp-quiet:not(#q):has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal)) {
+html:not([data-lp-legacy]) body.lp-quiet:not(#q):has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) {
   .masthead {
     --ink: var(--q-ink); --ink-soft: var(--q-soft); --muted: var(--q-mut);
     --surface: var(--q-pill); --surface-card: var(--q-card); --surface-hover: var(--q-pill);

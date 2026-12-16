@@ -206,7 +206,7 @@ body .wkh__row--lead .wkh__h { font-size: 1.5rem; }
 }
 body .wk .wk-issue__thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; max-width: 34rem; }
 body .wk .wk-issue__thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; background: rgba(128,128,128,.15); }
-body .wk .wk-issue--lead .wk-issue__thumbs { max-width: 42rem; }
+body .wk .wk-issue--lead .wk-issue__thumbs { max-width: none; }
 @media (max-width: 640px) { body .wk .wk-issue__thumbs { max-width: none; gap: 6px; } }
 
 /* ---- issue top: compact, one rule per break ---- */
@@ -234,3 +234,8 @@ body .wk .wk-article > .wk-item:first-child { margin-top: 16px; padding-top: 16p
   body .wk .wk-glance a { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
 }
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk .wk-head .ph__tag { letter-spacing: 0; padding: 3px 8px; }
+
+/* Landing head on /weekly and /weekly/calls: kicker and accent follow the theme. */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk .ph--landing .ph__tag { color: var(--lp-ink); }
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk .ph--landing .ph__tag::before { background: var(--lp-lime); }
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk :is(.ph a, .article-breadcrumb__curr) { color: var(--lp-ink); text-decoration-color: var(--lp-lime); }
