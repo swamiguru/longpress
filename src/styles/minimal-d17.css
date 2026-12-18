@@ -44,3 +44,6 @@ html body .masthead__inner::before, html body .masthead__inner::after { display:
 html body .masthead { background: var(--lp-ground) !important; }
 html body .masthead::after { display: none !important; }
 html body .masthead__inner { background: var(--lp-ground) !important; border-radius: 16px !important; }
+
+/* sidebar must not outgrow the main column (left a blank gap under the WhatsApp strip) */
+html body .side-latest__list li:nth-child(n+4) { display: none; }
