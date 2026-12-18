@@ -1,0 +1,40 @@
+/* D16 Accent: minimal ground, pillar colour as a ~13% tint (15% dark) plus a 4px edge.
+   Loaded last. Role tokens only, so dark mode follows the ground. */
+:root { --ac-pct: 13%; --ac-ink-soft: color-mix(in srgb, var(--lp-ink) 6%, var(--lp-ground)); }
+:root[data-theme="dark"], [data-theme="dark"] { --ac-pct: 15%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ac-pct: 15%; } }
+
+/* page glow off */
+:root, [data-theme="dark"] { --q-a1: transparent; --q-a2: transparent; --q-a3: transparent; --q-idx-a: transparent; --q-idx-b: transparent; --q-idx-c: transparent; }
+body::before, .pg--daily::before, .pg--ki::before, .fp::before { background: none !important; }
+
+/* pillar tints with a 4px edge */
+html body .column-callout, html body .related-card, html body .hp-chip--f, html body .stay-longer, html body .wa-card, html body .wa-strip {
+  background: color-mix(in srgb, var(--pc, var(--lp-teal)) var(--ac-pct), var(--lp-ground)) !important;
+  border-left: 4px solid var(--pc, var(--lp-teal)) !important;
+}
+html body .fp-fig.fp-fig--hl, html body .fp-oneline, html body .hp-fpl__rs {
+  background: color-mix(in srgb, var(--lp-fp) var(--ac-pct), var(--lp-ground)) !important;
+  color: var(--lp-ink) !important;
+  border-left: 4px solid var(--lp-fp);
+}
+html body .fp-fig--hl * { color: inherit; }
+/* inline marker: a quiet underline-weight tint, no bar */
+html body .fp-hl { background: color-mix(in srgb, var(--lp-fp) 28%, var(--lp-ground)) !important; border-left: 0; color: inherit; }
+
+/* verdict / bottom line: soft grey, ink text */
+html body .column-verdict, html body .column-verdict--buy, html body .column-verdict--wait, html body .column-verdict--skip, html body .column-tip-box {
+  background: var(--ac-ink-soft) !important; color: var(--lp-ink) !important;
+}
+html body .column-verdict__label, html body .column-verdict__note, html body .column-verdict__badge, html body .column-verdict__icon { color: var(--lp-ink) !important; }
+html body .column-verdict__label { opacity: .7; }
+
+/* Do it: outline plus lime dot */
+html body .wk-pill--do, html body .wk-st--do {
+  background: transparent !important; color: var(--lp-ink) !important; border: 1px solid var(--lp-ink) !important;
+}
+.wk-pill--do::before, .wk-st--do::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--lp-lime); margin-right: 6px; vertical-align: 1px;
+}
+html body .top5__new { background: transparent !important; color: var(--lp-ink) !important; border: 1px solid currentColor; }
