@@ -2,10 +2,10 @@
    The shell is 1320px (--shell-wide in global.css). From 1200px a page that
    uses .with-side puts a 300px sidebar beside its main column. Below 1200px
    the sidebar is hidden and the page is one column, as before.
-   Each pillar is a tinted card: a bar and chip in the pillar colour, square
-   bullets, a pill link. Text on the teal and yellow fields uses --lp-on-field,
-   which stays dark in both themes; everything else is a role token that swaps
-   per theme. Labels are 13px or more. The extra selector weight matches
+   Each pillar is a lightly tinted card: a thin bar, a soft chip, square
+   bullets and an outlined pill link in the pillar colour. Pillar text uses
+   --lp-teal-deep and --lp-fp-text, which swap per theme; fills are mixes of the
+   pillar colour into --lp-surf, so they follow the theme too. Labels are 13px or more. The extra selector weight matches
    home-top.css, whose rules sit under the same prefix. */
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
   .side-latest { display: none; }
@@ -27,21 +27,27 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
 
     .side-latest__blk {
       --pc: var(--lp-teal);
-      --pc-bg: color-mix(in srgb, var(--lp-teal) 11%, var(--lp-surf));
+      --pc-deep: var(--lp-teal-deep);
+      --pc-bg: color-mix(in srgb, var(--lp-teal) 6%, var(--lp-surf));
+      --pc-chip: color-mix(in srgb, var(--lp-teal) 17%, var(--lp-surf));
       padding: 18px 18px 16px;
       background: var(--pc-bg);
       border: 1px solid var(--q-line);
-      border-top: 6px solid var(--pc);
+      border-top: 3px solid color-mix(in srgb, var(--pc) 70%, var(--lp-surf));
       border-radius: 18px;
     }
-    .side-latest__blk--fp { --pc: var(--lp-fp); --pc-bg: var(--lp-fp-band); }
+    .side-latest__blk--fp {
+      --pc: var(--lp-fp); --pc-deep: var(--lp-fp-text);
+      --pc-bg: color-mix(in srgb, var(--lp-fp) 7%, var(--lp-surf));
+      --pc-chip: color-mix(in srgb, var(--lp-fp) 22%, var(--lp-surf));
+    }
 
     .side-latest__h {
       display: inline-flex; align-items: center;
       margin: 0 0 6px; padding: 4px 10px;
       font: 600 .8125rem/1.3 "IBM Plex Mono", ui-monospace, monospace;
       letter-spacing: .06em; text-transform: uppercase;
-      color: var(--lp-on-field); background: var(--pc);
+      color: var(--pc-deep); background: var(--pc-chip);
       border-radius: 6px;
     }
 
@@ -54,7 +60,7 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
     .side-latest__a::before {
       content: ""; grid-row: 1 / span 2;
       width: 10px; height: 10px; margin-top: .42em;
-      border-radius: 3px; background: var(--pc);
+      border-radius: 3px; background: color-mix(in srgb, var(--pc) 65%, var(--lp-surf));
       transition: transform .15s ease;
     }
     .side-latest__a:hover::before, .side-latest__a:focus-visible::before { transform: rotate(45deg) scale(1.15); }
@@ -66,10 +72,11 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
     .side-latest__all {
       display: inline-flex; align-items: center; margin-top: 8px; padding: 8px 14px;
       font: 600 .875rem/1.2 Figtree, system-ui, sans-serif;
-      color: var(--lp-on-field); background: var(--pc);
+      color: var(--pc-deep); background: transparent;
+      border: 1px solid color-mix(in srgb, var(--pc) 55%, var(--lp-surf));
       border-radius: 999px; text-decoration: none;
     }
-    .side-latest__all:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .side-latest__all:hover { background: var(--pc-chip); }
     .side-latest__all:focus-visible { outline: 2px solid var(--lp-ink); outline-offset: 2px; }
   }
 }
