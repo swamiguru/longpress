@@ -7,9 +7,9 @@
    Accent:  Saffron       #A65D46   (the one loud colour)
    Second:  Teal          #47766F   (explainers, comparisons)
 
-   Display: Figtree (D10; Archivo retired)
-   Body:    Figtree (D10; Public Sans retired)
-   Label:   IBM Plex Mono (D10; Space Grotesk retired)
+   Display: "Inter" (D10; Archivo retired)
+   Body:    "Inter" (D10; Public Sans retired)
+   Label:   "Inter" (D10; Space Grotesk retired)
 
    Legacy variable names are preserved and remapped, so no page
    template or inline style needs to change.
@@ -65,11 +65,11 @@
   --shadow-hard:     6px 6px 0 var(--ink);
 
   /* --- Type ------------------------------------------------- */
-  --sans:    "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --read:    "Source Serif 4", Georgia, serif;
+  --sans:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --read:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: var(--sans);
   --body:    var(--sans);
-  --mono:    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mono:    "Inter", system-ui, sans-serif;
 
   --display-wide:   "wdth" 125;   /* h1, wordmark, opinion heads   */
   --display-normal: "wdth" 112;   /* h2, h3, nav, buttons          */
@@ -3905,7 +3905,7 @@ a.wa-header:hover { color: #fff; }
 @media (max-width: 640px) { .hp-fp__in { padding-inline: 16px; } }
 .hp-fp .hp-fp__kick { color: #111111; }
 .hp-fp .hp-shead h2 { color: #111111; text-transform: none; font-variation-settings: "wdth" 112; letter-spacing: -.02em; }
-.hp-fp .hp-shead__sub { color: #2A2A2A; font-family: "Source Serif 4", Georgia, serif; font-size: 17px; }
+.hp-fp .hp-shead__sub { color: #2A2A2A; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; }
 .hp-fp .hp-btn { background: #F6F1E3; color: #111111; border-color: #111111; box-shadow: 3px 3px 0 #111111; }
 .hp-fp .hp-btn:hover { box-shadow: 5px 5px 0 #111111; }
 .hp-fp a:focus-visible { outline-color: #111111; }
@@ -3920,27 +3920,27 @@ a.wa-header:hover { color: #fff; }
   transition: transform .15s, box-shadow .15s;
 }
 .hp-fpl:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #111111; }
-.hp-fpl__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font: 500 14px/1.4 "IBM Plex Mono", var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #4A4A4A; }
+.hp-fpl__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font: 500 14px/1.4 "Inter", var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #4A4A4A; }
 .hp-fpl__stamp { background: #111111; color: #F6F1E3; padding: 2px 8px; }
 .hp-fpl__title { margin: 0; font-family: var(--display); font-weight: 850; font-variation-settings: "wdth" 106; font-size: clamp(24px, 3vw, 34px); line-height: 1.08; letter-spacing: -.01em; text-transform: none; color: #111111; text-wrap: balance; }
-.hp-fpl__line { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-size: 17px; line-height: 1.5; color: #333333; }
+.hp-fpl__line { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.5; color: #333333; }
 .hp-fpl__check { display: flex; flex-direction: column; border-top: 2px solid #111111; padding-top: 10px; }
-.hp-fpl__checkh { font: 600 14px/1.4 "IBM Plex Mono", var(--mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.hp-fpl__checkh { font: 600 14px/1.4 "Inter", var(--mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
 .hp-fpl__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #DEDACB; }
-.hp-fpl__who { font: 600 14px/1.35 "IBM Plex Mono", var(--mono); }
-.hp-fpl__chip { flex: none; font: 600 14px/1 "IBM Plex Mono", var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; }
+.hp-fpl__who { font: 600 14px/1.35 "Inter", var(--mono); }
+.hp-fpl__chip { flex: none; font: 600 14px/1 "Inter", var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; }
 .hp-fpl__chip--ink { background: #111111; color: #F6F1E3; }
 .hp-fpl__chip--yellow { background: #F0DB8C; color: #111111; border: 1px solid #111111; padding: 3px 6px; }
 .hp-fpl__chip--outline { border: 1px solid #111111; color: #111111; padding: 3px 6px; }
-.hp-fpl__more { font: 600 14px/1 "IBM Plex Mono", var(--mono); }
+.hp-fpl__more { font: 600 14px/1 "Inter", var(--mono); }
 
 .hp-fpo { list-style: none; margin: 0; padding: 0; border-top: 2px solid #111111; }
 .hp-fpo li { border-bottom: 2px solid #111111; }
 .hp-fpo__a { display: grid; grid-template-columns: 48px minmax(0, 1fr) 84px; gap: 12px; align-items: start; padding: 16px 0; color: #111111 !important; text-decoration: none; }
 .hp-fpo__a:hover .hp-fpo__t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.hp-fpo__n { font: 600 26px/1 "IBM Plex Mono", var(--mono); }
+.hp-fpo__n { font: 600 26px/1 "Inter", var(--mono); }
 .hp-fpo__tx { display: flex; flex-direction: column; gap: 6px; }
-.hp-fpo__cat { font: 500 14px/1.3 "IBM Plex Mono", var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #3A3A3A; }
+.hp-fpo__cat { font: 500 14px/1.3 "Inter", var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #3A3A3A; }
 .hp-fpo__t { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 104; font-size: 19px; line-height: 1.2; }
 /* Thumbnails: same shape as the Known Issue rows (.hp-kt) and lead (.hp-kf__img), in Fine Print ink. */
 .hp-fpt { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border: 2px solid #111111; background: #EAE5D6; }

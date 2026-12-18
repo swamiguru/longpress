@@ -31,11 +31,11 @@ html:not([data-lp-legacy]) {
   --lp-ph-neutral: #F1F1EA;
   --lp-ph-daily: #E8F3B0;
   --lp-idx: 22px;
-  --lp-fr: "Fraunces", "Source Serif 4", Georgia, serif;
-  --lp-fr-var: "SOFT" 30, "WONK" 1, "opsz" 144;
-  --lp-fr-calm: "SOFT" 0, "WONK" 0, "opsz" 144;
-  --lp-fr-sm: "SOFT" 30, "WONK" 1;      /* small sizes: optical size follows font-size */
-  --lp-fr-sm-calm: "SOFT" 0, "WONK" 0;
+  --lp-fr: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lp-fr-var: normal;
+  --lp-fr-calm: normal;
+  --lp-fr-sm: normal;      /* small sizes: optical size follows font-size */
+  --lp-fr-sm-calm: normal;
 }
 
 /* ---------- dark mode: same layout, role tokens swapped ---------- */
@@ -103,9 +103,9 @@ html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--abou
 html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) {
   .wa-strip, .wa-card { background: var(--lp-lime); border: 0; box-shadow: none; border-radius: 0; }
   .wa-strip__text, .wa-card__text { color: var(--lp-on-field); }
-  .wa-strip__text strong { color: var(--lp-on-field); font-family: var(--lp-display, "Fraunces", Georgia, serif); font-variation-settings: var(--lp-fr-sm-calm); font-weight: 700; letter-spacing: 0; }
-  .wa-card__heading { font-family: var(--lp-display, "Fraunces", Georgia, serif); font-variation-settings: var(--lp-fr-var); font-weight: 700; letter-spacing: 0; color: var(--lp-on-field); }
-  .wa-strip .wa-btn, .wa-card .wa-btn { background: var(--lp-block); color: #fff; border: 0; border-radius: 0; box-shadow: none; font-family: var(--mono, "IBM Plex Mono", monospace); font-weight: 600; letter-spacing: .06em; }
+  .wa-strip__text strong { color: var(--lp-on-field); font-family: var(--lp-display, "Inter", system-ui, sans-serif); font-variation-settings: var(--lp-fr-sm-calm); font-weight: 700; letter-spacing: 0; }
+  .wa-card__heading { font-family: var(--lp-display, "Inter", system-ui, sans-serif); font-variation-settings: var(--lp-fr-var); font-weight: 700; letter-spacing: 0; color: var(--lp-on-field); }
+  .wa-strip .wa-btn, .wa-card .wa-btn { background: var(--lp-block); color: #fff; border: 0; border-radius: 0; box-shadow: none; font-family: var(--mono, "Inter", system-ui, sans-serif); font-weight: 600; letter-spacing: .06em; }
   .wa-strip .wa-btn:hover, .wa-card .wa-btn:hover { transform: none; background: var(--lp-surf); color: var(--lp-ink); }
 }
 
@@ -128,7 +128,7 @@ html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--abou
 
 html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .mobile-menu-drawer {
   .mobile-drawer-header { background: #131218; border-bottom: 1px solid #34323F; }
-  .mobile-drawer-brand__title { font-family: var(--lp-fr, "Fraunces", Georgia, serif); font-variation-settings: var(--lp-fr-sm-calm, "SOFT" 0); font-weight: 700; letter-spacing: 0; color: #F6F3EA; }
+  .mobile-drawer-brand__title { font-family: var(--lp-fr, "Inter", system-ui, sans-serif); font-variation-settings: var(--lp-fr-sm-calm, "SOFT" 0); font-weight: 700; letter-spacing: 0; color: #F6F3EA; }
   .mobile-drawer-brand .word-press { color: #F6F3EA; }
   .mobile-drawer-brand__edition { font-size: 12px; color: #CDE063; }
   .mobile-drawer-close { border-radius: 0; border: 2px solid #F6F3EA; background: transparent; color: #F6F3EA; }
@@ -146,7 +146,7 @@ html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--abou
   .drawer-card__icon { border-radius: 0; background: transparent; border: 0; color: var(--card-c, #F6F3EA); }
   .drawer-card.is-active .drawer-card__icon { background: transparent; border: 0; color: var(--card-c, #CDE063); }
   .drawer-card__header { flex-wrap: wrap; justify-content: flex-start; gap: 4px 10px; }
-  .drawer-card__title { white-space: nowrap; font-family: var(--lp-fr, "Fraunces", Georgia, serif); font-variation-settings: var(--lp-fr-sm-calm, "SOFT" 0); font-weight: 700; font-size: 17px; }
+  .drawer-card__title { white-space: nowrap; font-family: var(--lp-fr, "Inter", system-ui, sans-serif); font-variation-settings: var(--lp-fr-sm-calm, "SOFT" 0); font-weight: 700; font-size: 17px; }
   .drawer-card__badge { padding: 0; border: 0; background: transparent; font-size: 11px; letter-spacing: .1em; color: var(--card-c, #B9B4C4); }
   .drawer-card__badge--brief, .drawer-card__badge--opinion, .drawer-card__badge--fp, .drawer-card__badge--desk { background: transparent; border: 0; padding: 0; }
   .drawer-card__badge--brief { color: #CDE063; }
@@ -158,12 +158,12 @@ html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--abou
 
 html:not([data-lp-legacy]) body:has(:is(.hp, .pg--daily, .pg--ki, .fp, .pg--about, .search-page, .legal, .wk)) .mobile-menu-drawer {
   .drawer-utility-item__hint { display: none; }
-  .drawer-utility-item__title { font-family: var(--lp-fr, "Fraunces", Georgia, serif); font-variation-settings: var(--lp-fr-sm-calm, "SOFT" 0); font-weight: 700; font-size: 16px; }
+  .drawer-utility-item__title { font-family: var(--lp-fr, "Inter", system-ui, sans-serif); font-variation-settings: var(--lp-fr-sm-calm, "SOFT" 0); font-weight: 700; font-size: 16px; }
   .drawer-utility-item__icon { border-radius: 0; background: transparent; border: 1.5px solid #4A4755; color: #F6F3EA; }
   .drawer-utility-item.is-active .drawer-utility-item__title { color: #CDE063; }
   .drawer-theme-card { background: #1B1A22; border: 0; border-left: 4px solid #CDE063; border-radius: 0; box-shadow: none; }
   .drawer-theme-card__icon { border-radius: 0; background: transparent; border: 0; color: #CDE063; }
-  .drawer-theme-card__title { font-family: var(--lp-fr, "Fraunces", Georgia, serif); font-variation-settings: var(--lp-fr-sm-calm, "SOFT" 0); font-weight: 700; font-size: 16px; color: #F6F3EA; }
+  .drawer-theme-card__title { font-family: var(--lp-fr, "Inter", system-ui, sans-serif); font-variation-settings: var(--lp-fr-sm-calm, "SOFT" 0); font-weight: 700; font-size: 16px; color: #F6F3EA; }
   .drawer-theme-card__status { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B9B4C4; }
   .drawer-theme-toggle-btn { background: #CDE063; color: #131218; border: 0; border-radius: 0; font: 700 12px/1 var(--mono); letter-spacing: .08em; white-space: nowrap; box-shadow: none; }
   .drawer-theme-toggle-btn:hover { background: #fff; }

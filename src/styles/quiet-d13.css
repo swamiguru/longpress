@@ -148,7 +148,7 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
   .nav { gap: 2px; }
   .nav .nav__link {
     gap: 7px; padding: 9px 13px; border: 0; border-radius: 999px; background: transparent; box-shadow: none;
-    font-family: Figtree, sans-serif; font-variation-settings: normal; font-size: .875rem; font-weight: 700;
+    font-family: "Inter", sans-serif; font-variation-settings: normal; font-size: .875rem; font-weight: 700;
     letter-spacing: 0; text-transform: none; color: var(--q-ink); transform: none;
   }
   .nav .nav__link::before { content: ""; width: 8px; height: 8px; margin: 0; border-radius: 50%; background: var(--dot); flex: none; }

@@ -8,10 +8,10 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
   .dx__shelf { list-style: none; border-bottom: 1px solid var(--q-line); }
   .shelf { margin: 10px 0; padding: 9px; border: 1px solid var(--q-line); border-radius: 12px; background: var(--q-card); }
   .shelf__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; margin-bottom: 8px; }
-  .shelf__label { margin: 0; font: 600 .8125rem/1.2 "IBM Plex Mono", var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--q-mut); }
+  .shelf__label { margin: 0; font: 600 .8125rem/1.2 "Inter", var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--q-mut); }
   .shelf__tabs { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; background: var(--q-pill); }
   .shelf__tabs[hidden] { display: none; }
-  .shelf__tab { position: relative; margin: 0; padding: 4px 10px; border: 0; border-radius: 999px; background: transparent; font: 700 .8125rem/1.2 Figtree, sans-serif; color: var(--q-soft); cursor: pointer; }
+  .shelf__tab { position: relative; margin: 0; padding: 4px 10px; border: 0; border-radius: 999px; background: transparent; font: 700 .8125rem/1.2 "Inter", sans-serif; color: var(--q-soft); cursor: pointer; }
   /* a 44px tap height without a taller control */
   .shelf__tab::after { content: ""; position: absolute; inset: -12px 0; }
   .shelf__tab[aria-selected="true"] { background: var(--q-ink); color: var(--q-ground); }
@@ -21,8 +21,8 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
   .shelf__panel.is-off { visibility: hidden; }
   .shelf__card { --pillar: #19C3AE; --on: var(--q-teal); display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 7px 9px 8px; border-top: 2px solid var(--pillar); border-radius: 8px; background: color-mix(in srgb, var(--pillar) 8%, var(--q-card)); color: var(--q-ink); text-decoration: none; }
   .shelf__card--fp { --pillar: #F5C04A; --on: var(--q-yel); }
-  .shelf__pillar { font: 600 .8125rem/1.15 "IBM Plex Mono", var(--mono); text-transform: uppercase; color: var(--on); }
-  .shelf__title { margin: 0; font-family: Figtree, sans-serif; font-variation-settings: normal; font-size: .8125rem; font-weight: 700; line-height: 1.25; letter-spacing: 0; color: var(--q-ink); }
+  .shelf__pillar { font: 600 .8125rem/1.15 "Inter", var(--mono); text-transform: uppercase; color: var(--on); }
+  .shelf__title { margin: 0; font-family: "Inter", sans-serif; font-variation-settings: normal; font-size: .8125rem; font-weight: 700; line-height: 1.25; letter-spacing: 0; color: var(--q-ink); }
   .shelf__title { display: -webkit-box; flex: none; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
   .shelf__card:hover .shelf__title { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 
@@ -80,7 +80,7 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
 /* ---------- story 01: a short standfirst, three lines at most ---------- */
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .dx {
   .dx__fy { display: block; grid-column: 1 / -1; padding: 10px 12px; border-top: 2px solid var(--lp-lime); border-radius: 12px; background: color-mix(in srgb, var(--lp-lime) 16%, var(--q-card)); }
-  .dx__fy-t { font: 400 .875rem/1.5 var(--serif, 'Source Serif 4', Georgia, serif); color: var(--lp-ink); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .dx__fy-t { font: 400 .875rem/1.5 var(--serif, "Inter", system-ui, -apple-system, "Segoe UI", sans-serif); color: var(--lp-ink); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   @media (min-width: 720px) {
     .dx__lead:has(.dx__fy) .dx__lead-fig { border-radius: 24px 24px 0 0; }
     .dx__fy--lead { padding: 14px 24px 16px; border-top-width: 3px; border-radius: 0 0 24px 24px; }

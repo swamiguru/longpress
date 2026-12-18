@@ -71,7 +71,7 @@ html:not([data-lp-legacy]) body {
     color: var(--lp-ink);
   }
   .story-rail.story-rail .rail-card__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-  .fp .story-rail.story-rail .rail-card__title { font-family: "Fraunces", Georgia, serif; font-size: 1.0625rem; }
+  .fp .story-rail.story-rail .rail-card__title { font-family: "Inter", system-ui, sans-serif; font-size: 1.0625rem; }
   .story-rail.story-rail .rail-card:hover .rail-card__title { text-decoration: underline; text-underline-offset: 3px; }
 
   /* ---- inline: moved into the article body by the script ---- */

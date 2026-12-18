@@ -19,9 +19,9 @@
   --fp-tint: rgba(60, 40, 10, .07);
   --fp-hl: #F0DB8C;
   --fp-on-hl: #111111;
-  --fp-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --fp-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --fp-display: "Figtree", system-ui, sans-serif;
+  --fp-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fp-mono: "Inter", system-ui, sans-serif;
+  --fp-display: "Inter", system-ui, sans-serif;
 
   background: var(--fp-paper);
   color: var(--fp-ink);
@@ -184,7 +184,7 @@ html:not([data-theme="dark"]) .fp-trust { color: #9B2226; }
   .fp-fig__big { width: auto; margin-bottom: 8px; font-size: 46px; }
 }
 
-/* Site-wide h1 is uppercase Figtree; Fine Print headlines are sentence case. */
+/* Site-wide h1 is uppercase "Inter"; Fine Print headlines are sentence case. */
 .fp h1, .fp h2 { text-transform: none; color: var(--fp-ink); }
 .fp-fine .fp-h2 { color: var(--fp-on-hl); }
 .fp-card__title { color: var(--fp-ink); }
@@ -216,9 +216,9 @@ html:not([data-theme="dark"]) .fp--doc {
 html:not([data-theme="dark"]):has(.fp--doc) body { background-color: #F2E8CE; }
 
 /* Story pages: newspaper and typewriter typography (11 Oct 2026).
-   Source Serif 4 (already self-hosted) for headlines, IBM Plex Mono for
+   Source Serif 4 (already self-hosted) for headlines, "Inter" for
    everything that should read as typed: labels, bylines, quotes, numbers. */
-.fp--doc .ph__title { font-family: var(--fp-serif); font-weight: 900; font-variation-settings: normal; letter-spacing: -.012em; line-height: 1.06; }
+.fp--doc .ph__title { font-family: var(--fp-serif); font-weight: 800; font-variation-settings: normal; letter-spacing: -.012em; line-height: 1.06; }
 .fp--doc .fp-h2 { font-family: var(--fp-serif); font-weight: 800; font-variation-settings: normal; letter-spacing: -.005em; }
 .fp--doc .fp-label { letter-spacing: .18em; }
 

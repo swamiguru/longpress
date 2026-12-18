@@ -20,8 +20,8 @@
 .hp .dx .dx__lead-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .hp .dx .dx__lead-num{font:600 22px/1 var(--mono);color:var(--dx-olive,#657B00)}
 .hp .dx .dx__lead .dx__tag{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lp-muted)}
-.hp .dx .dx__lead-title{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.015em}
-.hp .dx .dx__lead-take{margin:8px 0 0;font:400 16px/1.5 "Source Serif 4",Georgia,serif;color:var(--lp-ink-soft,var(--lp-muted));display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hp .dx .dx__lead-title{margin:0;font-family:"Inter", system-ui, sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.015em}
+.hp .dx .dx__lead-take{margin:8px 0 0;font:400 16px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;color:var(--lp-ink-soft,var(--lp-muted));display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hp .dx .dx__lead:hover .dx__lead-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--lp-lime)}
 
 /* Daily Five + rail: lead story (desktop: full-bleed image, title overlaid),
@@ -44,7 +44,7 @@
 .hp .dx .dx2-rc__fig{width:72px;height:72px;flex:none;border-radius:10px;overflow:hidden;background:color-mix(in srgb, var(--lp-ink) 8%, transparent)}
 .hp .dx .dx2-rc__fig img{width:100%;height:100%;object-fit:cover;display:block}
 .hp .dx .dx2-rc__t{margin:0 0 4px;font-family:var(--sans);font-weight:700;font-size:14.5px;line-height:1.3}
-.hp .dx .dx2-rc__d{margin:0 0 6px;font:400 12.5px/1.4 "Source Serif 4",Georgia,serif;color:var(--lp-ink-soft,var(--lp-muted));display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hp .dx .dx2-rc__d{margin:0 0 6px;font:400 12.5px/1.4 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;color:var(--lp-ink-soft,var(--lp-muted));display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hp .dx .dx2-rc__m{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--lp-muted)}
 
 @media(min-width:720px){
