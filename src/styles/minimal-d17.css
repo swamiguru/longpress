@@ -1,0 +1,46 @@
+/* D17 Minimal: space and type carry structure. No boxes, hairlines, shadows or glass.
+   Colour stays as dots, short bars, one underline and the D16 pillar tints.
+   Loaded last. Role tokens only, so both themes follow. */
+
+/* header: no floating glass pill */
+html body .masthead__inner { box-shadow: none !important; border: 0 !important; background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body .header-search { border: 0 !important; box-shadow: none !important; background: color-mix(in srgb, var(--lp-ink) 5%, var(--lp-ground)) !important; }
+
+/* hairlines between sections and rows off; whitespace does it */
+html body .hp-band__in, html body .hp-fp__in, html body .hp-arch-slim, html body .hp-week,
+html body .wkh__row, html body .wkh__row--lead, html body .top5__it--1, html body .footer__bottom { border: 0 !important; }
+html body .hp-band__in, html body .hp-fp__in { padding-top: clamp(40px, 6vw, 88px); }
+
+/* floating overlap cards become flat text under the picture */
+html body .hp-kf__body, html body .hp-fpl__card {
+  background: transparent !important; box-shadow: none !important; border: 0 !important;
+  border-radius: 0 !important; margin-top: 24px !important; padding-left: 0 !important; padding-right: 0 !important; transform: none !important;
+}
+html body .hp-kf__body *, html body .hp-fpl__card * { box-shadow: none; }
+html body .hp-years--days { box-shadow: none !important; }
+
+/* edition cards: no frame, no shadow */
+html body .ec, html body .ec--ki, html body .ec--fp, html body .ec__card { border: 0 !important; box-shadow: none !important; }
+html body .footer__top-btn { border: 0 !important; box-shadow: none !important; }
+
+/* sidebar panels: tint and a 4px edge only */
+html body .side-latest__blk { border: 0 !important; border-left: 4px solid var(--pc, var(--lp-teal)) !important; border-radius: 0 16px 16px 0 !important; box-shadow: none !important; }
+html body .side-latest__blk--ki { --pc: var(--lp-teal); }
+html body .side-latest__blk--fp { --pc: var(--lp-fp); }
+html body .side-latest__h { background: transparent !important; }
+html body .side-latest__all { border: 0 !important; border-bottom: 2px solid var(--pc, var(--lp-teal)) !important; border-radius: 0 !important; background: transparent !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+/* generous reading rhythm */
+html body .top5__grid { gap: clamp(28px, 3.2vw, 48px); }
+
+/* header glass layers: flat ground, no sheen */
+html body .masthead__inner::before { background: var(--lp-ground) !important; box-shadow: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body .masthead__inner::after { display: none !important; }
+/* flattened cards align with the picture edge */
+html body .hp-kf__body, html body .hp-fpl__card { margin-left: 0 !important; margin-right: 0 !important; }
+
+/* header: solid ground bar, glass layers removed entirely */
+html body .masthead__inner::before, html body .masthead__inner::after { display: none !important; content: none !important; }
+html body .masthead { background: var(--lp-ground) !important; }
+html body .masthead::after { display: none !important; }
+html body .masthead__inner { background: var(--lp-ground) !important; border-radius: 16px !important; }
