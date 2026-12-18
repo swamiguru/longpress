@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import WhatsAppCta from '../components/WhatsAppCta.astro';
 import EvergreenCarousel from '../components/EvergreenCarousel.astro';
+import LatestSidebar from '../components/LatestSidebar.astro';
 import { getResponsiveImage } from '../lib/images';
 import { getArticleReadingTime } from '../lib/readingTime';
 import { stripLinks } from '../lib/text/inline.mjs';
@@ -133,6 +134,8 @@ import '../styles/home-top.css';
   </nav>
 
   <!-- 1. Top five -->
+  <div class="with-side">
+  <div class="with-side__main">
   <section class="top5" aria-label="Latest from Long Press" id="section-top-five">
     <ol class="top5__grid">
       {top.map((c, i) => (
@@ -153,6 +156,9 @@ import '../styles/home-top.css';
     </ol>
     <div class="top5__wa"><WhatsAppCta variant="strip" location="home_after_five" /></div>
   </section>
+  </div>
+  <LatestSidebar />
+  </div>
 
   <!-- 3. Known Issue -->
   {featured && featuredImg && (

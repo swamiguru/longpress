@@ -1,0 +1,57 @@
+/* Desktop sidebar and the wider page shell (18 Dec 2026).
+   The shell is 1320px (--shell-wide in global.css). From 1200px a page that
+   uses .with-side puts a 300px sidebar beside its main column. Below 1200px
+   the sidebar is hidden and the page is one column, as before.
+   Role tokens only; labels are 13px or more. The extra selector weight
+   matches home-top.css, whose rules sit under the same prefix. */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
+  .side-latest { display: none; }
+
+  @media (min-width: 1200px) {
+    .with-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      align-items: start;
+      max-width: var(--shell-wide);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+    .with-side > .with-side__main { min-width: 0; }
+    .with-side .top5, .with-side .with-side__main > :is(section, div) { max-width: none; }
+    .with-side .top5 { padding-inline: 0; }
+
+    .side-latest {
+      display: block;
+      position: sticky;
+      top: 96px;
+      margin: 16px 0 24px 28px;
+      padding-left: 28px;
+      border-left: 1px solid var(--q-line);
+    }
+    .side-latest__blk + .side-latest__blk { margin-top: 32px; }
+    .side-latest__h {
+      display: flex; align-items: center; gap: 8px;
+      margin: 0 0 4px;
+      font: 600 .8125rem/1.3 "IBM Plex Mono", ui-monospace, monospace;
+      letter-spacing: .05em; text-transform: uppercase; color: var(--lp-ink);
+    }
+    .side-latest__h::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--lp-teal); }
+    .side-latest__blk--fp .side-latest__h::before { background: var(--lp-fp); }
+    .side-latest__list { list-style: none; margin: 0; padding: 0; }
+    .side-latest__list li + li { border-top: 1px solid var(--q-line); }
+    .side-latest__a { display: block; padding: 12px 0; color: var(--lp-ink); text-decoration: none; }
+    .side-latest__a:focus-visible { outline: 2px solid var(--lp-ink); outline-offset: 2px; }
+    .side-latest__t {
+      display: block;
+      font: 700 1rem/1.3 "Fraunces", Georgia, serif;
+      color: var(--lp-ink);
+    }
+    .side-latest__a:hover .side-latest__t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+    .side-latest__d { display: block; margin-top: 4px; font: 400 .8125rem/1.3 "IBM Plex Mono", ui-monospace, monospace; color: var(--lp-muted); }
+    .side-latest__all {
+      display: inline-block; margin-top: 4px;
+      font: 600 .875rem/1.3 Figtree, system-ui, sans-serif; color: var(--lp-ink);
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+  }
+}

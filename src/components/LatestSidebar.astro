@@ -1,0 +1,48 @@
+---
+/**
+ * Desktop sidebar: the five newest Known Issue columns and the five newest
+ * Fine Print explainers. Text only (title and date), so it adds no images and
+ * no layout shift. Shown from 1200px up (side-latest.css); below that the same
+ * stories are already in the page. Titles, dates and URLs come from the content
+ * collections at build time.
+ */
+import { getCollection } from 'astro:content';
+import '../styles/side-latest.css';
+
+const day = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+const ki = (await getCollection('stories', ({ data }) => !data.draft && data.category === 'known-issue'))
+  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf())
+  .slice(0, 5)
+  .map((s) => ({ href: `/${s.data.slug}`, title: s.data.title, date: s.data.published }));
+
+const fp = (await getCollection('finePrint', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf() || b.data.lastChecked.valueOf() - a.data.lastChecked.valueOf())
+  .slice(0, 5)
+  .map((f) => ({ href: `/fine-print/${f.data.slug}`, title: f.data.title, date: f.data.published }));
+
+const blocks = [
+  { key: 'ki', label: 'Latest Known Issue', all: '/known-issue', allLabel: 'All Known Issue', items: ki },
+  { key: 'fp', label: 'Latest Fine Print', all: '/fine-print', allLabel: 'All Fine Print', items: fp },
+].filter((b) => b.items.length > 0);
+---
+{blocks.length > 0 && (
+  <aside class="side-latest" aria-label="Latest Known Issue and Fine Print">
+    {blocks.map((b) => (
+      <section class={`side-latest__blk side-latest__blk--${b.key}`} aria-labelledby={`side-${b.key}-h`}>
+        <h2 id={`side-${b.key}-h`} class="side-latest__h">{b.label}</h2>
+        <ol class="side-latest__list">
+          {b.items.map((it, i) => (
+            <li>
+              <a class="side-latest__a" href={it.href} id={`side-${b.key}-${i + 1}`}>
+                <span class="side-latest__t">{it.title}</span>
+                <time class="side-latest__d" datetime={it.date.toISOString()}>{day.format(it.date)}</time>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <a class="side-latest__all" href={b.all}>{b.allLabel} &rarr;</a>
+      </section>
+    ))}
+  </aside>
+)}

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LatestSidebar from '../../components/LatestSidebar.astro';
 import { WEEKLY, CALLS, CALLS_PATH, weeklyDate } from '../../lib/weekly';
 import '../../styles/chrome-d7.css';
 import '../../styles/pillar-d7.css';
@@ -16,6 +17,8 @@ const issues = (await getCollection('weekly', ({ data }) => !data.draft))
   imageAlt={`${WEEKLY.name}: buy, wait, skip or do it`}
   wide
 >
+  <div class="with-side">
+  <div class="with-side__main">
   <div class="wk">
     <header class="ph ph--landing">
       <span class="ph__tag">One issue a week</span>
@@ -49,5 +52,8 @@ const issues = (await getCollection('weekly', ({ data }) => !data.draft))
         ))}
       </ol>
     )}
+  </div>
+  </div>
+  <LatestSidebar />
   </div>
 </BaseLayout>

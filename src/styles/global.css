@@ -80,7 +80,7 @@
 
   --measure: 68ch;
   --shell: 840px;
-  --shell-wide: 1040px;
+  --shell-wide: 1320px;
 
   /* Square corners are the house style. Radius lives on the app
      tile only — these stay at 0 so legacy var() refs go square. */
