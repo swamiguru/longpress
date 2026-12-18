@@ -20,5 +20,22 @@
       "colours": "violet #5B4B9A, peach #F4B393, lime #CDE063 on exactly one element",
       "subject": "A close view of a hand turning a plain metal window catch to close a casement window, the window frame painted lime, the glass reflecting nothing. Cropped by the top and right edges, with the hand and catch in the upper right and plain peach wall to the left."
     }
+  ],
+  "vivo-v80-fe-aadhaar-email-sim-binding": [
+    {
+      "treatment": "misprint",
+      "colours": "ink navy #1B2A49, cream #F3EEE1, lime #CDE063 on exactly one element",
+      "subject": "A close view of the edge of a plain unbranded handset with its SIM tray pulled out. The tray holds one small card painted lime and its second slot is empty. A steel ejector pin lies beside it. Subject in the upper right two thirds of the frame on a navy surface, no screen visible."
+    },
+    {
+      "treatment": "cutout",
+      "colours": "mustard #D9A441, charcoal #2B2B2B, lime #CDE063 on exactly one element",
+      "subject": "A plain cream paper envelope standing upright against a stack of identical grey envelopes, its open top flap lined in lime, the stamp corner bare. Placed in the upper right two thirds on a mustard backdrop, with calm empty space to the left."
+    },
+    {
+      "treatment": "flash",
+      "colours": "plum #6B2D5C, pale blue #BFD8E8, lime #CDE063 on exactly one element",
+      "subject": "Two identical compact unbranded handsets photographed from the back on a workbench. The right one is raised on a stack of three thick grey paving slabs, the top slab painted lime, the left one sits on the bench. Upper right two thirds, no screens, no hands."
+    }
   ]
 }
