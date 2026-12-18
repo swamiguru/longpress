@@ -7,8 +7,8 @@
      Fine Print  yellow #F5C04A  (warm; band #FAEBC6, card #FDF6E3)
    Lime and teal never carry small text on a light ground (1.25:1 and
    2.1:1 on white). They are fields, bars, underlines and buttons.
-   Display face: Fraunces. Standfirsts stay Source Serif 4, UI Figtree,
-   labels IBM Plex Mono. One numeral size everywhere: --lp-idx.
+   Display face: "Inter". Standfirsts stay Source Serif 4, UI "Inter",
+   labels "Inter". One numeral size everywhere: --lp-idx.
    Scoped to .hp and to the masthead on pages that contain .hp.
    ============================================================ */
 
@@ -18,11 +18,11 @@ html:not([data-lp-legacy]) .hp {
   /* ---------- shared bits ---------- */
   .hp-btn {
     background: transparent; color: var(--lp-ink); border: 2px solid var(--lp-line); box-shadow: none;
-    font-family: Figtree, sans-serif; font-weight: 800; letter-spacing: .06em;
+    font-family: "Inter", sans-serif; font-weight: 800; letter-spacing: .06em;
   }
   .hp-btn:hover { transform: none; box-shadow: none; background: var(--lp-lime); }
   .hp-shead h2 { font-family: var(--lp-fr); font-variation-settings: var(--lp-fr-var); font-weight: 700; letter-spacing: -.012em; line-height: 1; }
-  .hp-shead__sub { font-family: "Source Serif 4", Georgia, serif; font-size: 18px; line-height: 1.5; color: var(--lp-muted); max-width: 50ch; }
+  .hp-shead__sub { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.5; color: var(--lp-muted); max-width: 50ch; }
   .hp-kick { font-weight: 600; font-size: 14px; letter-spacing: .08em; }
 
   /* ---------- 1. Today's Five: head ---------- */
@@ -43,7 +43,7 @@ html:not([data-lp-legacy]) .hp {
   .hp-term .hp-term__go {
     grid-area: go; display: inline-flex; width: auto; min-height: 0; padding: 10px 14px; margin-top: 12px; justify-self: stretch; justify-content: center;
     background: var(--lp-lime); color: var(--lp-on-field); border: 0;
-    font: 800 12px/1 Figtree, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+    font: 800 12px/1 "Inter", sans-serif; letter-spacing: .06em; text-transform: uppercase;
   }
   .hp-term .hp-term__go:hover { background: var(--lp-block); color: var(--lp-lime); }
   .hp-term .hp-labels {
@@ -78,7 +78,7 @@ html:not([data-lp-legacy]) .hp {
   .hp-daily .hp-tile__tx { order: 3; position: static; padding: 0; }
   .hp-daily .hp-tile__num {
     display: block; width: auto; height: auto; padding: 0; border-radius: 0; background: transparent; box-shadow: none;
-    font: 600 var(--lp-idx)/1 "IBM Plex Mono", var(--mono); letter-spacing: .02em; color: var(--lp-olive);
+    font: 600 var(--lp-idx)/1 "Inter", var(--mono); letter-spacing: .02em; color: var(--lp-olive);
   }
   .hp-daily .hp-tag { background: var(--lp-block); color: #FFFFFF; font-weight: 600; padding: 3px 9px; }
   .hp-daily .hp-tag--op { background: var(--lp-lime); color: var(--lp-on-field); }
@@ -101,7 +101,7 @@ html:not([data-lp-legacy]) .hp {
   .hp-daily .hp-tile--lead .hp-tile__top { padding-top: 0; border-top: 0; margin-bottom: 14px; justify-content: flex-start; gap: 12px; }
   .hp-daily .hp-tile--lead .hp-tile__title { font-size: clamp(28px, 6vw, 52px); line-height: 1.02; -webkit-line-clamp: 4; letter-spacing: -.012em; font-variation-settings: var(--lp-fr-var); }
   .hp-daily .hp-tile--lead .hp-tile__a:hover .hp-tile__title { text-decoration: none; }
-  .hp-daily .hp-tile__you { max-width: 46ch; margin-top: 14px; color: var(--lp-muted); font-family: "Source Serif 4", Georgia, serif; font-size: 18px; line-height: 1.5; -webkit-line-clamp: 3; }
+  .hp-daily .hp-tile__you { max-width: 46ch; margin-top: 14px; color: var(--lp-muted); font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.5; -webkit-line-clamp: 3; }
   .hp-daily .hp-tile__you b { color: var(--lp-olive); font-weight: 600; letter-spacing: .08em; margin-bottom: 6px; }
   @media (min-width: 720px) {
     .hp-daily .hp-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; gap: 40px 24px; }
@@ -115,7 +115,7 @@ html:not([data-lp-legacy]) .hp {
   .hp-arch { border-top: 3px solid var(--lp-line); }
   .hp-arch > li + li .hp-ai { border-left-color: var(--lp-rule); }
   .hp-ai { border-bottom-color: var(--lp-rule); }
-  .hp-ai__date b { font: 600 var(--lp-idx)/1 "IBM Plex Mono", var(--mono); letter-spacing: .02em; color: var(--lp-olive); }
+  .hp-ai__date b { font: 600 var(--lp-idx)/1 "Inter", var(--mono); letter-spacing: .02em; color: var(--lp-olive); }
   .hp-ai__date span { font-weight: 500; color: var(--lp-muted); }
   .hp-ai__t { font-family: var(--lp-fr); font-variation-settings: var(--lp-fr-sm); font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: 0; color: var(--lp-ink); }
   .hp-ai:hover .hp-ai__t { color: var(--lp-ink); }
@@ -141,21 +141,21 @@ html:not([data-lp-legacy]) .hp {
   .hp-chip { background: var(--lp-block); color: var(--lp-teal); border: 1.5px solid var(--lp-teal); font-weight: 600; }
   .hp-chip--f { background: var(--lp-teal); color: var(--lp-on-field); }
   .hp-years { background: var(--lp-block); border: 2px solid var(--lp-teal); color: var(--lp-teal); }
-  .hp-years b, .hp-years--days b { font: 600 var(--lp-idx)/1 "IBM Plex Mono", var(--mono); letter-spacing: .02em; }
+  .hp-years b, .hp-years--days b { font: 600 var(--lp-idx)/1 "Inter", var(--mono); letter-spacing: .02em; }
   .hp-years span { color: #C9C4D6; }
   .hp-kf__body {
     position: relative; z-index: 2; box-sizing: border-box; width: calc(100% - 28px); margin: -96px 0 0 28px; padding: 24px 26px;
     background: var(--lp-tint-ki); border: 2px solid var(--lp-teal); border-top: 8px solid var(--lp-teal); box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
   }
   .hp-kf__title { font-family: var(--lp-fr); font-variation-settings: var(--lp-fr-var); font-weight: 700; font-size: clamp(26px, 4.4vw, 44px); line-height: 1.06; letter-spacing: -.012em; color: var(--lp-ink); }
-  .hp-kf__desc { font-family: "Source Serif 4", Georgia, serif; font-size: 18px; color: var(--lp-muted); }
+  .hp-kf__desc { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 18px; color: var(--lp-muted); }
   .hp-kf__foot { border-top-color: #BFE6E0; color: var(--lp-muted); }
   .hp-kf__foot b { color: var(--lp-ink); }
   .hp-kf:hover .hp-kf__foot b { text-decoration: underline; text-decoration-color: var(--lp-teal); text-decoration-thickness: 3px; text-underline-offset: 4px; }
   .hp-ke__label { color: #C9C4D6; font-weight: 600; }
   .hp-kr { border-top-color: #3A3844; }
   .hp-kd { color: #C9C4D6; font-weight: 500; }
-  .hp-kd b { font: 600 var(--lp-idx)/1 "IBM Plex Mono", var(--mono); letter-spacing: .02em; color: var(--lp-teal); margin-bottom: 5px; }
+  .hp-kd b { font: 600 var(--lp-idx)/1 "Inter", var(--mono); letter-spacing: .02em; color: var(--lp-teal); margin-bottom: 5px; }
   .hp-kr__t { font-family: var(--lp-fr); font-variation-settings: var(--lp-fr-sm); font-weight: 700; font-size: 19px; line-height: 1.22; color: #FFF9EA; }
   .hp-kr:hover .hp-kr__t { color: #FFFFFF; text-decoration-color: var(--lp-teal); }
   .hp-kr__tags { color: #C9C4D6; }
@@ -190,7 +190,7 @@ html:not([data-lp-legacy]) .hp {
   .hp-fpl__chip--yellow { background: var(--lp-fp); }
   .hp-fpl__chip--ink { background: var(--lp-block); color: #FFFFFF; }
   .hp-fpl__row { border-bottom-color: var(--fp-rule, #E8DDBE); }
-  .hp-fpo__n { font: 600 var(--lp-idx)/1 "IBM Plex Mono", var(--mono); letter-spacing: .02em; }
+  .hp-fpo__n { font: 600 var(--lp-idx)/1 "Inter", var(--mono); letter-spacing: .02em; }
   .hp-fpo__t { font-family: var(--lp-fr); font-variation-settings: var(--lp-fr-sm-calm); font-weight: 700; font-size: 21px; line-height: 1.18; letter-spacing: 0; }
   .hp-fpt { background: var(--lp-fp-band); }
 }

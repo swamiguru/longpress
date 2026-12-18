@@ -1,8 +1,6 @@
 /* ============================================================
-   D10 type pass (13 Nov 2026)
-   One sans (Figtree), one display serif (Fraunces), one reading serif
-   (Source Serif 4), one mono (IBM Plex Mono). Archivo, Public Sans and
-   Space Grotesk are retired.
+   D10 type pass (13 Nov 2026), superseded by D15 (18 Dec 2026) below:
+   one family, Inter. Size, 13px floor and guard rules from D10 still apply.
    Long reading is 19px in Known Issue and Fine Print, 18px in Daily Five.
    Labels never go below 13px. Sizes are in rem so browser text settings apply.
    The extra "body" in the guard lifts these above the D7/D8 page rules,
@@ -49,3 +47,25 @@ html:not([data-lp-legacy]) body :is(
   .about-pillar-card__eyebrow, .about-profile__byline, .legal__updated,
   .issue-jump-bar__label, .daily-featured__fourpart dt, .hp-dateline em
 ) { font-size: .8125rem !important; }
+
+
+/* ============================================================
+   D15 (18 Dec 2026): one family.
+   Inter (variable, opsz + wght) replaces Figtree, Fraunces, Source Serif 4
+   and IBM Plex Mono. Every role token (--sans, --read, --display, --mono,
+   --lp-fr, --fp-*) now resolves to Inter, so the old role names still work.
+   Labels are caps + tracking in Inter, not mono. Sizes and the 13px floor
+   are unchanged from D10.
+   ============================================================ */
+html { font-optical-sizing: auto; }
+html:not([data-lp-legacy]) body {
+  font-feature-settings: "cv11", "ss03"; /* single-storey a, round quotes: the look approved in the mockup */
+}
+/* Large headlines tighten up; small ones keep their own tracking */
+html:not([data-lp-legacy]) body :is(h1, h2) { letter-spacing: -.022em; }
+/* Numbers that used to sit in a mono face keep their columns */
+html:not([data-lp-legacy]) body :is(
+  .wk-num, .wk-ahead__d, .wk-figure__big, .hp-years b, .hp-ai__date b, .hp-kd b,
+  .hp-fpo__n, .hp-fpl__chip, .fp-receipt, .fp-receipt__amt, .fp-fig__big,
+  .ec__meta, .dx__tag, .top5__meta
+) { font-variant-numeric: tabular-nums lining-nums; }

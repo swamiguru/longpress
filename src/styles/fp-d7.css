@@ -2,8 +2,8 @@
    FINE PRINT, DIRECTION D7 (10 Nov 2026)
    Extends pillar-d7.css (yellow --pc). /fine-print and /fine-print/<slug>.
    Light mode only. White ground, cream cards (#FDF6E3), warm yellow
-   (#F5C04A) as field, bar and highlighter behind ink text. Fraunces for
-   headlines; Source Serif 4 body and IBM Plex Mono labels stay.
+   (#F5C04A) as field, bar and highlighter behind ink text. "Inter" for
+   headlines; Source Serif 4 body and "Inter" labels stay.
    The old paper ground (#F6F1E3 / #F2E8CE) and straw (#F0DB8C) are retired
    on light mode. The footer and header are the shared ink chrome.
    ============================================================ */
@@ -39,7 +39,7 @@ html:not([data-lp-legacy]) .fp {
   .ph--landing .ph__title::before { display: none; }
   .ph--landing .ph__title { display: block; }
   .ph--landing .ph__title .fp-star, .ph--landing .ph__title svg { display: none; }
-  .ph--landing .ph__stand { margin: 16px 0 0; max-width: 62ch; font: 400 19px/1.55 "Source Serif 4", Georgia, serif; color: var(--lp-muted); }
+  .ph--landing .ph__stand { margin: 16px 0 0; max-width: 62ch; font: 400 19px/1.55 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--lp-muted); }
   .ph--landing .ph__stand .fp-hl { background: var(--lp-fp); padding: 0 .18em; }
   .ph--landing .ph__promise { margin: 14px 0 0; font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lp-muted); }
 
