@@ -637,6 +637,17 @@
 
     if (!input || !dropdown || !resultsContainer) return;
 
+    // On wide screens the search is a 40px round button and the input inside it is only a few
+    // pixels wide, so a click on the icon never reached the input and nothing opened.
+    // Any click on the form now focuses the input; focus-within does the expanding.
+    if (form) {
+      form.addEventListener('click', function () {
+        if (document.activeElement !== input) {
+          try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+        }
+      });
+    }
+
     // Fetch archive index lazily
     async function loadIndex() {
       if (searchData || isLoading) return;
