@@ -70,5 +70,9 @@
   "bank-debit-hold-mule-accounts": {
     "hero": "a sturdy wooden drawer pulled half open with a heavy padlock hanging from its handle and a small hourglass standing on top of the drawer, the padlock filled yellow",
     "body": "a large hourglass beside a small brass key lying on a wooden table, with only a thin stream of sand left in the top bulb, the key filled yellow"
+  },
+  "bank-sms-alerts-500": {
+    "hero": "a small brass counter bell with its striker lifted off and lying beside it, next to a short stack of small coins, the bell filled yellow",
+    "body": "an open metal mailbox with its flag raised and one blank envelope standing inside, the envelope filled yellow"
   }
 }
