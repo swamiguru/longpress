@@ -8,7 +8,7 @@ import '../styles/type-d10.css';
 import '../styles/quiet-d13.css';
 import '../styles/accent-d16.css';
 import '../styles/minimal-d17.css';
-import '../styles/header-a.css';
+import '../styles/header-ink.css';
 import Logo from '../components/Logo.astro';
 import Dateline from '../components/Dateline.astro';
 import HoldReveal from '../components/HoldReveal.astro';
@@ -288,6 +288,7 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
          so a visitor's IP address is not sent to Google before they can consent.
          Regenerate with the Fontsource packages if the type system changes. -->
     <link rel="preload" href="/fonts/inter-latin-opsz-normal.2870bcb8.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
 
     <link rel="alternate" type="application/rss+xml" title="Long Press" href="/rss.xml" />
@@ -370,14 +371,6 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
                   Our Call
                 </a>
                 <a
-                  href="/weekly/calls"
-                  class:list={['nav__link', { 'is-active': isRecordActive }]}
-                  aria-current={isRecordActive ? 'page' : undefined}
-                  id="nav-record"
-                >
-                  The record
-                </a>
-                <a
                   href="/known-issue"
                   class:list={['nav__link', { 'is-active': isKnownIssueActive }]}
                   aria-current={isKnownIssueActive ? 'page' : undefined}
@@ -394,6 +387,14 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
                   id="nav-fine-print"
                 >
                   Fine Print
+                </a>
+                <a
+                  href="/weekly/calls"
+                  class:list={['nav__link', { 'is-active': isRecordActive }]}
+                  aria-current={isRecordActive ? 'page' : undefined}
+                  id="nav-record"
+                >
+                  The record
                 </a>
                 <a
                   href="/about"
