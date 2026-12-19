@@ -239,3 +239,72 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk .wk-head .ph__tag { letter-
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk .ph--landing .ph__tag { color: var(--lp-ink); }
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk .ph--landing .ph__tag::before { background: var(--lp-lime); }
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .wk :is(.ph a, .article-breadcrumb__curr) { color: var(--lp-ink); text-decoration-color: var(--lp-lime); }
+
+/* ---- D18 call stamps: the call is the biggest thing in a story ----
+   Role tokens only. All call text is --lp-ink at full strength. Colour is an edge or an
+   underline, never a field behind text, so it stays inside D16 and D17. */
+html body .wk-stamp { display: flex; flex-direction: column; gap: 8px; align-self: start; }
+html body .wk-stamp__lab { font-family: "Inter", system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1; color: var(--lp-ink); }
+html body .wk-stamp__verb {
+  display: inline-block; width: fit-content; font-family: "Inter", system-ui, sans-serif; font-weight: 800;
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); line-height: 1; letter-spacing: -.035em; color: var(--lp-ink);
+  padding-bottom: .1em; border-bottom: .14em solid var(--lp-ink);
+}
+html body .wk-stamp--do .wk-stamp__verb { border-bottom-color: var(--lp-lime); }
+html body .wk-stamp--skip .wk-stamp__verb { border-bottom-width: .05em; }
+html body .wk-stamp--wait .wk-stamp__verb { border-bottom-style: dashed; border-bottom-width: .08em; }
+
+/* homepage: lead row full width, the other stories side by side */
+html body .wkh__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 56px); }
+html body .wkh__row--lead { grid-column: 1 / -1; }
+html body .wkh__row a { grid-template-columns: 176px minmax(0, 1fr) 200px; grid-template-areas: "stamp tx thumb"; column-gap: 28px; padding: 26px 0; align-items: start; }
+html body .wkh__row:not(.wkh__row--lead) a { grid-template-columns: minmax(0, 1fr) 112px; grid-template-areas: "stamp stamp" "tx thumb"; row-gap: 14px; padding: 22px 0; }
+html body .wkh__row a > .wk-stamp { grid-area: stamp; }
+html body .wkh__row a > .wkh__tx { display: block; grid-area: tx; }
+html body .wkh__row a > .wkh__thumb { grid-area: thumb; width: 100%; max-width: 200px; }
+html body .wkh__row:not(.wkh__row--lead) .wk-stamp__verb { font-size: clamp(1.875rem, 1.4rem + 1.4vw, 2.5rem); }
+html body .wkh__meta { font-family: "Inter", system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--lp-ink); margin-bottom: 8px; }
+html body .wkh__h { color: var(--lp-ink); font-weight: 700; }
+html body .wkh__row--lead .wkh__h { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; }
+html body .wkh__row:not(.wkh__row--lead) .wkh__h { font-size: 1.375rem; line-height: 1.2; }
+html body .wkh__call { color: var(--lp-ink); font-size: 1.0625rem; line-height: 1.5; margin: 0 0 12px; max-width: 52ch; }
+html body .wkh__fig { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
+html body .wkh__fig b { font-family: "Inter", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1; letter-spacing: -.03em; color: var(--lp-ink); }
+html body .wkh__fig span { font-family: "Inter", system-ui, sans-serif; font-size: 0.9375rem; color: var(--lp-ink); max-width: 28ch; }
+html body .hp-week__line { margin: 22px 0 0; font-size: 1rem; color: var(--lp-ink); }
+@media (max-width: 860px) {
+  html body .wkh__list { grid-template-columns: minmax(0, 1fr); }
+  html body .wkh__row a, html body .wkh__row:not(.wkh__row--lead) a { grid-template-columns: minmax(0, 1fr) 96px; grid-template-areas: "stamp thumb" "tx tx"; column-gap: 16px; row-gap: 12px; padding: 20px 0; }
+  html body .wkh__row a > .wkh__thumb { max-width: 96px; width: 96px; }
+}
+
+/* issue page: outline numeral, three beats that get louder, then the call block */
+html body .wk .wk-num { font-weight: 800; font-size: clamp(2.5rem, 1.6rem + 4vw, 4rem); line-height: .9; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--lp-ink); }
+html body .wk .wk-item__top { align-items: flex-end; }
+html body .wk .wk-beat--said p { font-size: 1.0625rem; line-height: 1.6; color: var(--lp-ink); border-left: 3px solid var(--lp-line); padding-left: 14px; }
+html body .wk .wk-beat--showed .wk-catches li { font-size: 1.1875rem; line-height: 1.6; color: var(--lp-ink); }
+html body .wk .wk-callblk {
+  position: relative; overflow: hidden; margin: 30px 0 16px; padding: 24px 28px 22px;
+  background: color-mix(in srgb, var(--lp-ink) 6%, var(--lp-ground)); color: var(--lp-ink);
+  border-left: 8px solid var(--lp-ink); border-radius: 0 18px 18px 0;
+}
+html body .wk .wk-callblk--do { background: var(--lp-tint-daily); border-left-color: var(--lp-lime); }
+html body .wk .wk-callblk--skip { border-left-width: 4px; }
+html body .wk .wk-callblk--wait { border-left-style: dashed; }
+html body .wk .wk-callblk > *:not(.wk-callblk__ghost) { position: relative; }
+html body .wk .wk-callblk__ghost {
+  position: absolute; right: -6px; bottom: -.14em; font-family: "Inter", system-ui, sans-serif; font-weight: 800;
+  font-size: clamp(7rem, 22vw, 14rem); line-height: .8; letter-spacing: -.05em; color: var(--lp-ink); opacity: .06;
+  pointer-events: none; user-select: none; white-space: nowrap;
+}
+html body .wk .wk-callblk__lab { color: var(--lp-ink); margin: 0 0 4px; }
+html body .wk .wk-callblk__verb { font-family: "Inter", system-ui, sans-serif; font-weight: 800; font-size: clamp(3rem, 2rem + 5vw, 5.25rem); line-height: .95; letter-spacing: -.04em; margin: 4px 0 10px; color: var(--lp-ink); }
+html body .wk .wk-callblk__act { font-family: "Inter", system-ui, sans-serif; font-weight: 500; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.4; max-width: 36ch; margin: 0; color: var(--lp-ink); }
+html body .wk .wk-callblk__st { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 20px 0 0; font-family: "Inter", system-ui, sans-serif; font-size: 0.9375rem; color: var(--lp-ink); }
+html body .wk .wk-callblk__st a { color: var(--lp-ink); text-underline-offset: 3px; }
+html body .wk .wk-chip { font-weight: 700; font-size: 0.8125rem; letter-spacing: .05em; text-transform: uppercase; border: 1.5px solid var(--lp-ink); border-radius: 999px; padding: 3px 10px; color: var(--lp-ink); }
+html body .wk .wk-chip--held { background: var(--lp-lime); border-color: var(--lp-lime); color: var(--lp-on-field); }
+html body .wk .wk-chip--wrong { background: var(--lp-ink); color: var(--lp-ground); }
+html body .wk .wk-block--change { border-left-width: 4px; }
+html body .wk .wk-block--change .wk-label, html body .wk .wk-block--change p { color: var(--lp-ink); }
+@media (max-width: 640px) { html body .wk .wk-callblk { padding: 20px 18px 18px; } }

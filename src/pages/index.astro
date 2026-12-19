@@ -362,16 +362,20 @@ import '../styles/home-top.css';
           <p class="wkh__kick">{WEEKLY.name} &middot; Issue {String(latest.data.issue).padStart(2, '0')} &middot; <time datetime={latest.data.published.toISOString()}>{weeklyDate.format(latest.data.published)}</time></p>
           <h2 id="our-call-heading" class="wkh__title"><a href={weeklyHref}>{latest.data.title}</a></h2>
           <p class="wkh__stand">{latest.data.standfirst}</p>
-          <p class="hp-week__line">{WEEKLY.line}</p>
         </header>
         <ol class="wkh__list">
           {latest.data.items.map((it, i) => (
             <li class:list={['wkh__row', { 'wkh__row--lead': i === 0 }]}>
               <a href={`${WEEKLY.path}/${latest.data.slug}#story-${i + 1}`}>
-                                <span class="wkh__tx">
-                  <span class="wkh__meta"><span class={`wk-pill wk-pill--${it.call}`}>{CALLS[it.call].label}</span><span>{it.region === 'india' ? 'India' : 'Global'}</span></span>
+                <span class={`wk-stamp wk-stamp--${it.call}`}>
+                  <span class="wk-stamp__lab">The call</span>
+                  <span class="wk-stamp__verb">{CALLS[it.call].label}</span>
+                </span>
+                <span class="wkh__tx">
+                  <span class="wkh__meta"><span>{it.region === 'india' ? 'India' : 'Global'}</span></span>
                   <h3 class="wkh__h">{it.heading}</h3>
                   <p class="wkh__call">{it.callNote}</p>
+                  <span class="wkh__fig"><b>{it.figure.big}</b><span>{it.figure.label}</span></span>
                 </span>
                 {it.image && (
                   <img class="wkh__thumb" src={it.image.replace(/\.webp$/, '-640w.webp')} width="640" height="640" alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
@@ -380,6 +384,7 @@ import '../styles/home-top.css';
             </li>
           ))}
         </ol>
+        <p class="hp-week__line">{WEEKLY.line}</p>
         <p class="wkh__more"><a href={`${WEEKLY.path}/${latest.data.slug}`} id="link-read-full-issue">Read the full issue &rarr;</a> <a href={CALLS_PATH}>Every call, and whether it held</a></p>
       </div>
     </section>
