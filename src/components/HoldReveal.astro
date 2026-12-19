@@ -1,0 +1,56 @@
+---
+// Header C: the line that appears when the logo mark is held. Logo.astro fires
+// "lp-hold-reveal"; this shows a small note under the header for a few seconds.
+// The same sentence is plain text on /about, so nothing depends on the hold.
+---
+<p class="lp-reveal" id="lp-reveal" role="status" aria-live="polite"></p>
+
+<style>
+  .lp-reveal {
+    position: fixed;
+    z-index: 60;
+    left: 50%;
+    top: calc(10px + var(--q-head-h, 58px) + 12px + env(safe-area-inset-top));
+    margin: 0;
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #131218;
+    color: #F6F3EA;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: .8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -6px);
+    transition: opacity .2s, transform .2s;
+  }
+  .lp-reveal:empty { display: none; }
+  .lp-reveal.is-on { opacity: 1; transform: translate(-50%, 0); }
+  /* lime underline under the last words, same in both themes */
+  .lp-reveal :global(span) { text-decoration: underline; text-decoration-color: #CDE063; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .lp-reveal { transition: none; transform: translate(-50%, 0); } }
+</style>
+
+<script>
+  const el = document.getElementById('lp-reveal');
+  let timer: number | undefined;
+  window.addEventListener('lp-hold-reveal', () => {
+    if (!el) return;
+    // sit just under the header wherever it is: below the dateline at the top, stuck at the top once scrolled
+    const head = document.getElementById('masthead');
+    if (head) el.style.top = Math.round(head.getBoundingClientRect().bottom + 12) + 'px';
+    el.innerHTML = '<span>We stay on it a beat longer.</span>';
+    // next frame, so the opacity transition runs
+    requestAnimationFrame(() => el.classList.add('is-on'));
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      el.classList.remove('is-on');
+      window.setTimeout(() => { el.textContent = ''; }, 250);
+    }, 3800);
+  });
+</script>

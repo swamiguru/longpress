@@ -11,6 +11,7 @@ import '../styles/minimal-d17.css';
 import '../styles/header-a.css';
 import Logo from '../components/Logo.astro';
 import Dateline from '../components/Dateline.astro';
+import HoldReveal from '../components/HoldReveal.astro';
 import ReadingProgressBar from '../components/ReadingProgressBar.astro';
 import BackToTop from '../components/BackToTop.astro';
 import HeaderSearch from '../components/HeaderSearch.astro';
@@ -425,6 +426,8 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
         </div>
       </div>
     </header>
+
+    <HoldReveal />
 
     <main class={`shell ${wide ? 'shell--wide' : ''}`}>
       <slot />
