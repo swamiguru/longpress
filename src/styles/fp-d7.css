@@ -1,8 +1,8 @@
 /* ============================================================
    FINE PRINT, DIRECTION D7 (10 Nov 2026)
-   Extends pillar-d7.css (yellow --pc). /fine-print and /fine-print/<slug>.
-   Light mode only. White ground, cream cards (#FDF6E3), warm yellow
-   (#F5C04A) as field, bar and highlighter behind ink text. "Inter" for
+   Extends pillar-d7.css (orchid --pc). /fine-print and /fine-print/<slug>.
+   Light mode only. White ground, orchid-tint cards (#F7F3FD), orchid (--lp-fp)
+   as field and bar; yellow is only the ==marker== highlighter (--lp-fp-hl). "Inter" for
    headlines; Source Serif 4 body and "Inter" labels stay.
    The old paper ground (#F6F1E3 / #F2E8CE) and straw (#F0DB8C) are retired
    on light mode. The footer and header are the shared ink chrome.
@@ -17,7 +17,8 @@ html:not([data-lp-legacy]) .fp {
   --fp-rule: var(--lp-fp-rule);
   --fp-rule-strong: var(--lp-fp-rule2);
   --fp-dash: var(--lp-fp-dash);
-  --fp-hl: #F5C04A;
+  --fp-hl: var(--lp-fp-hl);
+  --fp-on-hl: var(--lp-fp-hl-on);
   --fp-display: var(--lp-fr);
   background: var(--lp-ground);
 
@@ -40,7 +41,7 @@ html:not([data-lp-legacy]) .fp {
   .ph--landing .ph__title { display: block; }
   .ph--landing .ph__title .fp-star, .ph--landing .ph__title svg { display: none; }
   .ph--landing .ph__stand { margin: 16px 0 0; max-width: 62ch; font: 400 19px/1.55 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--lp-muted); }
-  .ph--landing .ph__stand .fp-hl { background: var(--lp-fp); padding: 0 .18em; }
+  .ph--landing .ph__stand .fp-hl { background: var(--lp-fp-hl); color: var(--lp-fp-hl-on); padding: 0 .18em; }
   .ph--landing .ph__promise { margin: 14px 0 0; font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lp-muted); }
 
   /* index */
@@ -59,7 +60,7 @@ html:not([data-lp-legacy]) .fp {
   /* story head: no yellow top bar, white ground */
   &.fp--doc { background: var(--lp-ground); }
   .ph--story { border-top: 0; }
-  .ph--story .ph__tag { background: var(--lp-fp); color: var(--lp-on-field); border-radius: 0; font: 700 12px/1 var(--mono); letter-spacing: .1em; }
+  .ph--story .ph__tag { background: var(--lp-fp); color: var(--lp-fp-on); border-radius: 0; font: 700 12px/1 var(--mono); letter-spacing: .1em; }
   .ph--story .ph__tag::before { display: none; }
   .ph--story .ph__title::before { display: none; }
   &.fp--doc .byline { border-block: 0; padding: 6px 0; }
@@ -71,10 +72,10 @@ html:not([data-lp-legacy]) .fp {
   .fp-img img { border: 0; border-radius: 0; background: var(--lp-fp-card); }
   .fp-img figcaption { color: var(--lp-muted); }
 
-  /* key figures: three numbers, one yellow field */
+  /* key figures: three numbers, one orchid field */
   .fp-figs { border: 0; background: var(--lp-fp-card); }
   .fp-fig { border-color: rgba(19, 18, 24, .16); }
-  .fp-fig--hl { background: var(--lp-fp); border: 0; }
+  .fp-fig--hl { background: var(--lp-fp); color: var(--lp-fp-on); border: 0; }
   .fp-fig__big { font-family: var(--lp-fr); font-variation-settings: var(--lp-fr-var); font-weight: 700; letter-spacing: -.012em; font-size: clamp(36px, 5vw, 48px); }
   @media (min-width: 721px) { .fp-fig--hl { border-left: 0; } .fp-fig + .fp-fig { border-left: 1px solid rgba(19, 18, 24, .16); } .fp-fig--hl { border-left: 0 !important; } }
 
@@ -87,14 +88,14 @@ html:not([data-lp-legacy]) .fp {
   .fp-label, .fp-lab { color: var(--lp-ink); }
   .fp-lede { color: var(--lp-muted); }
   .fp a { text-decoration-color: var(--lp-fp); text-decoration-thickness: 2px; }
-  .fp-hl, .fp-sources li:target { background: var(--lp-fp); }
+  .fp-hl, .fp-sources li:target { background: var(--lp-fp-hl); color: var(--lp-fp-hl-on); }
 
   /* does this apply to you? status chips */
   .fp-checks { border: 0; border-bottom: 1px solid var(--fp-rule-strong); }
   .fp-check { border: 0; border-top: 1px solid var(--fp-rule-strong); }
   .fp-chip { border-radius: 0; }
   .fp-chip--ink { background: var(--lp-block); color: #fff; }
-  .fp-chip--yellow { background: var(--lp-fp); color: var(--lp-on-field); border: 0; padding: 3px 8px; }
+  .fp-chip--yellow { background: var(--lp-fp); color: var(--lp-fp-on); border: 0; padding: 3px 8px; }
   .fp-chip--outline { border: 2px solid var(--lp-line); padding: 1px 7px; }
 
   /* the rule, the receipt, the steps */
@@ -111,12 +112,12 @@ html:not([data-lp-legacy]) .fp {
   .fp-steps__n { width: 34px; font: 600 var(--lp-idx)/1.2 var(--mono); }
 
   /* the fine print block, the take, the record */
-  .fp-fine { background: var(--lp-fp); color: var(--lp-on-field); }
+  .fp-fine { background: var(--lp-fp); color: var(--lp-fp-on); }
   .fp-take { border-top: 0; border-left: 6px solid var(--lp-fp); padding-top: 0; }
   .fp-record { background: var(--lp-fp-card); border: 0; }
   .fp-sources { border-top-color: var(--fp-rule-strong); }
   .fp-end__video { background: var(--lp-block); color: #fff !important; }
-  .fp-end__video .fp-end__eyebrow { color: var(--lp-fp); }
+  .fp-end__video .fp-end__eyebrow { color: var(--lp-fp-onink); }
   .fp-end__box { border: 0; background: var(--lp-fp-card); }
   .wa-strip, .wa-card { background: var(--lp-fp-card); border: 0; box-shadow: none; }
 }

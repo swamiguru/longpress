@@ -114,7 +114,7 @@ const TABS = [
     .tabbar__tab i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
     .tabbar__tab--daily { --dot: #CDE063; }
     .tabbar__tab--ki { --dot: #19C3AE; }
-    .tabbar__tab--fp { --dot: #F5C04A; }
+    .tabbar__tab--fp { --dot: var(--lp-fp); }
     .tabbar__tab.is-active { background: var(--q-pill); }
     .tabbar__search { width: 62px; height: 62px; flex: none; display: grid; place-items: center; }
 
@@ -144,8 +144,8 @@ const TABS = [
      gradient in the fill, a firmer edge and shadow, and a soft blur rising from the
      bottom of the screen behind the bar. */
   @media (max-width: 768px) {
-    :root { --tb-a: rgba(205, 224, 99, .46); --tb-b: rgba(25, 195, 174, .27); --tb-c: rgba(245, 192, 74, .40); --tb-edge: rgba(19, 18, 24, .16); --tb-shade: 0 12px 32px rgba(19, 18, 24, .22), 0 2px 6px rgba(19, 18, 24, .10); }
-    html[data-theme="dark"] { --tb-a: rgba(205, 224, 99, .20); --tb-b: rgba(25, 195, 174, .17); --tb-c: rgba(245, 192, 74, .17); --tb-edge: rgba(246, 243, 234, .24); --tb-shade: 0 12px 34px rgba(0, 0, 0, .65); }
+    :root { --tb-a: rgba(205, 224, 99, .46); --tb-b: rgba(25, 195, 174, .27); --tb-c: rgba(123, 47, 224, .32); --tb-edge: rgba(19, 18, 24, .16); --tb-shade: 0 12px 32px rgba(19, 18, 24, .22), 0 2px 6px rgba(19, 18, 24, .10); }
+    html[data-theme="dark"] { --tb-a: rgba(205, 224, 99, .20); --tb-b: rgba(25, 195, 174, .17); --tb-c: rgba(177, 131, 237, .20); --tb-edge: rgba(246, 243, 234, .24); --tb-shade: 0 12px 34px rgba(0, 0, 0, .65); }
     .tabbar__glass { box-shadow: var(--tb-shade); }
     .tabbar .tabbar__glass::before {
       background: linear-gradient(100deg, var(--tb-a), var(--tb-b) 52%, var(--tb-c)), var(--q-glass);

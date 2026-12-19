@@ -19,8 +19,8 @@ html body .fp-fig.fp-fig--hl, html body .fp-oneline, html body .hp-fpl__rs {
   border-left: 4px solid var(--lp-fp);
 }
 html body .fp-fig--hl * { color: inherit; }
-/* inline marker: a quiet underline-weight tint, no bar */
-html body .fp-hl { background: color-mix(in srgb, var(--lp-fp) 28%, var(--lp-ground)) !important; border-left: 0; color: inherit; }
+/* inline marker: yellow highlighter, the one yellow left in Fine Print */
+html body .fp-hl { background: var(--lp-fp-hl) !important; border-left: 0; color: var(--lp-fp-hl-on); }
 
 /* verdict / bottom line: soft grey, ink text */
 html body .column-verdict, html body .column-verdict--buy, html body .column-verdict--wait, html body .column-verdict--skip, html body .column-tip-box {

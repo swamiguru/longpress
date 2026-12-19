@@ -10,8 +10,9 @@ Committed on purpose: the type needs real font files, which the Vercel build
 does not have. The page falls back to default.png until a piece has its card,
 so the weekly draft task should run this before it opens the PR.
 
-Identity (fine-print.css): highlighter yellow ground, ink type, Archivo.
-Nothing here is Long Press midnight or orange.
+Identity: orchid ground (#7B2FE0), white type, Archivo.
+Nothing here is Long Press midnight or orange. The straw yellow ground was retired on 19 Dec 2026;
+yellow is now only the ==marker== highlighter inside the piece.
 """
 import re
 import sys
@@ -24,7 +25,7 @@ OUT = ROOT / "public/images/fine-print"
 FONTS = Path(__file__).resolve().parent / "fonts"
 
 W, H, M = 1200, 630, 64
-HL, INK = (240, 219, 140), (17, 17, 17)  # straw highlighter, 4 Nov 2026 (was 255, 225, 77)
+HL, INK = (123, 47, 224), (255, 255, 255)  # orchid ground, white type (was straw 240,219,140 until 19 Dec 2026). INK is the type colour, so it is white here.
 
 # The Fine Print pillar sentence, verbatim from the project instructions.
 PILLAR = ("The rules, prices and service changes in India that most people skip, "

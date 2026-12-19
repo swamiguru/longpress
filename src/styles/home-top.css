@@ -5,7 +5,7 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
   .top5, .hp-week__in { max-width: var(--shell-wide); margin-inline: auto; padding: 16px 16px 24px; }
   .top5__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
   .top5__it { min-width: 0; --pillar: #19C3AE; }
-  .top5__it--fp { --pillar: #F5C04A; }
+  .top5__it--fp { --pillar: var(--lp-fp); }
   .top5__it--oc { --pillar: var(--lp-lime); }
   .top5__a { display: block; color: var(--lp-ink); text-decoration: none; }
   .top5__a:focus-visible { outline: 2px solid var(--lp-ink); outline-offset: 3px; }
