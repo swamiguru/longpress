@@ -8,7 +8,9 @@ import '../styles/type-d10.css';
 import '../styles/quiet-d13.css';
 import '../styles/accent-d16.css';
 import '../styles/minimal-d17.css';
+import '../styles/header-a.css';
 import Logo from '../components/Logo.astro';
+import Dateline from '../components/Dateline.astro';
 import ReadingProgressBar from '../components/ReadingProgressBar.astro';
 import BackToTop from '../components/BackToTop.astro';
 import HeaderSearch from '../components/HeaderSearch.astro';
@@ -204,6 +206,7 @@ const currentPath = cleanPath(Astro.url.pathname);
 // header, drawer and tab bar styles key off it; the closed Daily Five archive highlights nothing.
 const isDailyActive = section === 'daily' || currentPath === '/weekly' || currentPath.startsWith('/weekly/');
 const isKnownIssueActive = section === 'ki' || currentPath === '/known-issue' || currentPath.startsWith('/known-issue/');
+const isRecordActive = currentPath === '/weekly/calls';
 const isAboutActive = currentPath === '/about' || currentPath.startsWith('/about/');
 const isFinePrintActive = section === 'fp' || currentPath === '/fine-print' || currentPath.startsWith('/fine-print/');
 const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFinePrintActive ? 'fp' : undefined;
@@ -342,6 +345,8 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
       height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
+    <Dateline />
+
     <header class="masthead" id="masthead">
       <!-- Main Masthead Brand Bar -->
       <div class="masthead__main">
@@ -354,38 +359,50 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
 
           <div class="masthead__actions">
             <nav class="nav" aria-label="Main Sections" id="main-navigation">
-              <a
-                href="/known-issue"
-                class:list={['nav__link', { 'is-active': isKnownIssueActive }]}
-                aria-current={isKnownIssueActive ? 'page' : undefined}
-                id="nav-known-issue"
-              >
-                Known Issue
-              </a>
-              <a
-                href="/fine-print"
-                class:list={['nav__link', { 'is-active': isFinePrintActive }]}
-                aria-current={isFinePrintActive ? 'page' : undefined}
-                id="nav-fine-print"
-              >
-                Fine Print
-              </a>
-              <a
-                href="/weekly"
-                class:list={['nav__link', { 'is-active': isDailyActive }]}
-                aria-current={isDailyActive ? 'page' : undefined}
-                id="nav-daily"
-              >
-                Our Call
-              </a>
-              <a
-                href="/about"
-                class:list={['nav__link', { 'is-active': isAboutActive }]}
-                aria-current={isAboutActive ? 'page' : undefined}
-                id="nav-about"
-              >
-                About
-              </a>
+              <div class="nav__group nav__group--l">
+                <a
+                  href="/weekly"
+                  class:list={['nav__link', { 'is-active': isDailyActive && !isRecordActive }]}
+                  aria-current={isDailyActive && !isRecordActive ? 'page' : undefined}
+                  id="nav-daily"
+                >
+                  Our Call
+                </a>
+                <a
+                  href="/weekly/calls"
+                  class:list={['nav__link', { 'is-active': isRecordActive }]}
+                  aria-current={isRecordActive ? 'page' : undefined}
+                  id="nav-record"
+                >
+                  The record
+                </a>
+                <a
+                  href="/known-issue"
+                  class:list={['nav__link', { 'is-active': isKnownIssueActive }]}
+                  aria-current={isKnownIssueActive ? 'page' : undefined}
+                  id="nav-known-issue"
+                >
+                  Known Issue
+                </a>
+              </div>
+              <div class="nav__group nav__group--r">
+                <a
+                  href="/fine-print"
+                  class:list={['nav__link', { 'is-active': isFinePrintActive }]}
+                  aria-current={isFinePrintActive ? 'page' : undefined}
+                  id="nav-fine-print"
+                >
+                  Fine Print
+                </a>
+                <a
+                  href="/about"
+                  class:list={['nav__link', { 'is-active': isAboutActive }]}
+                  aria-current={isAboutActive ? 'page' : undefined}
+                  id="nav-about"
+                >
+                  About
+                </a>
+              </div>
             </nav>
 
             <WhatsAppCta variant="header" location="header" />

@@ -1,0 +1,80 @@
+---
+// Header A: the strip above the header. It is not sticky, so it scrolls away and
+// leaves only the header. Static text works without JavaScript; the countdown
+// is added on top. Our Call goes up on Saturdays at 10:00 IST (04:30 UTC).
+---
+<div class="dateline" id="dateline">
+  <a class="dateline__lead" href="/weekly">Our Call &middot; Saturdays, 10:00 IST</a>
+  <p class="dateline__next" id="dateline-next" hidden>
+    <span class="dateline__long">Next issue in </span><span class="dateline__short">Our Call in </span><b id="dateline-count"></b>
+  </p>
+</div>
+
+<style>
+  .dateline {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: min(1120px, calc(100% - 24px));
+    margin: 0 auto;
+    padding: calc(12px + env(safe-area-inset-top)) 14px 2px;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: .8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--q-mut);
+  }
+  /* Tri-colour bar across the very top of the page: lime, teal, yellow. Same in both themes. */
+  .dateline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    height: 4px;
+    background: linear-gradient(90deg, #CDE063 0 34%, #19C3AE 34% 67%, #F5C04A 67%);
+  }
+  .dateline__lead { color: inherit; text-decoration: none; }
+  .dateline__lead:hover { color: var(--q-ink); }
+  .dateline__lead:focus-visible { outline: 2px solid var(--q-ink); outline-offset: 3px; border-radius: 2px; }
+  .dateline__next { margin: 0; white-space: nowrap; }
+  .dateline__next[hidden] { display: none; }
+  .dateline b { color: var(--q-olive); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .dateline__short { display: none; }
+
+  @media (max-width: 560px) {
+    .dateline { justify-content: center; }
+    .dateline__lead { display: none; }
+    .dateline:has(.dateline__next[hidden]) .dateline__lead { display: inline; }
+    .dateline__long { display: none; }
+    .dateline__short { display: inline; }
+  }
+  @media print { .dateline { display: none; } }
+</style>
+
+<script>
+  // Next Saturday 10:00 IST, which is 04:30 UTC on the same calendar day.
+  function nextIssue(now: Date): Date {
+    const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 4, 30));
+    t.setUTCDate(t.getUTCDate() + ((6 - t.getUTCDay() + 7) % 7));
+    if (t.getTime() <= now.getTime()) t.setUTCDate(t.getUTCDate() + 7);
+    return t;
+  }
+  const wrap = document.getElementById('dateline-next');
+  const out = document.getElementById('dateline-count');
+  function tick() {
+    if (!wrap || !out) return;
+    const ms = nextIssue(new Date()).getTime() - Date.now();
+    const d = Math.floor(ms / 864e5);
+    const h = Math.floor((ms % 864e5) / 36e5);
+    const m = Math.floor((ms % 36e5) / 6e4);
+    out.textContent = d > 0 ? `${d}d ${h}h` : `${h}h ${m}m`;
+    wrap.hidden = false;
+  }
+  tick();
+  window.setInterval(tick, 60000);
+</script>
