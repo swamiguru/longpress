@@ -2,9 +2,9 @@
    HOMEPAGE, DIRECTION D7 (10 Nov 2026)
    Light mode only; dark mode keeps the K theme untouched.
    Three colours, one per pillar, everything else ink and paper:
-     Daily Five  lime   #CDE063  (olive #566700 for small text)
-     Known Issue teal   #19C3AE
-     Fine Print  orchid #7B2FE0  (band #EDE2FB, card #F7F3FD; marker highlighter stays yellow)
+     Daily Five  lime   #B9D235  (olive #4A5C00 for small text)
+     Known Issue lime   #B9D235 (one colour since 19 Dec 2026)
+     Fine Print  lime   #B9D235  (band #E8F0BC, card #F1F6D3; marker highlighter stays yellow)
    Lime and teal never carry small text on a light ground (1.25:1 and
    2.1:1 on white). They are fields, bars, underlines and buttons.
    Display face: "Inter". Standfirsts stay Source Serif 4, UI "Inter",
@@ -136,7 +136,7 @@ html:not([data-lp-legacy]) .hp {
   .hp-band a:focus-visible { outline-color: var(--lp-teal); }
   .hp-kf { position: relative; overflow: visible; background: transparent; border: 0; box-shadow: none; }
   .hp-kf:hover { transform: none; box-shadow: none; }
-  .hp-kf__img { aspect-ratio: auto; height: clamp(240px, 52vw, 340px); border: 2px solid var(--lp-teal); background: #81DED2; }
+  .hp-kf__img { aspect-ratio: auto; height: clamp(240px, 52vw, 340px); border: 2px solid var(--lp-teal); background: #DCE79A; }
   .hp-kf__shade { display: none; }
   .hp-chip { background: var(--lp-block); color: var(--lp-teal); border: 1.5px solid var(--lp-teal); font-weight: 600; }
   .hp-chip--f { background: var(--lp-teal); color: var(--lp-on-field); }

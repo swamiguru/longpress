@@ -13,7 +13,7 @@
 
 /* ---------- shared: duotone + corner brackets ---------- */
 @keyframes d8-scan { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
-@keyframes d8-live { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--dc-acc, #CDE063) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--dc-acc, #CDE063) 0%, transparent); } }
+@keyframes d8-live { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--dc-acc, #B9D235) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--dc-acc, #B9D235) 0%, transparent); } }
 
 /* ============================================================
    1. HOMEPAGE: Today's Five, as a ranked index (option B)
@@ -106,7 +106,7 @@ html:not([data-lp-legacy]) .hp .dx + .wa-strip { margin-top: 24px; }
 html:not([data-lp-legacy]) .pg--daily {
   /* head */
   .ph--story.ph--brief .ph__title { font-variation-settings: var(--lp-fr-calm); font-weight: 600; letter-spacing: -.022em; line-height: 1.03; }
-  .ph--story.ph--brief .df-clock::before { width: 9px; height: 9px; border-radius: 50%; background: var(--lp-lime); box-shadow: 0 0 0 0 rgba(205, 224, 99, .6); animation: d8-live 1.9s ease-out infinite; }
+  .ph--story.ph--brief .df-clock::before { width: 9px; height: 9px; border-radius: 50%; background: var(--lp-lime); box-shadow: 0 0 0 0 rgba(185, 210, 53, .6); animation: d8-live 1.9s ease-out infinite; }
   .issue-jump-bar { background: transparent; border: 1px solid var(--lp-rule); padding: 14px 16px 16px; }
   .issue-jump-bar__label { font: 600 11px/1 var(--mono); letter-spacing: .14em; color: var(--lp-muted); }
   .issue-jump-pill { background: transparent; border: 1px solid var(--lp-rule); padding: 8px 12px; transition: background .15s, border-color .15s; }
@@ -180,7 +180,7 @@ html:not([data-lp-legacy]) .pg--daily {
 
 /* ============================================================
    3. DAILY FIVE: a calmer lime, scoped to the pillar
-   The site-wide lime (--lp-lime #CDE063) stays for the logo and the other
+   The site-wide lime (--lp-lime #B9D235) stays for the logo and the other
    pillars. Inside the Daily Five (homepage section and archive, the /daily
    landing page and every brief) it is swapped for a more muted, calmer one.
    ============================================================ */

@@ -2,7 +2,7 @@
 """Share cards for the Daily Five and Known Issue hubs (1200x630).
 
 Long Press identity (direction D7): warm ink ground, lime accent, lime tile
-with ink ring, arc and dot, block cursor, three-band stripe in the pillar colors.
+with ink ring, arc and dot, block cursor, one lime stripe.
 Committed PNGs, because the Vercel build has no fonts. Fine Print's hub uses
 the Fine Print default card instead (scripts/og/fine-print-cards.py).
 
@@ -20,17 +20,17 @@ W, H = 1200, 630
 # other callers still work: MIDNIGHT is the ground (warm ink), ORANGE is the
 # accent (lime), MUSTARD is the Fine Print yellow.
 MIDNIGHT = (19, 18, 24)        # ink  #131218
-ORANGE = (205, 224, 99)        # lime #CDE063
-ORANGE_LIGHT = (205, 224, 99)  # lime on ink, for tags and the URL
+ORANGE = (185, 210, 53)        # lime #B9D235 (the one colour, 19 Dec 2026)
+ORANGE_LIGHT = (185, 210, 53)  # lime on ink, for tags and the URL
 INK_ON_DARK = (246, 243, 234)  # #F6F3EA
 SOFT_ON_DARK = (185, 180, 196) # #B9B4C4
 RULE = (58, 56, 68)            # #3A3844
-MUSTARD = (245, 192, 74)       # Fine Print yellow #F5C04A
-TEAL = (25, 195, 174)          # Known Issue teal #19C3AE
-TILE = (205, 224, 99)          # mark tile: lime
+MUSTARD = (185, 210, 53)       # no longer a separate colour: lime (name kept)
+TEAL = (185, 210, 53)          # no longer a separate colour: lime (name kept)
+TILE = (185, 210, 53)          # mark tile: lime
 AMBER = (19, 18, 24)           # mark ring/dot: ink (name kept)
 ARC = (19, 18, 24)             # mark arc: ink
-RING_ON_TILE = (161, 175, 59)  # ink at 28% over lime
+RING_ON_TILE = (139, 156, 45)  # ink at 28% over lime #B9D235
 
 # Copy is lifted verbatim from the live pages (see src/pages/daily and known-issue).
 CARDS = {
@@ -102,10 +102,8 @@ def screen_mark(draw, x, y, size):
 
 
 def brand_header(d):
-    """Left-edge three-band stripe (Daily Five, Known Issue, Fine Print), mark, wordmark, block cursor."""
-    d.rectangle((0, 0, 6, H), fill=ORANGE)
-    d.rectangle((10, 0, 16, H), fill=TEAL)
-    d.rectangle((20, 0, 26, H), fill=MUSTARD)
+    """Left-edge lime stripe, mark, wordmark, block cursor."""
+    d.rectangle((0, 0, 16, H), fill=ORANGE)
     screen_mark(d, 64, 52, 56)
     wm = font("ExtraBold", 34)
     x = tracked(d, (140, 64), "LONG", wm, INK_ON_DARK, tracking=2)

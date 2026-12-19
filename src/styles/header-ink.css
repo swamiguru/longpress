@@ -13,7 +13,7 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
   --hk-bar: #FFFFFF;
   --hk-fg: #131218;
   --hk-mut: #5B5766;
-  --hk-lime: #CDE063;
+  --hk-lime: #B9D235;
   --hk-hover: #0B7A6B;
   --hk-ul: #131218;
   --hk-edge: rgba(19, 18, 24, .14);
@@ -30,7 +30,7 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
 }
 /* dark theme: the bar is ink */
 html[data-theme="dark"]:not([data-lp-legacy]) body.lp-quiet:not(#q) {
-  --hk-bar: #131218; --hk-fg: #F6F3EA; --hk-mut: #B9B4C4; --hk-hover: #CDE063; --hk-ul: #CDE063;
+  --hk-bar: #131218; --hk-fg: #F6F3EA; --hk-mut: #B9B4C4; --hk-hover: #B9D235; --hk-ul: #B9D235;
   --hk-edge: rgba(246, 243, 234, .10); --hk-pill: rgba(246, 243, 234, .10); --hk-line: rgba(246, 243, 234, .16);
   --hk-card: #1B1A22; --hk-cursor-ring: 0 0 0 0 transparent;
 }
@@ -52,7 +52,7 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead {
 }
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 16px 16px 0 0; pointer-events: none;
-  background: linear-gradient(90deg, #CDE063 0 34%, #19C3AE 34% 67%, #F5C04A 67%);
+  background: #B9D235;
 }
 /* The bar floats 10px below the top edge. When it sticks, page content would show in that strip,
    so a fixed page-coloured band covers it. It is a real element: every .masthead pseudo-element

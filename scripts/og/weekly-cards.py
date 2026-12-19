@@ -15,7 +15,7 @@ does not have. Pages fall back to default.png until an issue has its card, so
 the weekly draft task runs this before it opens the PR.
 
 Identity is the Long Press social look: ink #131218, lime #CDE063, the lime-tile
-ring-and-dot mark, a three-band stripe along the top in lime, teal and yellow,
+ring-and-dot mark, a lime stripe along the top,
 and @longpressnews with a lime block cursor. Type is Archivo from the shipped
 TTFs, like the other cards.
 """
@@ -29,7 +29,7 @@ SRC = ROOT / "src/content/weekly"
 OUT = ROOT / "public/images/weekly"
 FONTS = Path(__file__).resolve().parent / "fonts"
 
-INK, LIME, TEAL, YELLOW = (19, 18, 24), (205, 224, 99), (25, 195, 174), (245, 192, 74)
+INK, LIME = (19, 18, 24), (185, 210, 53)  # lime #B9D235, the one colour (19 Dec 2026)
 CREAM, MUTED, RULE = (245, 240, 225), (176, 172, 160), (60, 58, 68)
 LABEL = {"buy": "BUY", "wait": "WAIT", "skip": "SKIP", "do": "DO IT"}
 
@@ -94,10 +94,7 @@ def tracked(draw, xy, text, fnt, fill, tracking=3):
 
 
 def stripe(d, w):
-    third = w // 3
-    d.rectangle([0, 0, third, 12], fill=LIME)
-    d.rectangle([third, 0, 2 * third, 12], fill=TEAL)
-    d.rectangle([2 * third, 0, w, 12], fill=YELLOW)
+    d.rectangle([0, 0, w, 12], fill=LIME)
 
 
 def mark(d, x, y, s):
