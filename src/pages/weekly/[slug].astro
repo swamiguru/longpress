@@ -5,7 +5,7 @@ import PageCrumb from '../../components/PageCrumb.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 import PreferredSource from '../../components/PreferredSource.astro';
 import WhatsAppCta from '../../components/WhatsAppCta.astro';
-import { WEEKLY, CALLS, CALL_STATUS, CALLS_PATH, AHEAD_FIRM, IGNORE_STATUS, weeklyDate } from '../../lib/weekly';
+import { WEEKLY, CALLS, CALL_STATUS, AHEAD_FIRM, IGNORE_STATUS, weeklyDate } from '../../lib/weekly';
 import '../../styles/chrome-d7.css';
 import '../../styles/pillar-d7.css';
 import '../../styles/weekly-d14.css';
@@ -79,7 +79,7 @@ const hasAhead = d.ahead.length > 0;
           </li>
         ))}
       </ol>
-      <p class="wk-glance__meta">{d.items.length} stories, {nIndia} India-led. <a href={CALLS_PATH}>Every call we've made</a>. Last checked <time datetime={d.lastChecked.toISOString()}>{weeklyDate.format(d.lastChecked)}</time>.</p>
+      <p class="wk-glance__meta">{d.items.length} stories, {nIndia} India-led. Last checked <time datetime={d.lastChecked.toISOString()}>{weeklyDate.format(d.lastChecked)}</time>.</p>
     </nav>
 
     <article class="wk-article">
@@ -150,7 +150,7 @@ const hasAhead = d.ahead.length > 0;
             <h3 class="wk-label wk-callblk__lab"><span class="wk-beat__n">3</span> The call</h3>
             <p class="wk-callblk__verb">{CALLS[it.call].word}</p>
             <p class="wk-callblk__act">{it.action}</p>
-            <p class="wk-callblk__st"><span class={`wk-chip wk-chip--${it.status}`}>{CALL_STATUS[it.status]}</span><span>We mark every call held, changed or wrong. <a href={CALLS_PATH}>See the record</a>.</span></p>
+            <p class="wk-callblk__st"><span class={`wk-chip wk-chip--${it.status}`}>{CALL_STATUS[it.status]}</span><span>We mark every call held, changed or wrong.</span></p>
           </div>
           <div class="wk-block wk-block--change"><h3 class="wk-label">What would change this call</h3><p>{it.changeCall}</p></div>
           {it.status !== 'open' && (
