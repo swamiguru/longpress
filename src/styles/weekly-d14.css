@@ -254,28 +254,27 @@ html body .wk-stamp--do .wk-stamp__verb { border-bottom-color: var(--lp-lime); }
 html body .wk-stamp--skip .wk-stamp__verb { border-bottom-width: .05em; }
 html body .wk-stamp--wait .wk-stamp__verb { border-bottom-style: dashed; border-bottom-width: .08em; }
 
-/* homepage: lead row full width, the other stories side by side */
-html body .wkh__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 56px); }
-html body .wkh__row--lead { grid-column: 1 / -1; }
-html body .wkh__row a { grid-template-columns: 176px minmax(0, 1fr) 200px; grid-template-areas: "stamp tx thumb"; column-gap: 28px; padding: 26px 0; align-items: start; }
-html body .wkh__row:not(.wkh__row--lead) a { grid-template-columns: minmax(0, 1fr) 112px; grid-template-areas: "stamp stamp" "tx thumb"; row-gap: 14px; padding: 22px 0; }
+/* homepage: one row pattern for every story. Call word, headline plus one line, small picture. */
+html body .wkh__list { display: block; }
+html body .wkh__row--lead { grid-column: auto; }
+html body .wkh__row a {
+  display: grid; grid-template-columns: 136px minmax(0, 1fr) 112px; grid-template-areas: "stamp tx thumb";
+  column-gap: clamp(16px, 3vw, 32px); align-items: center; padding: 20px 0;
+}
 html body .wkh__row a > .wk-stamp { grid-area: stamp; }
 html body .wkh__row a > .wkh__tx { display: block; grid-area: tx; }
-html body .wkh__row a > .wkh__thumb { grid-area: thumb; width: 100%; max-width: 200px; }
-html body .wkh__row:not(.wkh__row--lead) .wk-stamp__verb { font-size: clamp(1.875rem, 1.4rem + 1.4vw, 2.5rem); }
-html body .wkh__meta { font-family: "Inter", system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--lp-ink); margin-bottom: 8px; }
-html body .wkh__h { color: var(--lp-ink); font-weight: 700; }
-html body .wkh__row--lead .wkh__h { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; }
-html body .wkh__row:not(.wkh__row--lead) .wkh__h { font-size: 1.375rem; line-height: 1.2; }
-html body .wkh__call { color: var(--lp-ink); font-size: 1.0625rem; line-height: 1.5; margin: 0 0 12px; max-width: 52ch; }
-html body .wkh__fig { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
-html body .wkh__fig b { font-family: "Inter", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1; letter-spacing: -.03em; color: var(--lp-ink); }
-html body .wkh__fig span { font-family: "Inter", system-ui, sans-serif; font-size: 0.9375rem; color: var(--lp-ink); max-width: 28ch; }
+html body .wkh__row a > .wkh__thumb { grid-area: thumb; width: 112px; max-width: 112px; justify-self: end; }
+html body .wk-stamp__verb { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); }
+html body .wkh__meta { font-family: "Inter", system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--lp-ink); margin-bottom: 6px; }
+html body .wkh__h, html body .wkh__row--lead .wkh__h { color: var(--lp-ink); font-weight: 700; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.2; margin: 0; }
+html body .wkh__call {
+  color: var(--lp-ink); font-size: 1rem; line-height: 1.5; margin: 6px 0 0; max-width: 60ch;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
 html body .hp-week__line { margin: 22px 0 0; font-size: 1rem; color: var(--lp-ink); }
-@media (max-width: 860px) {
-  html body .wkh__list { grid-template-columns: minmax(0, 1fr); }
-  html body .wkh__row a, html body .wkh__row:not(.wkh__row--lead) a { grid-template-columns: minmax(0, 1fr) 96px; grid-template-areas: "stamp thumb" "tx tx"; column-gap: 16px; row-gap: 12px; padding: 20px 0; }
-  html body .wkh__row a > .wkh__thumb { max-width: 96px; width: 96px; }
+@media (max-width: 640px) {
+  html body .wkh__row a { grid-template-columns: minmax(0, 1fr) 80px; grid-template-areas: "stamp thumb" "tx tx"; row-gap: 10px; align-items: start; padding: 18px 0; }
+  html body .wkh__row a > .wkh__thumb { width: 80px; max-width: 80px; }
 }
 
 /* issue page: outline numeral, three beats that get louder, then the call block */

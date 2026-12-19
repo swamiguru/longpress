@@ -367,15 +367,11 @@ import '../styles/home-top.css';
           {latest.data.items.map((it, i) => (
             <li class:list={['wkh__row', { 'wkh__row--lead': i === 0 }]}>
               <a href={`${WEEKLY.path}/${latest.data.slug}#story-${i + 1}`}>
-                <span class={`wk-stamp wk-stamp--${it.call}`}>
-                  <span class="wk-stamp__lab">The call</span>
-                  <span class="wk-stamp__verb">{CALLS[it.call].label}</span>
-                </span>
+                <span class={`wk-stamp wk-stamp--${it.call}`}><span class="wk-stamp__verb">{CALLS[it.call].label}</span></span>
                 <span class="wkh__tx">
-                  <span class="wkh__meta"><span>{it.region === 'india' ? 'India' : 'Global'}</span></span>
+                  {it.region !== 'india' && <span class="wkh__meta">Global</span>}
                   <h3 class="wkh__h">{it.heading}</h3>
                   <p class="wkh__call">{it.callNote}</p>
-                  <span class="wkh__fig"><b>{it.figure.big}</b><span>{it.figure.label}</span></span>
                 </span>
                 {it.image && (
                   <img class="wkh__thumb" src={it.image.replace(/\.webp$/, '-640w.webp')} width="640" height="640" alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
