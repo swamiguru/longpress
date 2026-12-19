@@ -206,7 +206,6 @@ const currentPath = cleanPath(Astro.url.pathname);
 // header, drawer and tab bar styles key off it; the closed Daily Five archive highlights nothing.
 const isDailyActive = section === 'daily' || currentPath === '/weekly' || currentPath.startsWith('/weekly/');
 const isKnownIssueActive = section === 'ki' || currentPath === '/known-issue' || currentPath.startsWith('/known-issue/');
-const isRecordActive = currentPath === '/weekly/calls';
 const isAboutActive = currentPath === '/about' || currentPath.startsWith('/about/');
 const isFinePrintActive = section === 'fp' || currentPath === '/fine-print' || currentPath.startsWith('/fine-print/');
 const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFinePrintActive ? 'fp' : undefined;
@@ -362,8 +361,8 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
               <div class="nav__group nav__group--l">
                 <a
                   href="/weekly"
-                  class:list={['nav__link', { 'is-active': isDailyActive && !isRecordActive }]}
-                  aria-current={isDailyActive && !isRecordActive ? 'page' : undefined}
+                  class:list={['nav__link', { 'is-active': isDailyActive }]}
+                  aria-current={isDailyActive ? 'page' : undefined}
                   id="nav-daily"
                 >
                   Our Call
@@ -385,14 +384,6 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
                   id="nav-fine-print"
                 >
                   Fine Print
-                </a>
-                <a
-                  href="/weekly/calls"
-                  class:list={['nav__link', { 'is-active': isRecordActive }]}
-                  aria-current={isRecordActive ? 'page' : undefined}
-                  id="nav-record"
-                >
-                  The record
                 </a>
                 <a
                   href="/about"
@@ -456,7 +447,6 @@ const activeSection = isDailyActive ? 'daily' : isKnownIssueActive ? 'ki' : isFi
               <li><a href="/known-issue" class="footer__link">Known Issue Column</a></li>
               <li><a href="/fine-print" class="footer__link">Fine Print Explainers</a></li>
               <li><a href="/weekly" class="footer__link">Our Call, every week</a></li>
-              <li><a href="/weekly/calls" class="footer__link">Every call, and whether it held</a></li>
               <li><a href="/daily" class="footer__link">Daily Five Archive</a></li>
               <li><a href="/search" class="footer__link">Search Archives</a></li>
             </ul>

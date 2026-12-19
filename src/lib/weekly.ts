@@ -29,9 +29,6 @@ export const CALL_STATUS = {
 } as const;
 export type CallStatus = keyof typeof CALL_STATUS;
 
-/** Page for the running record of calls. Not an issue, so not a slug. */
-export const CALLS_PATH = '/weekly/calls';
-
 export const AHEAD_FIRM = {
   official: 'Official',
   reported: 'Reported',

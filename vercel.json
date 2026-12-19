@@ -2,6 +2,16 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "/sitemap-index.xml" }
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/weekly/calls",
+      "destination": "/weekly",
+      "permanent": true
+    }
   ]
 }

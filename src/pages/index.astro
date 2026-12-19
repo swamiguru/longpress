@@ -9,7 +9,7 @@ import { getResponsiveImage } from '../lib/images';
 import { getArticleReadingTime } from '../lib/readingTime';
 import { stripLinks } from '../lib/text/inline.mjs';
 import { fpPlain, FP_STATUS } from '../lib/text/finePrint';
-import { WEEKLY, CALLS, CALLS_PATH, weeklyDate } from '../lib/weekly';
+import { WEEKLY, CALLS, weeklyDate } from '../lib/weekly';
 
 const briefs = (await getCollection('daily', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -384,7 +384,6 @@ import '../styles/home-top.css';
           ))}
         </ol>
         <p class="hp-week__line">{WEEKLY.line}</p>
-        <p class="wkh__more"><a href={CALLS_PATH}>Every call, and whether it held</a></p>
       </div>
     </section>
   )}
