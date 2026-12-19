@@ -358,11 +358,14 @@ import '../styles/home-top.css';
   {latest && (
     <section class="hp-week" aria-labelledby="our-call-heading" id="section-our-call">
       <div class="hp-week__in wkh">
-        <header class="wkh__intro">
-          <p class="wkh__kick">{WEEKLY.name} &middot; Issue {String(latest.data.issue).padStart(2, '0')} &middot; <time datetime={latest.data.published.toISOString()}>{weeklyDate.format(latest.data.published)}</time></p>
-          <h2 id="our-call-heading" class="wkh__title"><a href={weeklyHref}>{latest.data.title}</a></h2>
-          <p class="wkh__stand">{latest.data.standfirst}</p>
-        </header>
+        <div class="hp-shead wkh__shead">
+          <div>
+            <p class="hp-kick wkh__kick">Issue {String(latest.data.issue).padStart(2, '0')} &middot; <time datetime={latest.data.published.toISOString()}>{weeklyDate.format(latest.data.published)}</time></p>
+            <h2 id="our-call-heading">{WEEKLY.name}</h2>
+            <p class="hp-shead__sub wkh__sub"><a href={weeklyHref}>{latest.data.title}</a></p>
+          </div>
+          <a href={`${WEEKLY.path}/${latest.data.slug}`} class="hp-btn" id="link-read-full-issue">Read the full issue &rarr;</a>
+        </div>
         <ol class="wkh__list">
           {latest.data.items.map((it, i) => (
             <li class:list={['wkh__row', { 'wkh__row--lead': i === 0 }]}>
@@ -381,7 +384,7 @@ import '../styles/home-top.css';
           ))}
         </ol>
         <p class="hp-week__line">{WEEKLY.line}</p>
-        <p class="wkh__more"><a href={`${WEEKLY.path}/${latest.data.slug}`} id="link-read-full-issue">Read the full issue &rarr;</a> <a href={CALLS_PATH}>Every call, and whether it held</a></p>
+        <p class="wkh__more"><a href={CALLS_PATH}>Every call, and whether it held</a></p>
       </div>
     </section>
   )}
