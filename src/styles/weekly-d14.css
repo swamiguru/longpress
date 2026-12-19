@@ -165,10 +165,14 @@ body .wk .wk-issue--lead a { background: transparent; border-top: 6px solid var(
 body .wk .wk-table tr.is-hl th, body .wk .wk-table tr.is-hl td { background: transparent; font-weight: 700; }
 
 /* ---- homepage block ---- */
-body .wkh__kick { font-family: "Inter", system-ui, sans-serif; font-size: 0.8125rem; letter-spacing: .05em; text-transform: uppercase; color: var(--lp-ink); margin: 0 0 8px; }
-body .wkh__title { font-family: "Inter", system-ui, sans-serif; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); line-height: 1.15; margin: 0 0 8px; }
-body .wkh__title a { color: var(--lp-ink); text-decoration: none; }
-body .wkh__stand { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.125rem; margin: 0 0 18px; color: var(--lp-ink); }
+/* Section head: same size and weight as Known Issue and Fine Print */
+html:not([data-lp-legacy]) .hp .hp-week .hp-shead { margin-bottom: 22px; align-items: flex-end; gap: 10px 24px; }
+html:not([data-lp-legacy]) .hp .hp-week .hp-shead h2 { color: var(--lp-ink); font-size: clamp(36px, 5.2vw, 52px); line-height: 1; margin: 8px 0 6px; }
+html:not([data-lp-legacy]) .hp .hp-week .hp-kick { color: var(--lp-ink); font-size: 14px; }
+html:not([data-lp-legacy]) .hp .hp-week .hp-shead__sub { color: var(--lp-ink); font-size: 1.25rem; font-weight: 700; line-height: 1.3; max-width: 68ch; margin-top: 0; }
+html:not([data-lp-legacy]) .hp .hp-week .hp-shead__sub a { color: var(--lp-ink); text-decoration: none; }
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp .hp-week__in { padding-inline: 0; }
+html:not([data-lp-legacy]) .hp .hp-week .hp-btn, html:not([data-lp-legacy]) .hp .hp-week .hp-btn:hover { padding: 0 0 3px; border: 0; border-bottom: 2px solid var(--lp-lime); border-radius: 0; background: transparent; box-shadow: none; color: var(--lp-ink); transform: none; min-height: 0; }
 body .wkh__list { list-style: none; margin: 0; padding: 0; }
 body .wkh__row { border-top: 1.5px solid var(--lp-line); }
 body .wkh__row--lead { border-top: 6px solid var(--lp-lime); }
