@@ -1,0 +1,151 @@
+/* Header ink bar (19 Dec 2026). The header is an ink bar in both themes, built to the
+   approved mockup: a top strip (tagline left, lime countdown right, hairline under it),
+   a tri-colour stripe on the top edge, and below it the row with Our Call and Known Issue
+   on the left, the serif wordmark in the middle, Fine Print and The record on the right,
+   each side between two hairlines.
+   The strip is not sticky. It scrolls away and the sticky row stays as the compact bar.
+   The logo is centred with position, not transform on .masthead: the drawer is a fixed
+   child of .masthead and a transform there would trap it.
+   Replaces header-a.css. Loaded after minimal-d17.css. Fraunces is used for the wordmark
+   only; the rest of the site stays Inter. Hex values here are the bar itself, the same in
+   both themes, so they are not role tokens. */
+
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) {
+  --hk-bar: #131218;
+  --hk-cream: #F6F3EA;
+  --hk-mut: #B9B4C4;
+  --hk-line: rgba(246, 243, 234, .16);
+  --hk-lime: #CDE063;
+  --hk-w: min(1120px, calc(100% - 24px));
+  --hk-row: var(--q-head-h);
+}
+@media (min-width: 1180px) {
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) { --hk-w: min(1200px, calc(100% - 24px)); --hk-row: 80px; }
+  html.lp-stuck:not([data-lp-legacy]) body.lp-quiet:not(#q) { --hk-row: 62px; }
+}
+
+/* the whole bar reads on the ink tokens, in light and dark */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) :is(.masthead, .dateline) {
+  --q-ink: var(--hk-cream); --q-mut: var(--hk-mut); --q-olive: var(--hk-lime);
+  --q-pill: rgba(246, 243, 234, .10); --q-line: var(--hk-line); --q-card: #1B1A22;
+  --lp-ink: var(--hk-cream); --lp-ground: var(--hk-bar); --ink: var(--hk-cream);
+  color: var(--hk-cream);
+}
+/* dark page ground is close to the bar, so give the bar a faint edge; the seam between strip and row has none */
+html[data-theme="dark"] body.lp-quiet:not(#q) .dateline { box-shadow: inset 1px 0 0 rgba(246, 243, 234, .10), inset -1px 0 0 rgba(246, 243, 234, .10), inset 0 1px 0 rgba(246, 243, 234, .10); }
+html[data-theme="dark"] body.lp-quiet:not(#q) .masthead { box-shadow: inset 1px 0 0 rgba(246, 243, 234, .10), inset -1px 0 0 rgba(246, 243, 234, .10), inset 0 -1px 0 rgba(246, 243, 234, .10); }
+html.lp-stuck[data-theme="dark"] body.lp-quiet:not(#q) .masthead { box-shadow: inset 0 0 0 1px rgba(246, 243, 234, .10); }
+
+/* strip */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .dateline {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: var(--hk-w); margin: calc(10px + env(safe-area-inset-top)) auto 0;
+  padding: 18px 24px 11px; background: var(--hk-bar); border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid var(--hk-line);
+  font-family: "Inter", system-ui, sans-serif; font-size: .8125rem; font-weight: 600; line-height: 1.2;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--hk-mut);
+}
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .dateline::before,
+html.lp-stuck:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, #CDE063 0 34%, #19C3AE 34% 67%, #F5C04A 67%); pointer-events: none;
+}
+.dateline__lead { margin: 0; }
+.dateline__next { margin: 0; color: inherit; text-decoration: none; white-space: nowrap; }
+.dateline__next:hover { color: var(--hk-cream); }
+.dateline__next:focus-visible { outline: 2px solid var(--hk-lime); outline-offset: 3px; border-radius: 2px; }
+.dateline__next[hidden], .dateline__static[hidden], .dateline__live[hidden] { display: none; }
+.dateline b { color: var(--hk-lime); font-weight: 800; font-variant-numeric: tabular-nums; }
+.dateline__short { display: none; }
+@media (max-width: 760px) {
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .dateline { justify-content: center; padding: 16px 14px 9px; }
+  .dateline__lead { display: none; }
+  .dateline__long { display: none; }
+  .dateline__short { display: inline; }
+}
+@media print { .dateline { display: none; } }
+
+/* bar */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead {
+  width: var(--hk-w); margin: 0 auto; background: var(--hk-bar) !important; border-radius: 0 0 16px 16px;
+}
+html.lp-stuck:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead { border-radius: 16px; }
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead__inner {
+  background: transparent !important; border-radius: 0 !important; height: var(--hk-row); transition: height .18s ease;
+}
+@media (min-width: 769px) { html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead__inner { padding: 0 24px; } }
+
+/* wordmark: serif, lowercase, solid lime cursor */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .brand-logo__title {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif; font-optical-sizing: auto;
+  font-variation-settings: normal; font-weight: 800; font-size: 30px; letter-spacing: -.02em; color: var(--hk-cream);
+}
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .brand-logo__cursor {
+  width: .3em; height: .62em; margin-left: .08em; background: var(--hk-lime); box-shadow: none;
+}
+@media (min-width: 769px) {
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .brand-logo--masthead .brand-logo__title { font-size: 40px; transition: font-size .18s ease; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .brand-logo--masthead .brand-logo__mark svg { width: 44px; height: 44px; transition: width .18s ease, height .18s ease; }
+  html.lp-stuck:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .brand-logo--masthead .brand-logo__title { font-size: 30px; }
+  html.lp-stuck:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .brand-logo--masthead .brand-logo__mark svg { width: 34px; height: 34px; }
+}
+
+/* groups are invisible wrappers until the wide layout */
+html body .nav__group { display: contents; }
+html body .nav .nav__link#nav-record { display: none; }
+html body .nav #nav-record::before { content: none; }
+
+@media (min-width: 1180px) {
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead__inner { position: relative; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead__branding {
+    position: absolute; left: 50%; top: 0; bottom: 0; z-index: 1; display: flex; align-items: center; transform: translateX(-50%);
+  }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead__actions { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 0; --lh: 156px; --tw: 150px; }
+  html.lp-stuck:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead__actions { --lh: 130px; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .nav { display: contents; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .nav__group {
+    display: flex; align-items: center; gap: 24px; padding: 14px 0;
+    border-top: 1px solid var(--hk-line); border-bottom: 1px solid var(--hk-line);
+  }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .nav__group--l { width: calc(50% - var(--lh)); justify-content: flex-start; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .nav__group--r { width: calc(50% - var(--lh) - var(--tw)); margin-left: auto; justify-content: flex-end; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .nav .nav__link {
+    padding: 0; border-radius: 0; background: transparent; gap: 8px;
+    font-family: "Inter", system-ui, sans-serif; font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--hk-cream);
+  }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .nav .nav__link:hover { background: transparent; color: var(--hk-lime); }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .nav .nav__link.is-active {
+    background: transparent; color: var(--hk-cream); text-decoration: underline; text-decoration-color: var(--hk-lime);
+    text-decoration-thickness: 2px; text-underline-offset: 6px;
+  }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .nav .nav__link#nav-record { display: inline-flex; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .nav .nav__link#nav-about { display: none; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .wa-header { margin-left: 12px; }
+  /* search is a round button here and opens into the nav's space */
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .header-search { width: 40px; height: 40px; padding: 0 0 0 36px; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .header-search__input::placeholder { color: transparent; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .header-search__kbd { display: none; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .header-search:focus-within { width: 260px; padding-right: 32px; }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .header-search:focus-within .header-search__input::placeholder { color: var(--q-mut); }
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead__actions:has(.header-search:focus-within) .nav { display: none; }
+}
+
+/* phones: the global rules force the wordmark to 16 to 20px; the serif needs a little more */
+@media (max-width: 768px) {
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .brand-logo__title { font-size: 26px !important; }
+}
+@media (max-width: 360px) {
+  html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead .brand-logo__title { font-size: 23px !important; }
+}
+
+/* The drawer is a child of .masthead but is a page-coloured panel, not part of the ink bar.
+   Hand it the page tokens back. --pg-* copy the values the page itself has, in either theme. */
+:root {
+  --pg-q-ink: var(--q-ink); --pg-q-mut: var(--q-mut); --pg-q-olive: var(--q-olive); --pg-q-pill: var(--q-pill);
+  --pg-q-line: var(--q-line); --pg-q-card: var(--q-card); --pg-lp-ink: var(--lp-ink); --pg-lp-ground: var(--lp-ground); --pg-ink: var(--ink);
+}
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) :is(.mobile-menu-drawer, .mobile-menu-backdrop) {
+  --q-ink: var(--pg-q-ink); --q-mut: var(--pg-q-mut); --q-olive: var(--pg-q-olive); --q-pill: var(--pg-q-pill);
+  --q-line: var(--pg-q-line); --q-card: var(--pg-q-card); --lp-ink: var(--pg-lp-ink); --lp-ground: var(--pg-lp-ground); --ink: var(--pg-ink);
+  color: var(--pg-q-ink);
+}
