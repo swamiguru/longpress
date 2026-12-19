@@ -54,6 +54,14 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 16px 16px 0 0; pointer-events: none;
   background: linear-gradient(90deg, #CDE063 0 34%, #19C3AE 34% 67%, #F5C04A 67%);
 }
+/* The bar floats 10px below the top edge. When it sticks, page content would show in that strip,
+   so a fixed page-coloured band covers it. It is a real element: every .masthead pseudo-element
+   is switched off by minimal-d17.css. Fixed, not wide, so it adds no horizontal scroll. */
+html body .masthead__gap { display: none; }
+html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead__gap {
+  display: block; position: fixed; top: 0; left: 0; right: 0; height: calc(10px + env(safe-area-inset-top));
+  background: var(--pg-lp-ground); z-index: -1; pointer-events: none;
+}
 html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead__inner {
   background: transparent !important; border-radius: 0 !important; height: var(--hk-row); transition: height .18s ease;
 }
