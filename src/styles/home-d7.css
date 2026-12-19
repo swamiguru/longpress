@@ -4,7 +4,7 @@
    Three colours, one per pillar, everything else ink and paper:
      Daily Five  lime   #CDE063  (olive #566700 for small text)
      Known Issue teal   #19C3AE
-     Fine Print  yellow #F5C04A  (warm; band #FAEBC6, card #FDF6E3)
+     Fine Print  orchid #7B2FE0  (band #EDE2FB, card #F7F3FD; marker highlighter stays yellow)
    Lime and teal never carry small text on a light ground (1.25:1 and
    2.1:1 on white). They are fields, bars, underlines and buttons.
    Display face: "Inter". Standfirsts stay Source Serif 4, UI "Inter",
@@ -168,7 +168,7 @@ html:not([data-lp-legacy]) .hp {
   .hp-fp .hp-shead h2 { color: var(--lp-ink); font-variation-settings: var(--lp-fr-calm); font-size: clamp(44px, 8vw, 76px); margin: 10px 0 12px; }
   .hp-fp .hp-shead__sub { color: var(--lp-ink); font-size: 20px; }
   .hp-fp .hp-btn { background: var(--lp-fp-card); border: 2px solid var(--lp-line); box-shadow: 3px 3px 0 var(--lp-line); }
-  .hp-fp .hp-btn:hover { background: var(--lp-fp); box-shadow: 3px 3px 0 var(--lp-line); }
+  .hp-fp .hp-btn:hover { background: var(--lp-fp); color: var(--lp-fp-on); box-shadow: 3px 3px 0 var(--lp-line); }
   .hp-fpl { display: block; padding: 0; background: transparent; border: 0; box-shadow: none; position: relative; }
   .hp-fpl:hover { transform: none; box-shadow: none; }
   .hp-fpl__img { aspect-ratio: auto; height: clamp(240px, 52vw, 340px); margin: 0; border: 2px solid var(--lp-line); background: var(--lp-fp-band); }
@@ -185,9 +185,9 @@ html:not([data-lp-legacy]) .hp {
   .hp-fp__kick { color: var(--lp-ink); }
   .hp-fpl__stamp { background: var(--lp-block); color: #FFFFFF; }
   .hp-fpl__title { font-family: var(--lp-fr); font-variation-settings: var(--lp-fr-calm); font-weight: 700; font-size: clamp(26px, 4vw, 40px); line-height: 1.06; letter-spacing: -.012em; }
-  .hp-fpl__rs { background: var(--lp-fp); color: var(--lp-on-field); }
+  .hp-fpl__rs { background: var(--lp-fp); color: var(--lp-fp-on); }
   .hp-fpl__line { font-size: 18px; line-height: 1.55; color: var(--lp-ink); }
-  .hp-fpl__chip--yellow { background: var(--lp-fp); }
+  .hp-fpl__chip--yellow { background: var(--lp-fp); color: var(--lp-fp-on); }
   .hp-fpl__chip--ink { background: var(--lp-block); color: #FFFFFF; }
   .hp-fpl__row { border-bottom-color: var(--fp-rule, #E8DDBE); }
   .hp-fpo__n { font: 600 var(--lp-idx)/1 "Inter", var(--mono); letter-spacing: .02em; }
@@ -207,7 +207,7 @@ html:not([data-lp-legacy]) .hp {
   html:not([data-lp-legacy]) .hp .hp-door-m { color: var(--lp-on-field); border: 2px solid var(--lp-line); box-shadow: none; font-size: 13px; padding-inline: 2px; letter-spacing: 0; white-space: nowrap; justify-content: center; }
   html:not([data-lp-legacy]) .hp .hp-door-m--daily { background: var(--lp-lime); }
   html:not([data-lp-legacy]) .hp .hp-door-m--ki { background: var(--lp-teal); }
-  html:not([data-lp-legacy]) .hp .hp-door-m--fp { background: var(--lp-fp); }
+  html:not([data-lp-legacy]) .hp .hp-door-m--fp { background: var(--lp-fp); color: var(--lp-fp-on); }
 }
 
 /* ---------- fewer rules: space and type do the separating ---------- */

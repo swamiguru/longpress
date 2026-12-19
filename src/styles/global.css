@@ -3896,7 +3896,7 @@ a.wa-header:hover { color: #fff; }
    ============================================================ */
 .hp-fp {
   position: relative; left: 50%; width: 100vw; margin-left: -50vw;
-  background-color: #F0DB8C; color: #111111;
+  background-color: var(--lp-fp, #7B2FE0); color: var(--lp-fp-on, #FFFFFF);
   border-top: 5px solid #111111;
   /* legal-pad rules: the page you'd actually read the small print on */
   background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(17,17,17,.07) 31px 32px);
@@ -3930,7 +3930,7 @@ a.wa-header:hover { color: #fff; }
 .hp-fpl__who { font: 600 14px/1.35 "Inter", var(--mono); }
 .hp-fpl__chip { flex: none; font: 600 14px/1 "Inter", var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; }
 .hp-fpl__chip--ink { background: #111111; color: #F6F1E3; }
-.hp-fpl__chip--yellow { background: #F0DB8C; color: #111111; border: 1px solid #111111; padding: 3px 6px; }
+.hp-fpl__chip--yellow { background: var(--lp-fp, #7B2FE0); color: var(--lp-fp-on, #FFFFFF); border: 1px solid #111111; padding: 3px 6px; }
 .hp-fpl__chip--outline { border: 1px solid #111111; color: #111111; padding: 3px 6px; }
 .hp-fpl__more { font: 600 14px/1 "Inter", var(--mono); }
 
@@ -3961,11 +3961,11 @@ main:has(.hp-fp) { padding-bottom: 0; }
 @media (max-width: 719px) {
   .hp-doors-m:has(.hp-door-m--fp) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .hp-doors-m:has(.hp-door-m--fp) .hp-door-m { font-size: 14px; padding-inline: 4px; }
-  .hp-door-m--fp, .hp .hp-door-m--fp { background: #F0DB8C; color: #111111; }
+  .hp-door-m--fp, .hp .hp-door-m--fp { background: var(--lp-fp, #7B2FE0); color: var(--lp-fp-on, #FFFFFF); }
 }
 
 /* About: the third pillar card */
-.pg--about .about-pillar-card--fp { background: #F0DB8C; color: #111111; border-color: #111111; border-top: 8px solid #111111; box-shadow: 6px 6px 0 #111111; }
+.pg--about .about-pillar-card--fp { background: var(--lp-fp, #7B2FE0); color: var(--lp-fp-on, #FFFFFF); border-color: #111111; border-top: 8px solid #111111; box-shadow: 6px 6px 0 #111111; }
 .pg--about .about-pillar-card--fp h3, .pg--about .about-pillar-card--fp strong,
 .pg--about .about-pillar-card--fp .about-pillar-card__eyebrow,
 .pg--about .about-pillar-card--fp .dispatch-card__link { color: #111111 !important; }
