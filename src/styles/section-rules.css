@@ -1,0 +1,22 @@
+/* Section rules (21 Dec 2026). Deliberately minimal: three faint horizontal hairlines on the
+   homepage (above Known Issue, Fine Print, Our Call) and one on Fine Print articles.
+   Loaded after minimal-d17.css, which switches hairlines off. Colour is --q-line
+   (10% ink in light, 12% cream in dark), a role token, so both themes follow. */
+
+/* Homepage: drawn as ::before so the line matches the text column, not the padded box. */
+html body .hp-band__in, html body .hp-fp__in, html body .hp-week__in { position: relative; }
+html body .hp-band__in::before, html body .hp-fp__in::before, html body .hp-week__in::before {
+  content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 0;
+  border-top: 1px solid var(--q-line); pointer-events: none;
+}
+@media (min-width: 641px) {
+  html body .hp-band__in::before, html body .hp-fp__in::before { left: 24px; right: 24px; }
+}
+/* .hp-week__in has no inline padding of its own, so its rule runs edge to edge of the box */
+html body .hp-week__in::before { left: 0; right: 0; }
+/* equal space either side of each rule (D17 left up to 88px below it) */
+html body .hp-band, html body .hp-fp, html body .hp-week { margin-top: clamp(28px, 4vw, 44px); }
+html body .hp-band__in, html body .hp-fp__in, html body .hp-week__in { padding-top: clamp(28px, 4vw, 44px); }
+
+/* Fine Print article: one hairline, above the change log and sources. */
+html body .fp-article .fp-log { border-top: 1px solid var(--q-line); padding-top: 32px; }
