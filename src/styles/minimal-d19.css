@@ -32,19 +32,19 @@ html:not([data-lp-legacy]) body:not(#a):not(#b) {
 /* ---- 3. Carousels: plain columns on the page ground ---- */
 html:not([data-lp-legacy]) body:not(#a):not(#b) {
   .ec, .hp .ec, .hp .ec--fp, .ec--fp { padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
-  .ec .ec__head { padding: 0; min-height: 0; margin: 0 0 12px; border-top: 2px solid var(--lp-ink); padding-top: 12px; }
+  .ec .ec__head { padding: 12px 0 0; min-height: 0; margin: 0 0 8px; border-top: 1px solid var(--lp-rule); }
   .ec .ec__label { font: 700 .8125rem/1.3 var(--lp-fr); letter-spacing: .08em; text-transform: uppercase; color: var(--lp-muted); }
   .ec .ec__btn, .ec .ec__btn:hover { width: 36px; height: 36px; background: transparent; border: 1px solid var(--lp-rule); box-shadow: none; color: var(--lp-ink); }
   .ec .ec__btn:hover { border-color: var(--lp-ink); }
   .ec .ec__track { gap: 28px; padding: 0 0 12px; scroll-padding-inline: 0; }
   .ec .ec__item { flex-basis: min(260px, 74%); }
-  .ec .ec__card { padding: 12px 0 0; background: transparent; border: 0; border-top: 1px solid var(--lp-rule); border-radius: 0; box-shadow: none; }
+  .ec .ec__card { padding: 4px 0 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
   .ec .ec__card:hover { background: transparent; }
   .ec .ec__card:hover .ec__title, .ec .ec__card:focus-visible .ec__title { text-decoration: underline; text-decoration-color: var(--lp-lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .ec .ec__meta { color: var(--lp-muted); font-size: .8125rem; }
   .ec .ec__title { color: var(--lp-ink); font-weight: 600; }
   .ec .ec__go { display: none; }
-  .ec__bar { height: 2px; width: 96px; margin: 4px 0 0; border-radius: 0; background: var(--lp-rule); }
+  .ec__bar { height: 2px; width: 96px; margin: 12px 0 0; border-radius: 0; background: var(--lp-rule); }
   .ec__thumb { background: var(--lp-ink); border-radius: 0; }
   .ec.is-live:not(.at-end) .ec__track:not(:has(:focus-visible)) { -webkit-mask-image: none; mask-image: none; }
   @media (min-width: 901px) { .ec .ec__item { flex-basis: calc((100% - 56px) / 3); } }
@@ -81,7 +81,7 @@ html body:not(#a):not(#b) .side-latest__blk,
 html body:not(#a):not(#b) .side-latest__blk--ki,
 html body:not(#a):not(#b) .side-latest__blk--fp { border: 0 !important; border-top: 2px solid var(--lp-ink) !important; border-radius: 0 !important; }
 html body:not(#a):not(#b) .side-latest__all { border: 0 !important; border-radius: 0 !important; text-decoration-color: var(--lp-lime) !important; }
-html body:not(#a):not(#b) .ec .ec__card { border: 0 !important; border-top: 1px solid var(--lp-rule) !important; border-radius: 0 !important; }
+html body:not(#a):not(#b) .ec .ec__card { border: 0 !important; border-radius: 0 !important; }
 
 /* ---- 6. Header (21 Dec 2026): no lime strip, flat icons. Lime stays in the mark and the cursor. ---- */
 html:not([data-lp-legacy]) body.lp-quiet:not(#q):not(#a) .masthead :is(.header-search, .header-search-trigger, .theme-toggle) { background: transparent; box-shadow: none; }
