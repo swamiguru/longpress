@@ -50,10 +50,6 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead {
   position: sticky; width: var(--hk-w); margin: calc(10px + env(safe-area-inset-top)) auto 0;
   background: var(--hk-bar) !important; border-radius: 16px;
 }
-html:not([data-lp-legacy]) body.lp-quiet:not(#q) .masthead::before {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 16px 16px 0 0; pointer-events: none;
-  background: #B9D235;
-}
 /* The bar floats 10px below the top edge. When it sticks, page content would show in that strip,
    so a fixed page-coloured band covers it. It is a real element: every .masthead pseudo-element
    is switched off by minimal-d17.css. Fixed, not wide, so it adds no horizontal scroll. */
