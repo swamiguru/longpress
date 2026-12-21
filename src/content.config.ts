@@ -259,6 +259,13 @@ const finePrint = defineCollection({
       )
       .max(3)
       .optional(),
+    /**
+     * The one status that goes on the verdict stamp. Same keys as the apply rows.
+     * Leave it out and the stamp uses the first apply row. Only an explicit
+     * 'act' pins a piece to the top of /fine-print, so set it when there is
+     * something to do before a deadline, and change it once the deadline passes.
+     */
+    headlineStatus: z.enum(['no-change', 'you-pay', 'act', 'check']).optional(),
     /** "Does this apply to you?" - one row per kind of reader. */
     applies: z
       .array(
@@ -312,6 +319,7 @@ const finePrint = defineCollection({
   }).superRefine((d, ctx) => {
     if (d.heroImage && !d.heroImageAlt) ctx.addIssue({ code: 'custom', path: ['heroImageAlt'], message: 'heroImage needs heroImageAlt' });
     if (d.bodyImage && !d.bodyImageAlt) ctx.addIssue({ code: 'custom', path: ['bodyImageAlt'], message: 'bodyImage needs bodyImageAlt' });
+    if (d.headlineStatus && !d.applies.some((a) => a.status === d.headlineStatus)) ctx.addIssue({ code: 'custom', path: ['headlineStatus'], message: 'headlineStatus must match the status of one "Does this apply to you?" row' });
   }),
 });
 

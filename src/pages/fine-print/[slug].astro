@@ -12,6 +12,8 @@ import StoryRail from '../../components/StoryRail.astro';
 import { railForFinePrint } from '../../lib/rail';
 import { fpPlain } from '../../lib/text/finePrint';
 import { fpInline, FP_STATUS } from '../../lib/text/finePrint';
+import { fpStamp } from '../../lib/verdict';
+import Stamp from '../../components/Stamp.astro';
 import '../../styles/fine-print.css';
 import '../../styles/chrome-d7.css';
 import '../../styles/pillar-d7.css';
@@ -19,6 +21,7 @@ import '../../styles/fp-d7.css';
 import '../../styles/calm-pages-d9.css';
 import '../../styles/fade-d11.css';
 import '../../styles/rail.css';
+import '../../styles/verdict.css';
 
 export async function getStaticPaths() {
   const all = await getCollection('finePrint', ({ data }) => !data.draft);
@@ -43,6 +46,10 @@ const d = entry.data;
 const n = d.sources.length;
 const t = (s: string) => fpInline(s, n);
 const railItems = railForFinePrint(others);
+const stamp = fpStamp(d);
+// Up to two key figures under the verdict, and only a number the one-liner does not already say.
+const oneLinePlain = fpPlain(d.oneLine);
+const verdictFigs = (d.keyFigures ?? []).filter((f) => !oneLinePlain.includes(f.big)).slice(0, 2);
 const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 // Reading time across every text field: ~220 words a minute, never under 2.
@@ -90,7 +97,7 @@ const faqItems = [
 
     <header class="ph ph--story">
       <div class="ph__tags">
-        <span class="ph__tag">Explainer &middot; {d.category}</span>
+        <span class="ph__tag ph__tag--pillar">Fine Print &middot; {d.category}</span>
       </div>
       <h1 class="ph__title">{d.title}</h1>
       <div class="byline">
@@ -108,6 +115,21 @@ const faqItems = [
       </div>
     </header>
 
+    <section class="vb" aria-label="The answer">
+      <Stamp state={stamp.state} label={stamp.label} size="lg" />
+      <p class="vb__sentence" set:html={t(d.oneLine)} />
+      {verdictFigs.length > 0 && (
+        <ul class="vb__figs">
+          {verdictFigs.map((f) => <li><b>{f.big}</b><span>{f.label}</span></li>)}
+        </ul>
+      )}
+      <p class="vb__meta">
+        Last checked <time datetime={d.lastChecked.toISOString()}>{dateFmt.format(d.lastChecked)}</time>
+        {d.nextCheck && <> &middot; Next check <time datetime={d.nextCheck.toISOString()}>{dateFmt.format(d.nextCheck)}</time></>}
+        &middot; Read from {n} {n === 1 ? 'source' : 'sources'}
+      </p>
+    </section>
+
     {d.heroImage && (
       <figure class="fp-img fp-img--hero">
         <img src={d.heroImage} srcset={`${imgSet(d.heroImage)}-800w.webp 800w, ${d.heroImage} 1600w`} sizes="(max-width: 800px) 100vw, 760px" width="1600" height="900" alt={d.heroImageAlt} loading="eager" fetchpriority="high" decoding="async" />
@@ -117,28 +139,6 @@ const faqItems = [
 
     <div class="story-grid">
     <article class="fp-article" data-rail-body>
-
-      {d.keyFigures && d.keyFigures.length > 0 && (
-        <section class="fp-figs" aria-label="Key figures">
-          {d.keyFigures.map((f) => (
-            <div class={`fp-fig${f.highlight ? ' fp-fig--hl' : ''}`}>
-              <div class="fp-fig__big">{f.big}</div>
-              <div class="fp-fig__label">{f.label}</div>
-            </div>
-          ))}
-        </section>
-      )}
-
-      <div class="fp-trust">
-        <div><span>Last checked</span><b><time datetime={d.lastChecked.toISOString()}>{dateFmt.format(d.lastChecked)}</time></b></div>
-        {d.nextCheck && <div><span>Next check</span><b><time datetime={d.nextCheck.toISOString()}>{dateFmt.format(d.nextCheck)}</time></b></div>}
-        <div><span>Read from</span><b>{n} {n === 1 ? 'source' : 'sources'}</b></div>
-      </div>
-
-      <section class="fp-oneline" data-fp-block aria-labelledby="fp-oneline">
-        <h2 id="fp-oneline" class="fp-label">In one line</h2>
-        <p set:html={t(d.oneLine)} />
-      </section>
 
       <section class="fp-section" data-fp-block aria-labelledby="fp-applies">
         <h2 id="fp-applies" class="fp-h2">Does this apply to you?</h2>
@@ -150,7 +150,7 @@ const faqItems = [
               <div class="fp-check">
                 <div class="fp-check__top">
                   <div class="fp-check__who">{a.who}</div>
-                  <span class={`fp-chip fp-chip--${s.tone}`}>{s.label}</span>
+                  <span class={`fp-chip fp-chip--${s.tone} fp-chip--${a.status}`}>{s.label}</span>
                 </div>
                 <p class="fp-check__text" set:html={t(a.text)} />
               </div>
@@ -158,6 +158,24 @@ const faqItems = [
           })}
         </div>
       </section>
+
+      {d.steps.length > 0 && (
+        <section class="fp-section" data-fp-block aria-labelledby="fp-steps">
+          <h2 id="fp-steps" class="fp-h2">What to do</h2>
+          <ol class="fp-steps">
+            {d.steps.map((s, i) => (
+              <li><span class="fp-steps__n" aria-hidden="true">{i + 1}</span><span set:html={t(s)} /></li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {d.bodyImage && d.bodyImageAfter === 'steps' && (
+        <figure class="fp-img">
+          <img src={d.bodyImage} srcset={`${imgSet(d.bodyImage)}-800w.webp 800w, ${d.bodyImage} 1600w`} sizes="(max-width: 800px) 100vw, 760px" width="1600" height="900" alt={d.bodyImageAlt} loading="lazy" decoding="async" />
+          {d.bodyImageCaption && <figcaption>{d.bodyImageCaption}</figcaption>}
+        </figure>
+      )}
 
       {d.rules.length > 0 && (
         <section class="fp-section" data-fp-block aria-labelledby="fp-rules">
@@ -187,8 +205,7 @@ const faqItems = [
           <h2 id="fp-costs" class="fp-h2">{d.costs.title}</h2>
           {d.costs.note && <p class="fp-lede" set:html={t(d.costs.note)} />}
           <div class="fp-receipt">
-            <div class="fp-receipt__tear fp-receipt__tear--t" aria-hidden="true"></div>
-            <div class="fp-receipt__body">
+                        <div class="fp-receipt__body">
               <div class="fp-receipt__head">{d.costs.payerLabel}</div>
               <ul class="fp-receipt__rows">
                 {d.costs.rows.map((r) => (
@@ -202,30 +219,11 @@ const faqItems = [
                 <div class="fp-receipt__total"><span>{d.costs.footer.label}</span><span class="fp-hl">{d.costs.footer.amount}</span></div>
               )}
             </div>
-            <div class="fp-receipt__tear fp-receipt__tear--b" aria-hidden="true"></div>
           </div>
         </section>
       )}
 
       {d.bodyImage && d.bodyImageAfter === 'costs' && (
-        <figure class="fp-img">
-          <img src={d.bodyImage} srcset={`${imgSet(d.bodyImage)}-800w.webp 800w, ${d.bodyImage} 1600w`} sizes="(max-width: 800px) 100vw, 760px" width="1600" height="900" alt={d.bodyImageAlt} loading="lazy" decoding="async" />
-          {d.bodyImageCaption && <figcaption>{d.bodyImageCaption}</figcaption>}
-        </figure>
-      )}
-
-      {d.steps.length > 0 && (
-        <section class="fp-section" data-fp-block aria-labelledby="fp-steps">
-          <h2 id="fp-steps" class="fp-h2">What to do</h2>
-          <ol class="fp-steps">
-            {d.steps.map((s, i) => (
-              <li><span class="fp-steps__n" aria-hidden="true">{i + 1}</span><span set:html={t(s)} /></li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {d.bodyImage && d.bodyImageAfter === 'steps' && (
         <figure class="fp-img">
           <img src={d.bodyImage} srcset={`${imgSet(d.bodyImage)}-800w.webp 800w, ${d.bodyImage} 1600w`} sizes="(max-width: 800px) 100vw, 760px" width="1600" height="900" alt={d.bodyImageAlt} loading="lazy" decoding="async" />
           {d.bodyImageCaption && <figcaption>{d.bodyImageCaption}</figcaption>}

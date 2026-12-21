@@ -2,29 +2,21 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { fpPlain } from '../../lib/text/finePrint';
-import { getResponsiveImage } from '../../lib/images';
-import { existsSync } from 'node:fs';
-import { publicFile } from '../../lib/seo/og.mjs';
+import Stamp from '../../components/Stamp.astro';
+import { fpStamp } from '../../lib/verdict';
 import '../../styles/fine-print.css';
 import '../../styles/chrome-d7.css';
 import '../../styles/pillar-d7.css';
 import '../../styles/fp-d7.css';
+import '../../styles/verdict.css';
 
 const pieces = (await getCollection('finePrint', ({ data }) => !data.draft))
   .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
-const FP_FALLBACK_IMG = '/images/fine-print/default.png';
-// Heroes are 1600x900 (scripts/og/illustrate.py) with an -800w copy. Offering only
-// the 800w left the cards soft on 2x and 3x phones, where they render at 100vw.
-const heroSrcset = (hero?: string) =>
-  hero && /\.webp$/.test(hero) && existsSync(publicFile(hero.replace(/\.webp$/, '-800w.webp')))
-    ? `${hero.replace(/\.webp$/, '-800w.webp')} 800w, ${hero} 1600w`
-    : undefined;
-const cardImg = (p: (typeof pieces)[number], lead: boolean) =>
-  getResponsiveImage(p.data.heroImage ?? FP_FALLBACK_IMG, {
-    aspectRatio: '16/9',
-    customSizes: lead ? '(max-width: 720px) 100vw, 560px' : '(max-width: 720px) 100vw, 540px',
-    customSrcset: heroSrcset(p.data.heroImage),
-  });
+// The newest piece leads. Up to two live "Act now" pieces (headlineStatus set to act on purpose,
+// never guessed from the first apply row) sit above the rest, each listed once.
+const [lead, ...rest] = pieces;
+const pinned = rest.filter((p) => p.data.headlineStatus === 'act').slice(0, 2);
+const rows = [...pinned, ...rest.filter((p) => !pinned.includes(p))];
 const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 <BaseLayout
@@ -37,50 +29,38 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short
 
   <div class="fp">
     <div class="fp-index">
-      <header class="ph ph--landing">
-        <span class="ph__tag">Explainers &middot; Up to two a week</span>
-        <h1 class="ph__title">
-          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="6" stroke-linecap="round"><line x1="20" y1="5" x2="20" y2="35"></line><line x1="7" y1="12.5" x2="33" y2="27.5"></line><line x1="7" y1="27.5" x2="33" y2="12.5"></line></g></svg>
-          Fine Print
-        </h1>
-        <p class="ph__stand">Fine print is the part of a contract, a bill or a government circular that most people skip, and it's usually where the catch is. These explainers read it for you from the source document, work out what it costs in <span class="fp-hl">rupees</span>, and stay up to date.</p>
-        <p class="ph__promise">Primary documents <span aria-hidden="true">&middot;</span> Rupee maths <span aria-hidden="true">&middot;</span> Kept current</p>
+      <header class="fph">
+        <h1 class="fph__name">Fine Print</h1>
+        <p class="fph__sentence">The rules, prices and service changes in India that most people skip, read from the source document and worked out in rupees.</p>
+        <p class="fph__facts">Up to two a week, Mondays and Thursdays. Every piece is re-checked on the 10th of each month.</p>
       </header>
 
       {pieces.length === 0 ? (
         <p class="fp-empty">The first explainers land soon. Follow the WhatsApp channel to get them first.</p>
       ) : (
-        <div class="fp-grid">
-          {pieces.map((p, i) => {
-            const img = cardImg(p, i === 0);
-            return (
-              <a href={`/fine-print/${p.data.slug}`} class:list={['fp-card', { 'fp-card--lead': i === 0 }]}>
-                <span class="fp-card__img" aria-hidden="true">
-                  <img
-                    src={img.src}
-                    srcset={img.srcset}
-                    sizes={img.sizes}
-                    width={img.width}
-                    height={img.height}
-                    alt=""
-                    loading={i < 2 ? 'eager' : 'lazy'}
-                    decoding="async"
-                  />
-                </span>
-                <span class="fp-card__body">
-                  <span class="fp-meta">
-                    <span>{p.data.category}</span>
-                    <time datetime={p.data.published.toISOString()}>{dateFmt.format(p.data.published)}</time>
-                    <span class="fp-stamp">Last checked {dateFmt.format(p.data.lastChecked)}</span>
-                  </span>
-                  <h2 class="fp-card__title">{p.data.title}</h2>
-                  <p class="fp-card__line">{fpPlain(p.data.oneLine)}</p>
-                  <span class="fp-card__more">Read the explainer &rarr;</span>
-                </span>
-              </a>
-            );
-          })}
-        </div>
+        <>
+          <a class="fl" href={`/fine-print/${lead.data.slug}`}>
+            <Stamp state={fpStamp(lead.data).state} label={fpStamp(lead.data).label} size="lg" />
+            <h2 class="fl__title">{lead.data.title}</h2>
+            <p class="fl__line">{fpPlain(lead.data.oneLine)}</p>
+            <p class="fl__meta">{lead.data.category} &middot; Last checked <time datetime={lead.data.lastChecked.toISOString()}>{dateFmt.format(lead.data.lastChecked)}</time></p>
+          </a>
+
+          <ul class="frows">
+            {rows.map((p) => {
+              const st = fpStamp(p.data);
+              return (
+                <li class="frow">
+                  <a href={`/fine-print/${p.data.slug}`}>
+                    <Stamp state={st.state} label={st.label} />
+                    <h2 class="frow__title">{p.data.title}</h2>
+                    <p class="frow__meta">{p.data.category} &middot; Last checked <time datetime={p.data.lastChecked.toISOString()}>{dateFmt.format(p.data.lastChecked)}</time></p>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
     </div>
   </div>
