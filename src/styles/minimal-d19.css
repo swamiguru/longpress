@@ -1,0 +1,84 @@
+/* ============================================================
+   MINIMAL CHROME (21 Dec 2026). Logo, sidebar, carousels, sources, rail.
+   Rule: text, hairlines and one lime underline. No tinted panels, no card
+   borders, shadows, chips, pills, bullets or thumbnails. Role tokens only.
+   Loads last; the doubled :not(#id) beats the quiet-d13 / home-top prefixes.
+   Labels stay at 13px or more.
+   ============================================================ */
+
+/* ---- 1. Logo: no idle motion. The press-and-hold ring still fills when held. ---- */
+html:not([data-lp-legacy]) body:not(#a):not(#b) {
+  .brand-logo--masthead .brand-logo__cursor { animation: none; }
+  .brand-logo--masthead.is-playing .mark-dot,
+  .brand-logo--masthead.is-playing .mark-arc { animation: none; }
+  .brand-logo:hover .brand-logo__mark { transform: none; }
+}
+
+/* ---- 2. Sidebar: two plain lists ---- */
+html:not([data-lp-legacy]) body:not(#a):not(#b) {
+  @media (min-width: 1200px) {
+    .side-latest { gap: 32px; }
+    .side-latest__blk, .side-latest__blk--fp { padding: 14px 0 0; background: transparent; border: 0; border-top: 2px solid var(--lp-ink); border-radius: 0; }
+    .side-latest__h { display: block; margin: 0 0 4px; padding: 0; background: transparent; border-radius: 0; font: 700 .8125rem/1.3 var(--lp-fr); letter-spacing: .08em; color: var(--lp-muted); }
+    .side-latest__list li + li { border-top: 1px solid var(--lp-rule); }
+    .side-latest__a { grid-template-columns: 1fr; padding: 12px 0; }
+    .side-latest__a::before { display: none; }
+    .side-latest__t { font-weight: 600; }
+    .side-latest__all { display: inline; margin-top: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; font: 600 .9375rem/1.4 var(--lp-fr); color: var(--lp-ink); text-decoration: underline; text-decoration-color: var(--lp-lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .side-latest__all:hover { background: transparent; }
+  }
+}
+
+/* ---- 3. Carousels: plain columns on the page ground ---- */
+html:not([data-lp-legacy]) body:not(#a):not(#b) {
+  .ec, .hp .ec, .hp .ec--fp, .ec--fp { padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+  .ec .ec__head { padding: 0; min-height: 0; margin: 0 0 12px; border-top: 2px solid var(--lp-ink); padding-top: 12px; }
+  .ec .ec__label { font: 700 .8125rem/1.3 var(--lp-fr); letter-spacing: .08em; text-transform: uppercase; color: var(--lp-muted); }
+  .ec .ec__btn, .ec .ec__btn:hover { width: 36px; height: 36px; background: transparent; border: 1px solid var(--lp-rule); box-shadow: none; color: var(--lp-ink); }
+  .ec .ec__btn:hover { border-color: var(--lp-ink); }
+  .ec .ec__track { gap: 28px; padding: 0 0 12px; scroll-padding-inline: 0; }
+  .ec .ec__item { flex-basis: min(260px, 74%); }
+  .ec .ec__card { padding: 12px 0 0; background: transparent; border: 0; border-top: 1px solid var(--lp-rule); border-radius: 0; box-shadow: none; }
+  .ec .ec__card:hover { background: transparent; }
+  .ec .ec__card:hover .ec__title, .ec .ec__card:focus-visible .ec__title { text-decoration: underline; text-decoration-color: var(--lp-lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .ec .ec__meta { color: var(--lp-muted); font-size: .8125rem; }
+  .ec .ec__title { color: var(--lp-ink); font-weight: 600; }
+  .ec .ec__go { display: none; }
+  .ec__bar { height: 2px; width: 96px; margin: 4px 0 0; border-radius: 0; background: var(--lp-rule); }
+  .ec__thumb { background: var(--lp-ink); border-radius: 0; }
+  .ec.is-live:not(.at-end) .ec__track:not(:has(:focus-visible)) { -webkit-mask-image: none; mask-image: none; }
+  @media (min-width: 901px) { .ec .ec__item { flex-basis: calc((100% - 56px) / 3); } }
+}
+
+/* ---- 4. Sources: a short list, links in normal case ---- */
+html:not([data-lp-legacy]) body:not(#a):not(#b) {
+  .brief__source { display: grid; gap: 8px; margin: 32px 0 0; padding: 14px 0 0; border-top: 1px solid var(--lp-rule); }
+  .brief__source-label { font: 700 .8125rem/1.3 var(--lp-fr); letter-spacing: .08em; text-transform: uppercase; color: var(--lp-muted); }
+  .brief__source-link { display: block; font: 400 .9375rem/1.4 var(--lp-fr); letter-spacing: 0; text-transform: none; color: var(--lp-ink); text-decoration: underline; text-decoration-color: var(--lp-rule); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .brief__source-link:hover { text-decoration-color: var(--lp-lime); text-decoration-thickness: 2px; }
+}
+
+/* ---- 5. Rail: the in-body unit on phone, the sidebar on desktop. Text only. ---- */
+html:not([data-lp-legacy]) body:not(#a):not(#b) {
+  .story-rail.story-rail, .story-rail.story-rail.is-inline { padding: 14px 0 0; background: transparent; border: 0; border-top: 2px solid var(--lp-ink); border-radius: 0; margin: 2.5rem 0; }
+  .story-rail.story-rail .rail__label { font: 700 .8125rem/1.3 var(--lp-fr); letter-spacing: .08em; color: var(--lp-muted); margin: 0 0 .25rem; }
+  .story-rail.story-rail .rail-card, .story-rail.story-rail .rail__item:first-child .rail-card { grid-template-columns: 1fr; gap: 0; min-height: 0; padding: .875rem 0; border-top: 1px solid var(--lp-rule); }
+  .story-rail.story-rail .rail__item:first-child .rail-card { border-top: 0; }
+  .story-rail.story-rail .rail-card__img, .story-rail.story-rail .rail__item:first-child .rail-card__img { display: none; }
+  .story-rail.story-rail .rail-card__kicker, .story-rail.story-rail .rail-card__meta { font-family: var(--lp-fr); }
+  .story-rail.story-rail .rail-card__title, .story-rail.story-rail .rail__item:first-child .rail-card__title { font: 600 1.0625rem/1.3 var(--lp-fr); }
+  @media (min-width: 1080px) {
+    .story-grid > .story-rail.story-rail, .fp .story-grid > .story-rail.story-rail { padding: 14px 0 0; background: transparent; border: 0; border-top: 2px solid var(--lp-ink); border-radius: 0; margin: 0; }
+  }
+  @media (min-width: 600px) and (max-width: 1079.98px) {
+    .story-rail.story-rail .rail__list { display: block; padding-bottom: 0; }
+    .story-rail.story-rail .rail-card { padding: .875rem 0; border-top: 1px solid var(--lp-rule); }
+  }
+}
+
+/* minimal-d17.css sets these borders with !important; match it so the hairlines show. */
+html body:not(#a):not(#b) .side-latest__blk,
+html body:not(#a):not(#b) .side-latest__blk--ki,
+html body:not(#a):not(#b) .side-latest__blk--fp { border: 0 !important; border-top: 2px solid var(--lp-ink) !important; border-radius: 0 !important; }
+html body:not(#a):not(#b) .side-latest__all { border: 0 !important; border-radius: 0 !important; text-decoration-color: var(--lp-lime) !important; }
+html body:not(#a):not(#b) .ec .ec__card { border: 0 !important; border-top: 1px solid var(--lp-rule) !important; border-radius: 0 !important; }
