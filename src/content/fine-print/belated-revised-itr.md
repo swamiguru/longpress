@@ -6,6 +6,7 @@ category: Tax
 published: 2026-12-10
 lastChecked: 2026-12-10
 nextCheck: 2027-01-10
+headlineStatus: act
 oneLine: >-
   If you haven't filed your return for FY 2025-26, ==31 December 2026 is the last day==, with a late fee of Rs 1,000 or Rs 5,000. If you filed and got something wrong, you now have until 31 March 2027 to revise it, free until 31 December and for a fee after that.[^1][^2]
 keyFigures:
