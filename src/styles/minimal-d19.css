@@ -82,3 +82,9 @@ html body:not(#a):not(#b) .side-latest__blk--ki,
 html body:not(#a):not(#b) .side-latest__blk--fp { border: 0 !important; border-top: 2px solid var(--lp-ink) !important; border-radius: 0 !important; }
 html body:not(#a):not(#b) .side-latest__all { border: 0 !important; border-radius: 0 !important; text-decoration-color: var(--lp-lime) !important; }
 html body:not(#a):not(#b) .ec .ec__card { border: 0 !important; border-top: 1px solid var(--lp-rule) !important; border-radius: 0 !important; }
+
+/* ---- 6. Header (21 Dec 2026): no lime strip, flat icons. Lime stays in the mark and the cursor. ---- */
+html:not([data-lp-legacy]) body.lp-quiet:not(#q):not(#a) .masthead :is(.header-search, .header-search-trigger, .theme-toggle) { background: transparent; box-shadow: none; }
+html:not([data-lp-legacy]) body.lp-quiet:not(#q):not(#a) .masthead :is(.header-search:hover, .header-search-trigger:hover, .theme-toggle:hover) { background: var(--lp-rule); }
+html:not([data-lp-legacy]) body.lp-quiet:not(#q):not(#a) .masthead .wa-header .wa-icon { color: var(--lp-ink); }
+html body .masthead .header-search:not(:focus-within):not(:hover) { background: transparent !important; box-shadow: none !important; }
