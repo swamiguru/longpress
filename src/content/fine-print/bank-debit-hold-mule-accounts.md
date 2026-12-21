@@ -7,6 +7,7 @@ category: Banking
 published: 2026-12-17
 lastChecked: 2026-12-15
 nextCheck: 2027-01-15
+headlineStatus: act
 oneLine: >-
   If your bank suspects money in your account came from fraud, it can block it, but from 1 July 2027 it has to ==tell you why, give you seven days to explain, and decide within seven days of your reply==. Stay silent and the hold continues and goes to the police.[^1][^2]
 keyFigures:

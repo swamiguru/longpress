@@ -1,0 +1,7 @@
+---
+/** The verdict stamp. Colour never carries the meaning alone: the word is always there,
+ *  and the four states also differ by fill and line (solid, dashed, filled). */
+interface Props { state: 'act' | 'commit' | 'wait' | 'none'; label: string; size?: 'lg' | 'sm'; }
+const { state, label, size = 'sm' } = Astro.props;
+---
+<span class:list={['vs', `vs--${state}`, `vs--${size}`]}>{label}</span>
