@@ -1,5 +1,6 @@
 ---
 slug: telecom-complaint-appeal-15-days
+cardDek: "TRAI's new complaint rules add round-the-clock help and app filing, and halve your appeal window to 15 days."
 title: "Telecom complaint rules: 15 days to appeal, not 30"
 description: "TRAI's new complaint rules give you round-the-clock help and app filing, but halve your appeal window to 15 days. Who's covered and what to do now."
 category: Telecom

@@ -1,5 +1,6 @@
 ---
 slug: bank-debit-hold-mule-accounts
+cardDek: "From 1 July 2027, a bank that blocks money it suspects is fraud-linked must tell you why and give you seven days to explain."
 title: "Bank account on hold: RBI's seven-day rule for suspected mule accounts"
 seoTitle: "RBI debit hold rules: 7 days to explain to your bank"
 description: "From 1 July 2027, a bank that blocks money it suspects is fraud-linked must tell you why and give you seven days to explain. Here's what to do."

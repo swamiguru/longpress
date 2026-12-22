@@ -1,5 +1,7 @@
 ---
 slug: "skip-support-without-human"
+cardTitle: "When AI answers first and a human costs extra"
+cardDek: "AI answers first at Zomato, Swiggy, PhonePe and Urban Company. Human help is often a paid tier."
 title: "Find the human before you pay"
 seoTitle: "AI customer support in India: find the human first"
 description: "AI answers first at Zomato, Swiggy, PhonePe and Urban Company. Human help is often a paid tier. How to check before you pay."

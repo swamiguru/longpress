@@ -1,5 +1,6 @@
 ---
 slug: "googlebook-ten-year-promise"
+cardDek: "Google says Googlebooks get updates for up to 10 years. Its record with laptops, tablets and Stadia is the test of that."
 title: "Will Google still back the Googlebook in 2036?"
 description: "Google says Googlebooks get updates for up to 10 years. Its record with laptops, tablets and Stadia says to read that promise closely before you pay $899."
 published: 2026-09-27

@@ -1,23 +1,25 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { fpPlain } from '../../lib/text/finePrint';
-import Stamp from '../../components/Stamp.astro';
-import { fpStamp } from '../../lib/verdict';
+import LandingHead from '../../components/LandingHead.astro';
+import PieceList from '../../components/PieceList.astro';
 import '../../styles/fine-print.css';
 import '../../styles/chrome-d7.css';
 import '../../styles/pillar-d7.css';
 import '../../styles/fp-d7.css';
-import '../../styles/verdict.css';
 
 const pieces = (await getCollection('finePrint', ({ data }) => !data.draft))
   .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
-// The newest piece leads. Up to two live "Act now" pieces (headlineStatus set to act on purpose,
-// never guessed from the first apply row) sit above the rest, each listed once.
-const [lead, ...rest] = pieces;
-const pinned = rest.filter((p) => p.data.headlineStatus === 'act').slice(0, 2);
-const rows = [...pinned, ...rest.filter((p) => !pinned.includes(p))];
-const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const rows = pieces.map((p) => ({
+  href: `/fine-print/${p.data.slug}`,
+  title: p.data.cardTitle ?? p.data.title,
+  dek: p.data.cardDek ?? p.data.description,
+  published: p.data.published,
+  image: p.data.heroImage ?? '/images/fine-print/default.png',
+  imageAlt: p.data.heroImageAlt,
+  label: 'Fine Print',
+  tags: [...new Set([p.data.category.toLowerCase(), ...p.data.topics.filter((t) => t !== 'india')])].slice(0, 3),
+}));
 ---
 <BaseLayout
   title="Fine Print: India's rules and prices, explained"
@@ -28,40 +30,13 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short
 >
 
   <div class="fp">
-    <div class="fp-index">
-      <header class="fph">
-        <h1 class="fph__name">Fine Print</h1>
-        <p class="fph__sentence">The rules, prices and service changes in India that most people skip, read from the source document and worked out in rupees.</p>
-        <p class="fph__facts">Up to two a week, Mondays and Thursdays. Every piece is re-checked on the 10th of each month.</p>
-      </header>
-
-      {pieces.length === 0 ? (
-        <p class="fp-empty">The first explainers land soon. Follow the WhatsApp channel to get them first.</p>
-      ) : (
-        <>
-          <a class="fl" href={`/fine-print/${lead.data.slug}`}>
-            <Stamp state={fpStamp(lead.data).state} label={fpStamp(lead.data).label} size="lg" />
-            <h2 class="fl__title">{lead.data.title}</h2>
-            <p class="fl__line">{fpPlain(lead.data.oneLine)}</p>
-            <p class="fl__meta">{lead.data.category} &middot; Last checked <time datetime={lead.data.lastChecked.toISOString()}>{dateFmt.format(lead.data.lastChecked)}</time></p>
-          </a>
-
-          <ul class="frows">
-            {rows.map((p) => {
-              const st = fpStamp(p.data);
-              return (
-                <li class="frow">
-                  <a href={`/fine-print/${p.data.slug}`}>
-                    <Stamp state={st.state} label={st.label} />
-                    <h2 class="frow__title">{p.data.title}</h2>
-                    <p class="frow__meta">{p.data.category} &middot; Last checked <time datetime={p.data.lastChecked.toISOString()}>{dateFmt.format(p.data.lastChecked)}</time></p>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
-    </div>
+    <LandingHead
+      title="Fine Print"
+      line="The rules, prices and service changes in India that most people skip, read from the source document and worked out in rupees."
+      note="Up to two a week, Mondays and Thursdays. Every piece is re-checked on the 10th of each month."
+    />
+    {rows.length === 0
+      ? <p class="fp-empty">The first explainers land soon. Follow the WhatsApp channel to get them first.</p>
+      : <PieceList rows={rows} />}
   </div>
 </BaseLayout>

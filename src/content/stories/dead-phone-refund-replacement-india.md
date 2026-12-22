@@ -1,5 +1,7 @@
 ---
 slug: "dead-phone-refund-replacement-india"
+cardTitle: "When your new phone arrives broken"
+cardDek: "Flipkart and Amazon can send a faulty new phone to a brand service center. What their policies and the law say."
 title: "Your new phone arrived broken. Don't expect a refund."
 seoTitle: "Dead new phone in India: replacement, not refund"
 description: "Flipkart and Amazon can send a faulty new phone to a brand service center. What their policies say, what the law says, and what to do."
