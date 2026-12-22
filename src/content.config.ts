@@ -224,6 +224,12 @@ const finePrint = defineCollection({
     category: z.string(),
     author: z.string().default('Swami Guru'),
     published: z.coerce.date(),
+    /**
+     * Set by hand only when a piece is substantially rewritten (the answer changed).
+     * Listings place the piece by the later of published and updated and label it
+     * "Updated". A re-check with no change moves lastChecked, never this.
+     */
+    updated: z.coerce.date().optional(),
     /** When the facts were last re-checked against the sources. Shown as a stamp. */
     lastChecked: z.coerce.date(),
     nextCheck: z.coerce.date().optional(),
