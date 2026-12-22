@@ -32,3 +32,21 @@ export const FP_STATUS: Record<string, { label: string; tone: 'ink' | 'yellow' |
   act: { label: 'Act now', tone: 'yellow' },
   check: { label: 'Check', tone: 'outline' },
 };
+
+/**
+ * Where a piece sits in the listings (homepage, /fine-print, the sidebar): the later of
+ * `published` and `updated`. `updated` is set by hand only when a piece is substantially
+ * rewritten, so a routine monthly re-check (lastChecked) never reorders anything.
+ */
+type FpDates = { published: Date; updated?: Date; lastChecked: Date };
+export function fpListDate(d: FpDates): Date {
+  return d.updated && d.updated > d.published ? d.updated : d.published;
+}
+/** True when the listing date comes from `updated`, so the card can say "Updated". */
+export function fpIsUpdated(d: FpDates): boolean {
+  return Boolean(d.updated && d.updated > d.published);
+}
+/** Newest listing date first; on the same day, the most recently checked first. */
+export function fpListSort(a: { data: FpDates }, b: { data: FpDates }): number {
+  return fpListDate(b.data).valueOf() - fpListDate(a.data).valueOf() || b.data.lastChecked.valueOf() - a.data.lastChecked.valueOf();
+}

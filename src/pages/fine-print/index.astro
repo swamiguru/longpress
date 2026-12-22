@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { fpPlain } from '../../lib/text/finePrint';
+import { fpPlain, fpListSort, fpListDate, fpIsUpdated } from '../../lib/text/finePrint';
 import Stamp from '../../components/Stamp.astro';
 import { fpStamp } from '../../lib/verdict';
 import '../../styles/fine-print.css';
@@ -11,8 +11,8 @@ import '../../styles/fp-d7.css';
 import '../../styles/verdict.css';
 
 const pieces = (await getCollection('finePrint', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
-// The newest piece leads. Up to two live "Act now" pieces (headlineStatus set to act on purpose,
+  .sort(fpListSort);
+// The newest piece leads (newest by the later of published and a substantial update). Up to two live "Act now" pieces (headlineStatus set to act on purpose,
 // never guessed from the first apply row) sit above the rest, each listed once.
 const [lead, ...rest] = pieces;
 const pinned = rest.filter((p) => p.data.headlineStatus === 'act').slice(0, 2);
@@ -43,7 +43,7 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short
             <Stamp state={fpStamp(lead.data).state} label={fpStamp(lead.data).label} size="lg" />
             <h2 class="fl__title">{lead.data.title}</h2>
             <p class="fl__line">{fpPlain(lead.data.oneLine)}</p>
-            <p class="fl__meta">{lead.data.category} &middot; Last checked <time datetime={lead.data.lastChecked.toISOString()}>{dateFmt.format(lead.data.lastChecked)}</time></p>
+            <p class="fl__meta">{lead.data.category} &middot; {fpIsUpdated(lead.data) && <>Updated <time datetime={fpListDate(lead.data).toISOString()}>{dateFmt.format(fpListDate(lead.data))}</time> &middot; </>}Last checked <time datetime={lead.data.lastChecked.toISOString()}>{dateFmt.format(lead.data.lastChecked)}</time></p>
           </a>
 
           <ul class="frows">
@@ -54,7 +54,7 @@ const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short
                   <a href={`/fine-print/${p.data.slug}`}>
                     <Stamp state={st.state} label={st.label} />
                     <h2 class="frow__title">{p.data.title}</h2>
-                    <p class="frow__meta">{p.data.category} &middot; Last checked <time datetime={p.data.lastChecked.toISOString()}>{dateFmt.format(p.data.lastChecked)}</time></p>
+                    <p class="frow__meta">{p.data.category} &middot; {fpIsUpdated(p.data) && <>Updated <time datetime={fpListDate(p.data).toISOString()}>{dateFmt.format(fpListDate(p.data))}</time> &middot; </>}Last checked <time datetime={p.data.lastChecked.toISOString()}>{dateFmt.format(p.data.lastChecked)}</time></p>
                   </a>
                 </li>
               );
