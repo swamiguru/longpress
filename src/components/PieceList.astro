@@ -10,6 +10,8 @@ export interface Row {
   title: string;
   dek: string;
   published: Date;
+  /** True when the date is that of a substantial rewrite. */
+  updated?: boolean;
   readingTime?: string;
   image: string;
   imageAlt?: string;
@@ -28,7 +30,7 @@ const long = new Intl.DateTimeFormat('en-IN', { dateStyle: 'long', timeZone: 'As
       </div>
       <div class="pl__body">
         <p class="pl__meta">
-          <time datetime={r.published.toISOString()}>{long.format(r.published)}</time>
+          <time datetime={r.published.toISOString()}>{r.updated && 'Updated '}{long.format(r.published)}</time>
           {r.readingTime && <span>{r.readingTime}</span>}
         </p>
         <h2 class="pl__title"><a href={r.href}>{r.title}</a></h2>

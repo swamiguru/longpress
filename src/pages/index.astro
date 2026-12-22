@@ -8,7 +8,7 @@ import LatestSidebar from '../components/LatestSidebar.astro';
 import { getResponsiveImage } from '../lib/images';
 import { getArticleReadingTime } from '../lib/readingTime';
 import { stripLinks } from '../lib/text/inline.mjs';
-import { fpPlain, FP_STATUS } from '../lib/text/finePrint';
+import { fpPlain, FP_STATUS, fpListDate, fpIsUpdated, fpListSort } from '../lib/text/finePrint';
 import { WEEKLY, CALLS, weeklyDate } from '../lib/weekly';
 
 const briefs = (await getCollection('daily', ({ data }) => !data.draft))
@@ -28,9 +28,12 @@ const kiCarousel = allStories.slice(6, 11).map((s) => ({
   meta: `${new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(s.data.published)}`,
 }));
 
-// Fine Print: newest first; same-day pieces fall back to the most recently checked.
-const finePrint = (await getCollection('finePrint', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf() || b.data.lastChecked.valueOf() - a.data.lastChecked.valueOf());
+// Fine Print: newest first, by the later of published and a substantial update (`updated`);
+// same-day pieces fall back to the most recently checked.
+const finePrint = (await getCollection('finePrint', ({ data }) => !data.draft)).sort(fpListSort);
+/** "22 Dec 2026" or "Updated 22 Dec 2026": the date that put the piece where it is. */
+const fpWhen = (f: (typeof finePrint)[number]) =>
+  `${fpIsUpdated(f.data) ? 'Updated ' : ''}${new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(fpListDate(f.data))}`;
 const fpLead = finePrint[2];
 const fpRsRow = fpLead?.data.costs?.rows.find((r) => r.highlight) ?? fpLead?.data.costs?.rows[0];
 const fpRs = fpRsRow && fpRsRow.amount.length <= 14 ? { amount: fpPlain(fpRsRow.amount), item: fpPlain(fpRsRow.item) } : null;
@@ -38,7 +41,7 @@ const fpMore = finePrint.slice(3, 6);
 const fpCarousel = finePrint.slice(6, 11).map((f) => ({
   href: `/fine-print/${f.data.slug}`,
   title: f.data.title,
-  meta: `${new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(f.data.published)} \u00b7 ${f.data.category} \u00b7 Checked ${new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(f.data.lastChecked)}`,
+  meta: `${fpWhen(f)} \u00b7 ${f.data.category} \u00b7 Checked ${new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(f.data.lastChecked)}`,
 }));
 /** Fine Print image: the piece's 16:9 hero, else the shared Fine Print card. */
 const fpImage = (f: (typeof finePrint)[number], ratio: '16/9' | '1/1', sizes: string) =>
@@ -64,8 +67,9 @@ const yearsOpen = featured?.data.openSince ? new Date().getFullYear() - featured
 
 /**
  * Top five: two Known Issue, two Fine Print, the latest Our Call.
- * The lead is whichever of the two pillars published last (published date only,
- * never updated or lastChecked); on the same date Known Issue leads.
+ * The lead is whichever of the two pillars published last. For Fine Print that is the
+ * later of published and `updated` (a substantial rewrite), never lastChecked;
+ * on the same date Known Issue leads.
  * Array order is the phone order: lead, then the pillars alternate, Our Call fifth.
  */
 const TOP_SIZES = '(max-width: 719px) 104px, (max-width: 899px) 50vw, 300px';
@@ -76,9 +80,9 @@ const kiCard = (s: (typeof allStories)[number], lead: boolean) => ({
 });
 const fpCard = (f: (typeof finePrint)[number], lead: boolean) => ({
   pillar: 'fp', eyebrow: `Fine Print \u00b7 ${f.data.category}`, href: `/fine-print/${f.data.slug}`, title: f.data.title,
-  dek: f.data.description, meta: `${med.format(f.data.published)} \u00b7 Checked ${med.format(f.data.lastChecked)}`, img: fpImage(f, '16/9', lead ? LEAD_SIZES : TOP_SIZES),
+  dek: f.data.description, meta: `${fpWhen(f)} \u00b7 Checked ${med.format(f.data.lastChecked)}`, img: fpImage(f, '16/9', lead ? LEAD_SIZES : TOP_SIZES),
 });
-const fpLeads = Boolean(finePrint[0]) && (!allStories[0] || finePrint[0].data.published > allStories[0].data.published);
+const fpLeads = Boolean(finePrint[0]) && (!allStories[0] || fpListDate(finePrint[0].data) > allStories[0].data.published);
 const picks = (pillar: 'ki' | 'fp', i: number, lead = false) =>
   pillar === 'ki'
     ? (allStories[i] ? kiCard(allStories[i], lead) : null)
@@ -294,7 +298,7 @@ import '../styles/home-top.css';
             )}
             <div class="hp-fpl__card">
               <span class="hp-fpl__meta">
-                <span>{fpLead.data.category} &middot; <time datetime={fpLead.data.published.toISOString()}>{med.format(fpLead.data.published)}</time></span>
+                <span>{fpLead.data.category} &middot; <time datetime={fpListDate(fpLead.data).toISOString()}>{fpWhen(fpLead)}</time></span>
                 <span class="hp-fpl__stamp">Last checked {med.format(fpLead.data.lastChecked)}</span>
               </span>
               {fpRs && (
@@ -327,7 +331,7 @@ import '../styles/home-top.css';
                   <a class="hp-fpo__a" href={`/fine-print/${f.data.slug}`} id={`fine-print-${f.data.slug}`}>
                     <span class="hp-fpo__n" aria-hidden="true">{String(i + 2).padStart(2, '0')}</span>
                     <span class="hp-fpo__tx">
-                      <span class="hp-fpo__cat"><time datetime={f.data.published.toISOString()}>{med.format(f.data.published)}</time> &middot; {f.data.category} &middot; Checked {med.format(f.data.lastChecked)}</span>
+                      <span class="hp-fpo__cat"><time datetime={fpListDate(f.data).toISOString()}>{fpWhen(f)}</time> &middot; {f.data.category} &middot; Checked {med.format(f.data.lastChecked)}</span>
                       <span class="hp-fpo__t">{f.data.title}</span>
                     </span>
                     <span class="hp-fpt" aria-hidden="true">

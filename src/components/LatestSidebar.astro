@@ -7,6 +7,7 @@
  * collections at build time.
  */
 import { getCollection } from 'astro:content';
+import { fpListDate, fpListSort } from '../lib/text/finePrint';
 import '../styles/side-latest.css';
 
 const day = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -17,9 +18,9 @@ const ki = (await getCollection('stories', ({ data }) => !data.draft && data.cat
   .map((s) => ({ href: `/${s.data.slug}`, title: s.data.title, date: s.data.published }));
 
 const fp = (await getCollection('finePrint', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf() || b.data.lastChecked.valueOf() - a.data.lastChecked.valueOf())
+  .sort(fpListSort)
   .slice(0, 5)
-  .map((f) => ({ href: `/fine-print/${f.data.slug}`, title: f.data.title, date: f.data.published }));
+  .map((f) => ({ href: `/fine-print/${f.data.slug}`, title: f.data.title, date: fpListDate(f.data) }));
 
 const blocks = [
   { key: 'ki', label: 'Latest Known Issue', all: '/known-issue', allLabel: 'All Known Issue', items: ki },

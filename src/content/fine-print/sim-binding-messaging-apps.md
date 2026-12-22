@@ -7,6 +7,7 @@ seoTitle: "SIM-binding for WhatsApp and Telegram, explained"
 description: "From 1 January, new WhatsApp and Telegram accounts need the number's SIM in the phone. Existing accounts get checks and prompts, not a sudden cut-off."
 category: Telecom
 published: 2026-10-11
+updated: 2026-12-22
 lastChecked: 2026-12-22
 nextCheck: 2027-01-22
 oneLine: >-
