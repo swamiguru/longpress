@@ -1,5 +1,6 @@
 ---
 slug: "upi-daily-cap-no-warning"
+cardDek: "SBI's own page says 20 UPI payments a day to people and no cap on shop payments. HDFC says 20 for both. Other sites say 10."
 title: "Your bank may cap how many UPI payments you make in a day, and the published numbers disagree"
 seoTitle: "UPI daily payment limit: why the numbers online disagree"
 description: "SBI's own page says 20 UPI payments a day to people and no cap on shop payments. HDFC says 20 for both. Other sites say 10. Check before you rely on it."

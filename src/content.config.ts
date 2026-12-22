@@ -121,6 +121,9 @@ const daily = defineCollection({
 const stories = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
   schema: z.object({
+    /** Landing pages only: a plain title and sub-title that do not give away the call or action. */
+    cardTitle: z.string().optional(),
+    cardDek: z.string().max(200).optional(),
     /** Explicit and permanent. Never derived from the title at build time. */
     slug: z.string(),
     title: z.string(),
@@ -208,6 +211,9 @@ const stories = defineCollection({
 const finePrint = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/fine-print' }),
   schema: z.object({
+    /** Landing pages only: a plain title and sub-title that do not give away the call or action. */
+    cardTitle: z.string().optional(),
+    cardDek: z.string().max(200).optional(),
     /** Explicit and permanent: the URL is /fine-print/<slug>. */
     slug: z.string(),
     title: z.string(),
@@ -373,6 +379,10 @@ const weeklyItem = z.object({
 const weekly = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/weekly' }),
   schema: z.object({
+    /** Landing pages only: a plain title and sub-title that do not give away the call or action. */
+    cardTitle: z.string().optional(),
+    cardDek: z.string().max(200).optional(),
+    topics: z.array(z.string()).default([]),
     /** Explicit and permanent: the URL is /weekly/<slug>. Two to five keywords from the stories, lowercase and hyphenated, no issue number, no verbs from the calls. 'calls' is the record page. */
     slug: z.string().min(5).max(60).regex(/^[a-z0-9]+(-[a-z0-9]+){1,7}$/).refine((v) => v !== 'calls', { message: "'calls' is reserved for /weekly/calls" }),
     issue: z.number().int().min(1),

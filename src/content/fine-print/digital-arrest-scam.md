@@ -1,5 +1,7 @@
 ---
 slug: digital-arrest-scam
+cardTitle: "The digital arrest scam: how it works"
+cardDek: "No Indian agency arrests anyone over a video call. How the scam works and the signs of it."
 title: "The digital arrest scam: how it works and how to shut it down"
 seoTitle: "The digital arrest scam: how it works, how to stop it"
 description: "No Indian agency arrests anyone over a video call. How the digital arrest scam works, the signs, and what to do if you or a parent gets the call."

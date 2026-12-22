@@ -1,5 +1,7 @@
 ---
 slug: belated-revised-itr
+cardTitle: "Belated and revised ITR for FY 2025-26: the dates and fees"
+cardDek: "What the 31 December and 31 March 2027 deadlines cover, and when a fee applies."
 title: "Belated ITR: file by 31 December, fix one by 31 March"
 description: "Missed the ITR deadline for FY 2025-26? File a belated return by 31 December. Mistakes can be fixed until 31 March 2027, with a fee after 31 December."
 category: Tax

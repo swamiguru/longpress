@@ -1,5 +1,8 @@
 ---
 slug: vivo-v80-fe-aadhaar-email-sim-binding
+cardTitle: "SIM rules, Aadhaar email and the Vivo V80 FE"
+cardDek: "The week of 12 to 18 December in three India stories: chat apps and your SIM, the email on your Aadhaar, and a new Vivo phone."
+topics: ["telecom", "aadhaar", "smartphones"]
 issue: 2
 title: "Check your SIM, update your Aadhaar email, skip the Vivo V80 FE"
 seoTitle: "SIM binding, Aadhaar email, Vivo V80 FE: Our Call"

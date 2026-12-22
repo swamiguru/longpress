@@ -1,5 +1,7 @@
 ---
 slug: life-certificate-november
+cardTitle: "The November pension life certificate"
+cardDek: "How filing by face scan works, what the postman charges and the scam that targets pensioners."
 title: "Pension life certificate: file it from your phone, and skip the scam"
 seoTitle: "Pension life certificate 2026: file it from your phone"
 description: "Pensioners must file a life certificate every November. How to do it with a face scan on your phone, what the postman charges, and the scam to avoid."

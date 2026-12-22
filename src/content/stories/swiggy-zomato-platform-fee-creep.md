@@ -1,5 +1,7 @@
 ---
 slug: "swiggy-zomato-platform-fee-creep"
+cardTitle: "Zomato and Swiggy's platform fee has grown 800% in three years"
+cardDek: "The platform fee went from ₹2 to ₹17.58 across three years, on every order."
 title: "Zomato and Swiggy's platform fee has grown 800% in three years. It is not stopping."
 seoTitle: "Swiggy and Zomato's platform fee: three years, 800%"
 description: "The platform fee went from ₹2 to ₹17.58 across three years, on every order. It isn't testing any more, and it isn't stopping either. What to do."

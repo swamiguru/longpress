@@ -1,5 +1,6 @@
 ---
 slug: "memory-shortage-phone-laptop-prices-india"
+cardDek: "Phones under ₹12,000 got 21.9% costlier in a year, Techarc says. Here is why, and what else went up."
 title: "Cheap phones got hit hardest by the memory shortage"
 description: "Phones under ₹12,000 got 21.9% costlier in a year, Techarc says. Here is why, what else went up, and whether you should buy now."
 published: 2026-12-05

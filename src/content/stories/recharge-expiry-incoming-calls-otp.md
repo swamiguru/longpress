@@ -1,5 +1,6 @@
 ---
 slug: "recharge-expiry-incoming-calls-otp"
+cardDek: "Jio, Airtel and Vi can cut incoming calls and texts after your pack ends. What their terms promise about bank OTPs."
 title: "Miss a recharge and your bank OTPs can stop too"
 seoTitle: "Recharge expired? Incoming calls and OTPs can stop"
 description: "Jio, Airtel and Vi can cut incoming calls and texts after your pack ends. What their terms promise, and how to keep bank OTPs arriving."

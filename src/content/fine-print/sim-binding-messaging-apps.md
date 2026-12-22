@@ -1,5 +1,7 @@
 ---
 slug: sim-binding-messaging-apps
+cardTitle: "SIM-binding for WhatsApp and Telegram from 1 January"
+cardDek: "New rules tie chat accounts to the SIM in your phone. What they mean for new and existing accounts."
 title: "SIM-binding for WhatsApp and Telegram: what actually changes for you"
 seoTitle: "SIM-binding for WhatsApp and Telegram, explained"
 description: "From 1 January, new WhatsApp and Telegram accounts need the number's SIM in the phone. Existing accounts get checks and prompts, not a sudden cut-off."

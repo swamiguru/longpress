@@ -1,5 +1,6 @@
 ---
 slug: caller-name-display-cnap
+cardDek: "Since 1 November, unsaved numbers calling on 4G or 5G show the caller's registered name. Whose name appears, and who can hide it."
 title: "Caller names on your screen from 1 November: whose name shows, and who can hide it"
 seoTitle: "Caller names on your screen from 1 November (CNAP)"
 description: "Since 1 November, unsaved numbers calling on 4G or 5G show the caller's registered name. Whose name appears, who can hide it, and what to check now."

@@ -1,5 +1,7 @@
 ---
 slug: upi-merchant-fee
+cardTitle: "UPI's new merchant fee: the rate, the limit and the start date"
+cardDek: "A 0.4% fee on shop payments above Rs 2,000 still has no start date, and reports say it could slip into 2027."
 title: "UPI's new merchant fee: who pays, how much, and what's still free"
 seoTitle: "UPI merchant fee: who pays, how much, what's free"
 description: "UPI's 0.4% shop fee on payments above Rs 2,000 still has no start date, and reports say it could slip into 2027. You still pay nothing extra."

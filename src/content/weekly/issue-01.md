@@ -1,5 +1,8 @@
 ---
 slug: signature-27-scam-alert-teamviewer
+cardTitle: "Moto Signature 27, WhatsApp Scam Alert and TeamViewer"
+cardDek: "The week of 7 to 13 December in four stories, including a Motorola flagship, a WhatsApp scam warning and TeamViewer."
+topics: ["smartphones", "whatsapp", "security"]
 issue: 1
 title: "Wait on the Signature 27, switch on Scam Alert, update TeamViewer"
 seoTitle: "Signature 27, Scam Alert, TeamViewer: Our Call"

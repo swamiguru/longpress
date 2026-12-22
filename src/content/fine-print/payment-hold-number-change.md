@@ -1,5 +1,6 @@
 ---
 slug: payment-hold-number-change
+cardDek: "Changing the mobile number or email on a wallet or other non-bank payment service stops online payments for at least 12 hours."
 title: "The 12-hour payment hold: what happens when you change your number"
 seoTitle: "12-hour payment hold after changing your mobile number"
 description: "Change the mobile number or email on a wallet or other non-bank payment service and online payments stop for at least 12 hours. Who it covers, what to do."

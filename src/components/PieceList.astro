@@ -1,0 +1,76 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+
+/**
+ * The one list row used by /weekly, /known-issue and /fine-print:
+ * picture, date, title, sub-title, tags. No call, verdict or status here.
+ */
+export interface Row {
+  href: string;
+  title: string;
+  dek: string;
+  published: Date;
+  /** True when the date is that of a substantial rewrite. */
+  updated?: boolean;
+  readingTime?: string;
+  image: string;
+  imageAlt?: string;
+  label: string;
+  tags: string[];
+}
+interface Props { rows: Row[]; cta?: string; id?: string }
+const { rows, cta = 'Read piece', id } = Astro.props;
+const long = new Intl.DateTimeFormat('en-IN', { dateStyle: 'long', timeZone: 'Asia/Kolkata' });
+---
+<ul class="pl" id={id}>
+  {rows.map((r, i) => (
+    <li class="pl__row" data-topics={r.tags.join(' ').toLowerCase()}>
+      <div class="pl__thumb">
+        <ResponsiveImage src={r.image} alt={r.imageAlt || ''} aspectRatio="1/1" sizes="(max-width: 640px) 88px, 136px" loading={i < 3 ? 'eager' : 'lazy'} />
+      </div>
+      <div class="pl__body">
+        <p class="pl__meta">
+          <time datetime={r.published.toISOString()}>{r.updated && 'Updated '}{long.format(r.published)}</time>
+          {r.readingTime && <span>{r.readingTime}</span>}
+        </p>
+        <h2 class="pl__title"><a href={r.href}>{r.title}</a></h2>
+        <p class="pl__dek">{r.dek}</p>
+        <p class="pl__tags">
+          <span class="pl__label">{r.label}</span>
+          {r.tags.map((t) => <span>{t}</span>)}
+        </p>
+      </div>
+      <span class="pl__cta" aria-hidden="true">{cta} &rarr;</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .pl { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lp-line); }
+  .pl__row { position: relative; display: flex; align-items: flex-start; gap: 16px; margin: 0; padding: 18px 0; border-bottom: 1px solid var(--lp-rule); }
+  .pl__row[hidden] { display: none; }
+  .pl__thumb { flex: 0 0 136px; width: 136px; border-radius: 14px; overflow: hidden; }
+  .pl__thumb :global(img) { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .pl__body { flex: 1; min-width: 0; max-width: 74ch; }
+  .pl__meta, .pl__tags { display: flex; flex-wrap: wrap; align-items: baseline; margin: 0; font-family: var(--mono); text-transform: uppercase; }
+  .pl__meta { gap: 10px; margin-bottom: 6px; font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: .1em; color: var(--lp-muted); }
+  .pl__meta time { color: var(--lp-ink); }
+  .pl__title { margin: 0 0 6px; padding: 0; border: 0; font-family: inherit; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; text-transform: none; }
+  .pl__title a { color: var(--lp-ink); text-decoration: none; }
+  /* The whole row is the link. */
+  .pl__title a::after { content: ""; position: absolute; inset: 0; }
+  .pl__row:hover .pl__title a { text-decoration: underline; text-decoration-color: var(--lp-lime); text-decoration-thickness: 4px; text-underline-offset: 3px; }
+  .pl__dek { margin: 0 0 10px; font-size: 15px; line-height: 1.55; color: var(--lp-muted); }
+  .pl__tags { gap: 4px 12px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: .1em; color: var(--lp-muted); }
+  .pl__label { font-weight: 700; color: var(--lp-fp-text); }
+  .pl__cta { flex: none; margin-left: auto; padding: 7px 14px; border: 1px solid var(--lp-line); border-radius: 999px; font: 700 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lp-ink); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .pl__cta { display: none; }
+  }
+  @media (max-width: 480px) {
+    .pl__row { gap: 14px; }
+    .pl__thumb { flex-basis: 88px; width: 88px; }
+    .pl__title { font-size: 17px; }
+    .pl__meta { font-size: 13px; letter-spacing: .06em; }
+  }
+</style>
