@@ -37,5 +37,22 @@
       "colours": "plum #6B2D5C, pale blue #BFD8E8, lime #CDE063 on exactly one element",
       "subject": "Two identical compact unbranded handsets photographed from the back on a workbench. The right one is raised on a stack of three thick grey paving slabs, the top slab painted lime, the left one sits on the bench. Upper right two thirds, no screens, no hands."
     }
+  ],
+  "ios-27-pixel-11-oneplus-15r": [
+    {
+      "treatment": "misprint",
+      "colours": "deep teal #1F4E5A, cream #F3EEE1, lime #CDE063 on exactly one element",
+      "subject": "A plain terracotta flowerpot with one hairline crack running down its side, the crack closed by a neat strip of lime adhesive tape. Placed in the upper right two thirds of the frame on a teal surface, no plant, no lettering."
+    },
+    {
+      "treatment": "cutout",
+      "colours": "burnt orange #C8602B, charcoal #2B2B2B, lime #CDE063 on exactly one element",
+      "subject": "Three solid stone steps in a row, each clearly taller than the one before, the top step painted lime. Placed in the upper right two thirds of the frame on a charcoal floor against a burnt orange backdrop, no figures, no lettering."
+    },
+    {
+      "treatment": "flash",
+      "colours": "royal blue #2F4BA8, pale peach #F6D9C4, lime #CDE063 on exactly one element",
+      "subject": "Two plain drinking glasses standing close together on a bench, photographed with direct flash and seen whole. The right glass is taller and filled with water to the brim, the left is shorter with a small chip missing from its rim. A round wooden coaster painted lime sits under the taller glass. Both glasses and the coaster sit fully inside the frame with generous empty margin on every side, centred in the upper right two thirds, no lettering."
+    }
   ]
 }
