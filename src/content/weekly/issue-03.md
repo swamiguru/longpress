@@ -7,7 +7,7 @@ issue: 3
 title: "Update your iPhone, buy the Pixel 11 before January 1, wait on the OnePlus 15R"
 seoTitle: "iOS 27.3.1, Pixel 11 price, OnePlus 15R: Our Call"
 description: "Three stories from 19 to 25 December, each with a call: update your iPhone, buy the Pixel 11 before January 1, wait on the OnePlus 15R."
-published: 2027-01-02
+published: 2026-12-26
 weekLabel: "19 to 25 December"
 standfirst: "Three stories, each with a call: one do-it, one buy and one wait. Two are India price stories, and one is a security fix for iPhones."
 lastChecked: 2026-12-26
