@@ -66,29 +66,29 @@ const featuredImg = featured ? kiImage(featured, '(max-width: 719px) 100vw, 600p
 const yearsOpen = featured?.data.openSince ? new Date().getFullYear() - featured.data.openSince : null;
 
 /**
- * Top five: two Known Issue, two Fine Print, the latest Our Call.
- * The lead is whichever of the two pillars published last. For Fine Print that is the
+ * Top five: the latest Our Call always leads, then two Known Issue and two Fine Print.
+ * Of those two pillars, whichever published last comes first. For Fine Print that is the
  * later of published and `updated` (a substantial rewrite), never lastChecked;
- * on the same date Known Issue leads.
- * Array order is the phone order: lead, then the pillars alternate, Our Call fifth.
+ * on the same date Known Issue comes first.
+ * Array order is the phone order: Our Call, then the pillars alternate.
  */
 const TOP_SIZES = '(max-width: 719px) 104px, (max-width: 899px) 50vw, 300px';
 const LEAD_SIZES = '(max-width: 899px) 100vw, 640px';
-const kiCard = (s: (typeof allStories)[number], lead: boolean) => ({
+const kiCard = (s: (typeof allStories)[number]) => ({
   pillar: 'ki', eyebrow: 'Known Issue', href: `/${s.data.slug}`, title: s.data.title,
-  dek: s.data.description, meta: med.format(s.data.published), img: kiImage(s, lead ? LEAD_SIZES : TOP_SIZES),
+  dek: s.data.description, meta: med.format(s.data.published), img: kiImage(s, TOP_SIZES),
 });
-const fpCard = (f: (typeof finePrint)[number], lead: boolean) => ({
+const fpCard = (f: (typeof finePrint)[number]) => ({
   pillar: 'fp', eyebrow: `Fine Print \u00b7 ${f.data.category}`, href: `/fine-print/${f.data.slug}`, title: f.data.title,
-  dek: f.data.description, meta: `${fpWhen(f)} \u00b7 Checked ${med.format(f.data.lastChecked)}`, img: fpImage(f, '16/9', lead ? LEAD_SIZES : TOP_SIZES),
+  dek: f.data.description, meta: `${fpWhen(f)} \u00b7 Checked ${med.format(f.data.lastChecked)}`, img: fpImage(f, '16/9', TOP_SIZES),
 });
-const fpLeads = Boolean(finePrint[0]) && (!allStories[0] || fpListDate(finePrint[0].data) > allStories[0].data.published);
-const picks = (pillar: 'ki' | 'fp', i: number, lead = false) =>
+const fpFirst = Boolean(finePrint[0]) && (!allStories[0] || fpListDate(finePrint[0].data) > allStories[0].data.published);
+const picks = (pillar: 'ki' | 'fp', i: number) =>
   pillar === 'ki'
-    ? (allStories[i] ? kiCard(allStories[i], lead) : null)
-    : (finePrint[i] ? fpCard(finePrint[i], lead) : null);
-const first = fpLeads ? 'fp' : 'ki';
-const second = fpLeads ? 'ki' : 'fp';
+    ? (allStories[i] ? kiCard(allStories[i]) : null)
+    : (finePrint[i] ? fpCard(finePrint[i]) : null);
+const first = fpFirst ? 'fp' : 'ki';
+const second = fpFirst ? 'ki' : 'fp';
 const weeklyHref = latest ? `${WEEKLY.path}/${latest.data.slug}` : WEEKLY.path;
 const callCounts = latest
   ? (Object.keys(CALLS) as (keyof typeof CALLS)[])
@@ -97,17 +97,19 @@ const callCounts = latest
       .map((c) => `${c.n} ${c.label}`)
       .join(' \u00b7 ')
   : '';
-const weeklyArt = latest?.data.items.find((it) => it.image)?.image?.replace(/\.webp$/, '-640w.webp');
+const weeklyArt = latest?.data.items.find((it) => it.image)?.image;
+const weeklyArt640 = weeklyArt?.replace(/\.webp$/, '-640w.webp');
 const top = [
-  picks(first, 0, true),
+  latest && {
+    pillar: 'oc', eyebrow: `${WEEKLY.name} \u00b7 Issue ${String(latest.data.issue).padStart(2, '0')}`, href: weeklyHref,
+    title: latest.data.title, dek: latest.data.cardDek ?? latest.data.standfirst,
+    meta: [med.format(latest.data.published), callCounts].filter(Boolean).join(' \u00b7 '),
+    img: weeklyArt ? { src: weeklyArt, srcset: `${weeklyArt640} 640w, ${weeklyArt} 1024w`, sizes: LEAD_SIZES, width: 1024, height: 1024 } : null,
+  },
+  picks(first, 0),
   picks(second, 0),
   picks(first, 1),
   picks(second, 1),
-  latest && {
-    pillar: 'oc', eyebrow: `${WEEKLY.name} \u00b7 Issue ${String(latest.data.issue).padStart(2, '0')}`, href: weeklyHref,
-    title: latest.data.title, dek: callCounts, meta: med.format(latest.data.published),
-    img: weeklyArt ? { src: weeklyArt, srcset: undefined, sizes: undefined, width: 640, height: 640 } : null,
-  },
 ].filter((c) => !!c);
 /** "New" on the Our Call card for three days from its publish date, checked in the browser. */
 const newUntil = latest ? new Date(latest.data.published.valueOf() + 3 * 86_400_000).toISOString() : '';

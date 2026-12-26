@@ -21,6 +21,8 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
   .top5__meta { display: block; margin-top: 6px; font: 400 .8125rem/1.3 "Inter", system-ui, sans-serif; color: var(--lp-muted); }
   .top5__it--1 .top5__h { font-size: 1.625rem; line-height: 1.18; }
   .top5__it--1 .top5__dek { font-size: 1.0625rem; }
+  /* the lead is always Our Call, whose pictures are square: 4:3 crops them */
+  .top5__it--1 .top5__img { aspect-ratio: 1; }
   .top5 { padding-bottom: 0; }
   .top5__wa { margin-top: 20px; }
   .top5__wa > * { margin-block: 0; }
@@ -42,7 +44,6 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
     .top5__it:not(.top5__it--1) .top5__tx { flex: 1; }
     .top5__it:not(.top5__it--1) .top5__eb { margin-top: 0; }
     .top5__it:not(.top5__it--1) .top5__dek { display: none; }
-    .top5__it--oc .top5__a .top5__dek { display: block !important; font-size: .875rem; }
     .top5__it--1 { padding-bottom: 16px; }
   }
   @media (max-width: 719.98px) {
@@ -55,16 +56,16 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
     .top5, .hp-week__in { padding-inline: 24px; }
     .top5__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
     .top5__it--1 { grid-column: 1 / -1; }
-    .top5__it--1 .top5__img { aspect-ratio: 16 / 9; }
+    .top5__it--1 .top5__img { aspect-ratio: 4 / 3; }
   }
   @media (min-width: 900px) {
-    .top5__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); grid-template-areas: "b lead a" "c lead oc"; grid-template-rows: auto 1fr; column-gap: 0; }
+    .top5__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); grid-template-areas: "b lead a" "c lead d"; grid-template-rows: auto 1fr; column-gap: 0; }
     .top5__it--1 { grid-area: lead; grid-column: auto; padding-inline: 22px; border-inline: 1px solid var(--q-line); margin-inline: 22px; }
-    .top5__it--1 .top5__img { aspect-ratio: 4 / 3; }
+    .top5__it--1 .top5__img { aspect-ratio: 1; }
     .top5__it--1 .top5__h { font-size: clamp(2rem, 1rem + 1.6vw, 2.5rem); line-height: 1.12; }
     .top5__it--2 { grid-area: b; }
     .top5__it--3 { grid-area: a; }
     .top5__it--4 { grid-area: c; }
-    .top5__it--5 { grid-area: oc; }
+    .top5__it--5 { grid-area: d; }
   }
 }
