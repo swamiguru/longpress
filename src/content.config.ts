@@ -349,6 +349,8 @@ const weeklyItem = z.object({
   /** buy, wait, skip are purchases. do is for an action that costs nothing. */
   call: z.enum(['buy', 'wait', 'skip', 'do']),
   heading: z.string().min(10),
+  /** What the call is about, in a word or three ("Pixel 11"). Shown beside the call on the homepage. */
+  shortName: z.string().min(2).max(18).optional(),
   /** One number that carries the story, set large beside the call. It must appear in the piece. */
   figure: z.object({ big: z.string(), label: z.string() }),
   /** Story picture: public path of the 1024 webp (a -640w sibling is expected), made by scripts/og/weekly-art.py. Alt text is required with it. */
