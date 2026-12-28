@@ -20,6 +20,10 @@ keyFigures:
     label: of what you paid, once mis-selling is established
   - big: 1 Jan 2027
     label: when the rules start for banks, NBFCs and housing finance companies
+heroImage: "/images/fine-print/bank-mis-selling-hero.webp"
+heroImageAlt: "A key ring holding a house key and a heavy yellow padlock clipped on beside it"
+bodyImage: "/images/fine-print/bank-mis-selling-body.webp"
+bodyImageAlt: "A wire shopping basket on a shelf with a yellow parcel sliding out of it"
 applies:
   - who: You're taking a home, car or personal loan
     status: check
