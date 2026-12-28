@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import WhatsAppCta from '../components/WhatsAppCta.astro';
 import EvergreenCarousel from '../components/EvergreenCarousel.astro';
-import LatestSidebar from '../components/LatestSidebar.astro';
 import { getResponsiveImage } from '../lib/images';
 import { getArticleReadingTime } from '../lib/readingTime';
 import { stripLinks } from '../lib/text/inline.mjs';
@@ -72,8 +71,10 @@ const yearsOpen = featured?.data.openSince ? new Date().getFullYear() - featured
  * on the same date Known Issue comes first.
  * Array order is the phone order: Our Call, then the pillars alternate.
  */
-const TOP_SIZES = '(max-width: 719px) 104px, (max-width: 899px) 50vw, 300px';
-const LEAD_SIZES = '(max-width: 899px) 100vw, 640px';
+const TOP_SIZES = '(max-width: 719px) 104px, (max-width: 899px) 60vw, 360px';
+// From 1200px the lead picture is replaced by the call cards; the small size there makes
+// the browser reuse the first card's file instead of fetching the 1024.
+const LEAD_SIZES = '(max-width: 899px) 100vw, (max-width: 1199px) 640px, 240px';
 const kiCard = (s: (typeof allStories)[number]) => ({
   pillar: 'ki', eyebrow: 'Known Issue', href: `/${s.data.slug}`, title: s.data.title,
   dek: s.data.description, meta: med.format(s.data.published), img: kiImage(s, TOP_SIZES),
@@ -111,6 +112,12 @@ const top = [
   picks(first, 1),
   picks(second, 1),
 ].filter((c) => !!c);
+/** Desktop only (1200px up): one card per call in the issue, beside the headline. Four at most. */
+const calls = (latest?.data.items ?? []).slice(0, 4).map((it, i) => ({
+  call: it.call, label: CALLS[it.call].label, name: it.shortName, figure: it.figure,
+  href: `${weeklyHref}#story-${i + 1}`,
+  img: it.image?.replace(/\.webp$/, '-640w.webp'),
+}));
 /** "New" on the Our Call card for three days from its publish date, checked in the browser. */
 const newUntil = latest ? new Date(latest.data.published.valueOf() + 3 * 86_400_000).toISOString() : '';
 import '../styles/home-daily.css';
@@ -139,10 +146,8 @@ import '../styles/home-top.css';
   </nav>
 
   <!-- 1. Top five -->
-  <div class="with-side">
-  <div class="with-side__main">
   <section class="top5" aria-label="Latest from Long Press" id="section-top-five">
-    <ol class="top5__grid">
+    <ol class={`top5__grid top5__grid--${first}`}>
       {top.map((c, i) => (
         <li class={`top5__it top5__it--${i + 1} top5__it--${c.pillar}`}>
           <a class="top5__a" href={c.href} id={`home-top-${i + 1}`}>
@@ -156,14 +161,25 @@ import '../styles/home-top.css';
               {c.meta && <span class="top5__meta">{c.meta}</span>}
             </span>
           </a>
+          {i === 0 && calls.length > 0 && (
+            <ul class={`calls calls--${calls.length}`} aria-label={`The calls in ${c.eyebrow}`}>
+              {calls.map((k, n) => (
+                <li>
+                  <a class="calls__a" href={k.href} id={`home-call-${n + 1}`}>
+                    {k.img && <img class="calls__img" src={k.img} width="640" height="640" alt="" loading="lazy" decoding="async" />}
+                    <span class="calls__top"><span class={`calls__pill calls__pill--${k.call}`}>{k.label}</span>{k.name && <b class="calls__name">{k.name}</b>}</span>
+                    <span class="calls__big">{k.figure.big}</span>
+                    <span class="calls__label">{k.figure.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ol>
     <div class="top5__wa"><WhatsAppCta variant="strip" location="home_after_five" /></div>
   </section>
-  </div>
-  <LatestSidebar />
-  </div>
 
   <!-- 3. Known Issue -->
   {featured && featuredImg && (

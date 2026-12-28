@@ -52,9 +52,16 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
     .hp-week { margin-top: 24px; }
     .hp-week__in { padding-block: 24px 20px; }
   }
+  .calls { display: none; }
+
+  /* From 720px every picture keeps its own shape: Fine Print is drawn 16:9, Known Issue 1:1.
+     Columns in the same ratio give both the same height. */
   @media (min-width: 720px) {
+    .top5__it--fp .top5__img { aspect-ratio: 16 / 9; }
+    .top5__it--ki .top5__img { aspect-ratio: 1; }
     .top5, .hp-week__in { padding-inline: 24px; }
-    .top5__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+    .top5__grid { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); gap: 28px 24px; }
+    .top5__grid--ki { grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); }
     .top5__it--1 { grid-column: 1 / -1; }
     .top5__it--1 .top5__img { aspect-ratio: 4 / 3; }
   }
@@ -67,5 +74,47 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
     .top5__it--3 { grid-area: a; }
     .top5__it--4 { grid-area: c; }
     .top5__it--5 { grid-area: d; }
+  }
+
+  /* The calls (28 Dec 2026). From 1200px the lead is the headline plus one card per call,
+     and the other four sit in one row. The content edge is the header's edge. */
+  @media (min-width: 1200px) {
+    .top5 { max-width: 1200px; padding-top: 28px; padding-inline: 0; }
+    .top5__grid { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr) minmax(0, 16fr) minmax(0, 9fr); grid-template-areas: none; grid-template-rows: none; gap: 30px 28px; }
+    .top5__grid--ki { grid-template-columns: minmax(0, 9fr) minmax(0, 16fr) minmax(0, 9fr) minmax(0, 16fr); }
+    .top5__it { grid-area: auto; }
+    .top5__it--1 { grid-column: 1 / -1; display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 36px; align-items: start; margin: 0; padding: 0; }
+    .top5__it--1 .top5__img { display: none; }
+    .top5__it--1 .top5__eb { margin-top: 0; }
+    .top5__it--1 .top5__h { font-size: 2.4375rem; line-height: 1.09; letter-spacing: -.025em; margin-bottom: 14px; text-wrap: balance; }
+    .top5__it--1 .top5__dek { font-size: 1rem; }
+    .top5__it:not(.top5__it--1) { border-top: 0; padding: 0; }
+    .top5__it:not(.top5__it--1) .top5__dek { display: none; }
+    .top5__it:not(.top5__it--1) .top5__h { text-wrap: pretty; }
+    /* one rule across the row, drawn on the lead so it runs through the gaps */
+    .top5__it--1::after { content: ""; grid-column: 1 / -1; height: 2px; margin-top: -6px; margin-bottom: -10px; background: var(--lp-ink); }
+
+    .calls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .calls--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .calls__a { display: block; color: var(--lp-ink); text-decoration: none; }
+    .calls__a:focus-visible { outline: 2px solid var(--lp-ink); outline-offset: 3px; border-radius: 4px; }
+    .calls__img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: var(--q-fill); }
+    .calls__top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 14px 0 10px; }
+    .calls__pill { padding: 5px 11px; border: 1.5px solid var(--lp-ink); border-radius: 999px; font: 700 .8125rem/1.2 "Inter", system-ui, sans-serif; color: var(--lp-ink); white-space: nowrap; }
+    .calls__pill--buy { background: var(--lp-ink); color: var(--lp-ground); }
+    .calls__pill--do { background: var(--lp-lime); border-color: var(--lp-lime); color: var(--lp-on-field); }
+    .calls__pill--wait { border-style: dashed; }
+    .calls__name { font: 700 1.0625rem/1.25 "Inter", system-ui, sans-serif; }
+    .calls__big { display: block; margin-bottom: 6px; font: 750 1.875rem/1.05 "Inter", system-ui, sans-serif; letter-spacing: -.02em; }
+    .calls--4 .calls__big { font-size: 1.625rem; }
+    .calls__label { display: block; font: 400 .9375rem/1.42 "Inter", system-ui, sans-serif; color: var(--lp-muted); }
+    .calls__a:hover :is(.calls__name, .calls__big) { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+
+    /* the sections below keep the same edges as the header and the block above */
+    :is(.hp-band__in, .hp-fp__in) { max-width: 1248px; }
+    .hp-arch-slim { max-width: 1200px; margin-inline: auto; }
+
+    /* the same calls, with the same pictures, are now at the top */
+    .hp-week { display: none; }
   }
 }

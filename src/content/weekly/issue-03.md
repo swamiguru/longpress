@@ -14,6 +14,7 @@ lastChecked: 2026-12-26
 items:
   - region: global
     call: do
+    shortName: "iPhone"
     heading: "Apple fixed an iPhone flaw it says may have been used in an attack. Install iOS 27.3.1."
     figure: { big: "27.3.1", label: "the iOS version that fixes it, released December 21" }
     image: "/images/weekly/ios-27-pixel-11-oneplus-15r-art-1.webp"
@@ -34,6 +35,7 @@ items:
       - { label: "Security Affairs, CISA catalog and federal deadline", url: "https://securityaffairs.com/206230/hacking/u-s-cisa-adds-servicenow-and-apple-flaws-to-its-known-exploited-vulnerabilities-catalog.html" }
   - region: india
     call: buy
+    shortName: "Pixel 11"
     heading: "Google is reported to raise Pixel 11 prices in India by ₹10,000 or more on January 1"
     figure: { big: "₹10,000", label: "reported rise on the 256GB Pixel 11, from ₹89,999 to ₹99,999" }
     image: "/images/weekly/ios-27-pixel-11-oneplus-15r-art-2.webp"
@@ -63,6 +65,7 @@ items:
       - { label: "Gizbot, model-by-model prices", url: "https://www.gizbot.com/mobile/news/google-pixel-11-getting-costlier-from-january-1-2027-how-much-you-will-have-to-pay-130593.html" }
   - region: india
     call: wait
+    shortName: "OnePlus 15R"
     heading: "The OnePlus 15R costs ₹5,000 more than the 13R did at launch, and it has no telephoto camera"
     figure: { big: "₹5,000", label: "more than the OnePlus 13R's launch price of ₹42,999" }
     image: "/images/weekly/ios-27-pixel-11-oneplus-15r-art-3.webp"
