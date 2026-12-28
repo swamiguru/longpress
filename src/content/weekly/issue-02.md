@@ -7,7 +7,7 @@ issue: 2
 title: "Check your SIM, update your Aadhaar email, skip the Vivo V80 FE"
 seoTitle: "SIM binding, Aadhaar email, Vivo V80 FE: Our Call"
 description: "Three India stories from 12 to 18 December, each with a call: check your SIM before January 1, fix your Aadhaar email free, skip the Vivo V80 FE."
-published: 2026-12-19
+published: 2026-12-18
 weekLabel: "12 to 18 December"
 standfirst: "Nothing to buy this week. Three India stories, each with a call: two do-its and one skip."
 lastChecked: 2026-12-18
