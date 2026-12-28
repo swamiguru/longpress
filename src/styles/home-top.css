@@ -36,11 +36,13 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
   .hp-arch-slim { margin-top: 0; padding-block: 14px; }
   .hp-week__line { margin: 0 0 18px; font: 400 .9375rem/1.5 "Inter", system-ui, sans-serif; color: var(--lp-muted); }
 
-  /* phones: the four after the lead are rows with a square picture on the right */
+  /* phones: the four after the lead are rows with a small picture on the right */
   @media (max-width: 719.98px) {
     .top5__it:not(.top5__it--1) { border-top: 1px solid var(--q-line); padding: 14px 0; }
     .top5__it:not(.top5__it--1) .top5__a { display: flex; flex-direction: row-reverse; gap: 14px; align-items: flex-start; }
     .top5__it:not(.top5__it--1) .top5__img { flex: 0 0 104px; width: 104px; aspect-ratio: 1; border-radius: 12px; }
+    /* Fine Print is drawn 16:9: a square cuts off both ends of the drawing */
+    .top5__it--fp:not(.top5__it--1) .top5__img { flex-basis: 128px; width: 128px; aspect-ratio: 16 / 9; }
     .top5__it:not(.top5__it--1) .top5__tx { flex: 1; }
     .top5__it:not(.top5__it--1) .top5__eb { margin-top: 0; }
     .top5__it:not(.top5__it--1) .top5__dek { display: none; }
@@ -51,6 +53,10 @@ html:not([data-lp-legacy]) body.lp-quiet:not(#q) .hp {
     :is(.hp-band__in, .hp-fp__in) { padding-block: 24px 0; }
     .hp-week { margin-top: 24px; }
     .hp-week__in { padding-block: 24px 20px; }
+  }
+  /* the smallest phones: keep room for the title */
+  @media (max-width: 359.98px) {
+    .top5__it--fp:not(.top5__it--1) .top5__img { flex-basis: 104px; width: 104px; }
   }
   .calls { display: none; }
 
