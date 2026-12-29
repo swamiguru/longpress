@@ -20,9 +20,9 @@ keyFigures:
   - big: 1 Apr 2027
     label: when home broadband rebates start
 heroImage: "/images/fine-print/telecom-outage-rebate-hero.webp"
-heroImageAlt: "A plug pulled halfway out of a wall socket, with a yellow coin resting on top of the socket"
+heroImageAlt: "A home Wi-Fi router on a wooden shelf in the evening, its lights dark and its power cable unplugged beside it"
 bodyImage: "/images/fine-print/telecom-outage-rebate-body.webp"
-bodyImageAlt: "An hourglass whose top half has run out, standing beside a short yellow stack of coins"
+bodyImageAlt: "A brass hourglass with its sand run out, standing beside a short stack of silver coins on a wooden table"
 bodyImageAfter: "costs"
 applies:
   - who: You're on a postpaid mobile plan
