@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Hero and body illustrations for Fine Print pieces (Gemini image model).
+"""Hero and body images for Fine Print pieces (Gemini image model).
 
-    python3 scripts/og/illustrate.py <slug> [hero|body|both] [--force]
+    python3 scripts/og/illustrate.py <slug> [hero|body|both] [--force] [--flat]
 
-Reads the visual idea for each image from scripts/og/fp-subjects.json:
-    { "<slug>": { "hero": "<one visual metaphor>", "body": "<a different one>" } }
+Photographic by default: a realistic editorial photo of one everyday scene.
+Pass --flat for the old flat vector illustration style.
+
+Reads the scene for each image from scripts/og/fp-subjects.json:
+    { "<slug>": { "hero": "<one photo scene>", "body": "<a different one>" } }
+Write each value as a plain description of a real scene built around one or two
+everyday objects in an Indian home or street setting, with the light and
+setting (e.g. "a home Wi-Fi router on a wooden shelf in the evening, its lights
+dark and its power cable unplugged beside it, warm lamp light"). No people,
+faces, hands, screens showing anything, documents, signs or brand marks.
 
 Writes public/images/fine-print/<slug>-hero.webp and <slug>-body.webp
 (1600x900) plus a -800w.webp of each. Then add heroImage, heroImageAlt,
@@ -43,7 +51,25 @@ def api_key():
     sys.exit("No GEMINI_API_KEY in the environment or ~/Builtbyswami-website/.env")
 
 
-def prompt_for(subject):
+def photo_prompt_for(scene):
+    return f"""Realistic editorial photograph for a plain-language news explainer
+about an Indian rule, fee or service. Wide 16:9 landscape, full-bleed.
+
+Scene: {scene}.
+
+Shot on a full-frame camera with a 50mm lens, shallow depth of field, natural
+light, true-to-life colours, gentle film grain, calm and uncluttered
+composition with the main subject slightly off-centre. It should look like a
+real photo, not a render, a 3D model or an illustration.
+
+No text of any kind anywhere: no words, letters, numbers, labels, logos or
+brand marks, and no legible markings on any object, coin or note. No people,
+no faces, no hands. No screens showing an interface. No documents, forms or
+signs.
+"""
+
+
+def flat_prompt_for(subject):
     return f"""Simple flat editorial illustration for a plain-language explainer
 about an Indian rule or fee. Wide 16:9 landscape, full-bleed, filling the
 whole frame edge to edge.
@@ -114,6 +140,7 @@ def save(img_bytes, base):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     force = "--force" in sys.argv
+    prompt_for = flat_prompt_for if "--flat" in sys.argv else photo_prompt_for
     if not args:
         sys.exit(__doc__)
     slug = args[0]

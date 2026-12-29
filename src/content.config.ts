@@ -242,7 +242,7 @@ const finePrint = defineCollection({
     /** The whole answer in one sentence. */
     oneLine: z.string(),
     /**
-     * Two illustrations per piece: a hero under the title and one inside the body.
+     * Two images per piece, photographic by default: a hero under the title and one inside the body.
      * Made by scripts/og/illustrate.py into public/images/fine-print/<slug>-hero.webp
      * and <slug>-body.webp (1600x900, plus a -800w.webp). Alt text is required with
      * each image. The hero also becomes the share and Discover image.
