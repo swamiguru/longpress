@@ -78,5 +78,9 @@
   "bank-mis-selling": {
     "hero": "a house key on a ring with a second heavy padlock clipped onto the same ring that nobody asked for, the padlock filled yellow",
     "body": "a shopping basket with one extra parcel sliding out of it back onto a shelf, the parcel filled yellow"
+  },
+  "telecom-outage-rebate": {
+    "hero": "an electric plug pulled halfway out of a wall socket, with a single coin resting on top of the socket, the coin filled yellow",
+    "body": "an hourglass whose top half has completely run out, standing next to a short stack of coins, the stack of coins filled yellow"
   }
 }
