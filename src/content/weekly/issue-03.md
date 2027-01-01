@@ -11,6 +11,7 @@ published: 2026-12-26
 weekLabel: "19 to 25 December"
 standfirst: "Three stories, each with a call: one do-it, one buy and one wait. Two are India price stories, and one is a security fix for iPhones."
 lastChecked: 2026-12-26
+callsUpdated: 2027-01-01
 items:
   - region: global
     call: do
@@ -35,6 +36,8 @@ items:
       - { label: "Security Affairs, CISA catalog and federal deadline", url: "https://securityaffairs.com/206230/hacking/u-s-cisa-adds-servicenow-and-apple-flaws-to-its-known-exploited-vulnerabilities-catalog.html" }
   - region: india
     call: buy
+    status: changed
+    statusNote: "The list price did rise on January 1, but the Google Store discounts it by ₹10,000 until January 31 (Google Store India page, January 1), so the January 1 deadline was wrong. See issue 4."
     shortName: "Pixel 11"
     heading: "Google is reported to raise Pixel 11 prices in India by ₹10,000 or more on January 1"
     figure: { big: "₹10,000", label: "reported rise on the 256GB Pixel 11, from ₹89,999 to ₹99,999" }

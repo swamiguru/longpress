@@ -11,7 +11,7 @@ published: 2026-12-15
 weekLabel: "7 to 13 December"
 standfirst: "Nothing to buy this week. Four stories, each with a call: one wait, two do-its, one skip."
 lastChecked: 2026-12-15
-callsUpdated: 2026-12-15
+callsUpdated: 2027-01-01
 items:
   - region: india
     call: wait
@@ -75,6 +75,8 @@ items:
       - { label: "PPC Land, Scam Alert in India", url: "https://ppc.land/whatsapps-opt-in-scam-alert-pauses-chats-from-suspicious-strangers/" }
   - region: india
     call: skip
+    status: held
+    statusNote: "NPCI's circular of December 31 moved the deadline to December 31, 2027, the third delay, and named no change for users (Business Standard)."
     heading: "NPCI is reportedly set to delay the UPI 30% cap for a third time"
     figure: { big: "77%", label: "PhonePe and Google Pay combined in October. The cap is 30% per app." }
     image: "/images/weekly/signature-27-scam-alert-teamviewer-art-3.webp"
