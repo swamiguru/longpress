@@ -54,5 +54,22 @@
       "colours": "royal blue #2F4BA8, pale peach #F6D9C4, lime #CDE063 on exactly one element",
       "subject": "Two plain drinking glasses standing close together on a bench, photographed with direct flash and seen whole. The right glass is taller and filled with water to the brim, the left is shorter with a small chip missing from its rim. A round wooden coaster painted lime sits under the taller glass. Both glasses and the coaster sit fully inside the frame with generous empty margin on every side, centred in the upper right two thirds, no lettering."
     }
+  ],
+  "pixel-11-nothing-phone-4c-bank-sms": [
+    {
+      "treatment": "cutout",
+      "colours": "deep green #1F5A46, cream #F1E9D2, lime #CDE063 on exactly one element",
+      "subject": "A plain wooden shop ruler standing upright with its upper end sawn off, and a paper price tag held to the cut end by a lime clip. The ruler and tag sit fully inside the frame with generous empty margin on every side, centred in the upper right two thirds of the frame on a flat ground, no lettering, no numbers."
+    },
+    {
+      "treatment": "misprint",
+      "colours": "dark blue #1E2F5C, pale grey #DADDE3, lime #CDE063 on exactly one element",
+      "subject": "A white enamel mug with a small chip in its handle, standing on a lime saucer on a plain shelf. The mug and saucer sit fully inside the frame with generous margin on every side, centred in the upper right two thirds of the frame, no lettering, no logos."
+    },
+    {
+      "treatment": "flash",
+      "colours": "rust #B5502A, light grey #D9D9D6, lime #CDE063 on exactly one element",
+      "subject": "A brass desk bell on a plain tabletop with its small striker lying loose beside it, the striker painted lime. The bell and striker sit fully inside the frame with generous empty margin on every side, centred in the upper right two thirds of the frame, no lettering, no hands."
+    }
   ]
 }
