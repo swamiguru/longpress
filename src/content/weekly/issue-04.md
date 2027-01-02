@@ -84,7 +84,7 @@ items:
     action: "Open your bank app and check that your email address is registered and that alerts are turned on. Look at your bank's alert settings for the SMS rule that applies to you. Go through small debits in the app or the statement once a week, and report a payment you don't recognize within five days."
     changeCall: "It becomes a skip if your bank confirms it still sends an SMS for every amount. We would change the details if HDFC, Canara or ICICI publish notices that differ from Gizbot's account."
     sources:
-      - { label: "RBI, Responsible Business Conduct Third Amendment Directions, 2026", url: "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543" }
+      - { label: "RBI, Responsible Business Conduct Third Amendment Directions, 2026", url: "https://www.rbi.org.in/notifications/reserve-bank-india-commercial-banks-responsible-business-conduct-third-amendment-directions-2026-13543" }
       - { label: "Gizbot, what HDFC, ICICI and Canara changed", url: "https://www.gizbot.com/news/hdfc-icici-canara-bank-stop-sms-alerts-upi-payments-rs-500-january-2027-130341.html" }
 ignore:
   - { what: "NPCI's UPI market share cap", status: ignore, text: "NPCI's circular of December 31 moves the 30% cap deadline to December 31, 2027, the third delay, according to Business Standard. It names no change for users. In November, PhonePe had 44.93% and Google Pay 31.41% of UPI volume." }
@@ -118,7 +118,6 @@ lastWeek:
     held: open
     text: "Apple's security page still lists 27.3.1, released December 21, as the current fix, with no later update."
 note:
-  - "Draft note. Swami to edit before publishing."
   - "I got a call wrong last week. I said buy the Pixel 11 before January 1. The list price did go up that day, but Google's own store knocked ₹10,000 off until January 31, so the rush wasn't real. I've marked it changed on last week's issue."
   - "The bank one is the one I'd act on today. A text message for a small payment is how most of us notice a payment we didn't make. Some banks are dropping it, so it's worth five minutes to turn on the email and app alerts."
   - "I haven't seen a real review of the Nothing Phone (4c), so the skip is about the price and the specs on paper. If you've used one, tell me."
